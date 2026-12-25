@@ -41,6 +41,12 @@ export async function readFeed(cc: string): Promise<Feed | null> {
   return feed?.rows.length && fresh(feed.at) ? feed : null;
 }
 
+/** Who delivered the listings that are stored right now. Asks the database itself, not the copy that pages use. */
+export async function storedSource(cc: string): Promise<string | null> {
+  const [value] = await redis(["GET", `listings:${cc}`]);
+  return typeof value === "string" ? (JSON.parse(value) as Feed).source : null;
+}
+
 /** Saves a delivery and refreshes the pages. An empty list takes the market offline. */
 export async function saveFeed(cc: string, source: string, rows: CarRow[]) {
   const at = new Date().toISOString();

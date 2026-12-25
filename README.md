@@ -64,7 +64,7 @@ This only shows the result: which column became which field, the first rows, and
 
 ### Real listings from public sources
 
-`node scripts/fetch-real-feeds.mjs` writes `feeds/real-<cc>.csv` from sources that document public reuse. So far that is the United States only: vehicles the US government sells on GSA Auctions. The price is the highest bid so far, which every title says. Auctions end, so fetch, map and import again every day. GSA's conditions: no sign of being affiliated with GSA, no logo, no bid button. For daily use put a free key from https://api.data.gov/signup/ into `.env.local` as `GSA_API_KEY`.
+`node scripts/fetch-real-feeds.mjs` writes `feeds/real-<cc>.csv` from sources that document public reuse. So far that is the United States only: vehicles the US government sells on GSA Auctions. The price is the highest bid so far, which every title says. On Vercel, `/api/cron/us-feed` does all of this by itself twice a day, as set in `vercel.json`; it needs `CRON_SECRET` and `GSA_API_KEY`. It leaves a feed from a US dealer alone, and when GSA does not answer it keeps the listings from before until their 24 hours are over. GSA's conditions: no sign of being affiliated with GSA, no logo, no bid button. For daily use put a free key from https://api.data.gov/signup/ into `.env.local` as `GSA_API_KEY`.
 
 The vehicle counts in `lib/markets.ts` are fixed reference numbers, and 0 means that there is none. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
 

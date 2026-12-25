@@ -13,7 +13,7 @@ import { parseArgs } from "node:util";
 import { currencyIn, decode, findColumns, kilometres, latin, names, number, parseCsv, words } from "./dealer-file.mjs";
 
 process.removeAllListeners("warning");
-const [{ markets }, { normalize }, { checkRow }] = await Promise.all(["markets", "normalize", "row"].map((f) => import(`../lib/${f}.ts`)));
+const [{ markets }, { normalize }, { checkRow }, { makeNames }, { photoOpens }] = await Promise.all(["markets", "normalize", "row", "makes", "photo"].map((f) => import(`../lib/${f}.ts`)));
 const { values: opt } = parseArgs({ options: { dir: { type: "string", default: "feeds" }, city: { type: "string", multiple: true, default: [] } } });
 const cities = Object.fromEntries(opt.city.map((x) => x.split("=")));
 
@@ -29,8 +29,6 @@ const countryOf = (text) => countries.get(words(text));
 
 // ---- Makes
 
-const makes = "Abarth|Alfa Romeo|Alpine|Aston Martin|Audi|Bentley|BMW|BYD|Cadillac|Chery|Chevrolet|Chrysler|Citroën|Cupra|Dacia|Daewoo|Daihatsu|Dodge|DS|Ferrari|Fiat|Ford|Geely|Genesis|GMC|Honda|Hyundai|Infiniti|Isuzu|Iveco|Jaguar|Jeep|Kia|Lada|Lamborghini|Lancia|Land Rover|Lexus|Lincoln|Lotus|Maserati|Mazda|McLaren|Mercedes-Benz|MG|MINI|Mitsubishi|Nissan|Opel|Peugeot|Polestar|Porsche|Renault|Rolls-Royce|Rover|Saab|Seat|Skoda|Smart|SsangYong|Subaru|Suzuki|Tesla|Toyota|Vauxhall|Volkswagen|Volvo".split("|");
-const makeNames = new Map([...makes.map((m) => [words(m), m]), ["vw", "Volkswagen"], ["mercedes", "Mercedes-Benz"], ["mercedes amg", "Mercedes-Benz"], ["merc", "Mercedes-Benz"], ["landrover", "Land Rover"], ["range rover", "Land Rover"], ["alfa", "Alfa Romeo"], ["chevy", "Chevrolet"], ["ssang yong", "SsangYong"]]);
 /** Finds the make at the start of a title and splits the rest into model and variant. */
 function splitTitle(title) {
   const parts = title.replace(/^\s*(19|20)\d{2}\s+/, "").trim().split(/\s+/);
@@ -91,27 +89,7 @@ function parseXml(source) {
 // ---- Photos
 
 const photoState = new Map();
-async function answers(url) {
-  for (const method of ["HEAD", "GET"]) {
-    try {
-      const res = await fetch(url, { method, signal: AbortSignal.timeout(10000), headers: { "User-Agent": "AutoBridgeAPI/1.0", Accept: "image/*" } });
-      const type = res.headers.get("content-type") ?? "";
-      if (res.ok && method === "GET" && /octet-stream|^$/.test(type)) {
-        // Sent as a plain file: JPEG, PNG, GIF, WebP and AVIF are known by their first bytes.
-        let start = Buffer.alloc(0);
-        for await (const part of res.body ?? []) { start = Buffer.concat([start, part]); if (start.length >= 12) break; }
-        return /^(ffd8ff|89504e47|47494638|52494646.{8}57454250|.{8}6674797061766966)/.test(start.toString("hex", 0, 12));
-      }
-      await res.body?.cancel();
-      if (res.ok && type.startsWith("image/")) return true;
-      if (res.ok && method === "HEAD" && /octet-stream|^$/.test(type)) continue;
-      // Some servers do not allow HEAD.
-      if (![400, 403, 405, 501].includes(res.status)) return false;
-    } catch { return false; }
-  }
-  return false;
-}
-const photoWorks = (url) => { if (!photoState.has(url)) photoState.set(url, answers(url).then(async (ok) => ok || (await new Promise((done) => setTimeout(done, 1500)), answers(url)))); return photoState.get(url); };
+const photoWorks = (url) => { if (!photoState.has(url)) photoState.set(url, photoOpens(url)); return photoState.get(url); };
 /** Reserved or local addresses cannot belong to a real advert. */
 const madeUp = (url) => /(^|\.)(example\.(com|org|net)|example|test|invalid|localhost|local)$/.test(new URL(url).hostname) || /^[\d.]+$|^\[/.test(new URL(url).hostname);
 const links = (text) => [...text.matchAll(/https:\/\/[^\s;|"]+?(?=,\s*https?:|[\s;|"]|$)/g)].map((m) => m[0]).filter((u) => URL.canParse(u));
