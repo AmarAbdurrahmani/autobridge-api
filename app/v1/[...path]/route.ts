@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { clientIp, readKey, takeHit } from "@/lib/keys";
-import { takeSharedHit } from "@/lib/store";
+import { renewedPlan, takeSharedHit } from "@/lib/store";
 import { byCc } from "@/lib/markets";
 import { dailyLimit } from "@/lib/plans";
 import { findListing, getAllCars, getCars, isConnected, listMakes, listModels, SourceError } from "@/lib/scrapers/cars";
@@ -33,8 +33,17 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
 
   // The page's own demo calls without a key and gets a per-minute limit instead of a daily one.
   const key = req.headers.get("x-api-key");
-  const plan = key ? readKey(key) : null;
+  let plan = key ? readKey(key) : null;
   if (plan === "invalid") return fail(401, "invalid_key", "This API key is not valid.");
+  if (plan === "expired") {
+    try {
+      const paid = await renewedPlan(key!);
+      if (paid) plan = { plan: paid, market: "all" };
+    } catch (err) {
+      console.error("Renewal check failed:", err instanceof Error ? err.message : err);
+      return fail(503, "try_again", "The key could not be checked. Try again in a minute.");
+    }
+  }
   if (plan === "expired") return fail(401, "expired_key", "This API key has expired.");
   const daily = plan ? dailyLimit[plan.plan] : null;
   const limit = daily ?? (plan ? 600 : 120);

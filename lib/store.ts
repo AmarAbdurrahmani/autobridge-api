@@ -1,5 +1,5 @@
 import { readKey, takeHit } from "./keys";
-import { dailyLimit } from "./plans";
+import { dailyLimit, isPaidPlan, type PaidPlan } from "./plans";
 
 /*
  * Upstash Redis over its REST address. Without the two UPSTASH_ variables nothing is stored:
@@ -8,6 +8,7 @@ import { dailyLimit } from "./plans";
  *   ab:email:<email>  the free key of this address
  *   ab:key:<key>      { email, market, plan, limit, createdAt }
  *   ab:mail:<email>   exists while this address must not get another email
+ *   ab:paid:<key>     { plan, until } of a renewed key
  *   ab:use:<...>      request counters, removed by Redis when they run out
  */
 const base = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/$/, "");
@@ -47,6 +48,33 @@ export async function claimMail(email: string) {
   return set === "OK";
 }
 export const releaseMail = (email: string) => redis(["DEL", `ab:mail:${email}`]);
+
+/** Moves the end of a paid key forward. Returns false when it already reached that date. */
+export async function saveRenewal(key: string, plan: PaidPlan, until: number) {
+  const known = await loadRenewal(key);
+  if (known && known.until >= until) return false;
+  await redis(["SET", `ab:paid:${key}`, JSON.stringify({ plan, until })]);
+  return true;
+}
+async function loadRenewal(key: string): Promise<{ plan: PaidPlan; until: number } | null> {
+  const [value] = await redis(["GET", `ab:paid:${key}`]);
+  const saved = typeof value === "string" ? JSON.parse(value) : null;
+  return isPaidPlan(saved?.plan) && typeof saved.until === "number" ? saved : null;
+}
+
+/** The plan of a key whose own end date has passed but whose subscription was renewed, or null. */
+const renewed = new Map<string, { plan: PaidPlan; until: number; at: number }>();
+export async function renewedPlan(key: string): Promise<PaidPlan | null> {
+  if (!hasStore) return null;
+  let entry = renewed.get(key);
+  if (!entry || entry.until < Date.now() || Date.now() - entry.at > 300_000) {
+    const saved = await loadRenewal(key);
+    if (!saved || saved.until < Date.now()) return null;
+    if (renewed.size > 5000) renewed.clear();
+    renewed.set(key, (entry = { ...saved, at: Date.now() }));
+  }
+  return entry.plan;
+}
 
 /** Counts a request for all servers together. If Redis does not answer, this server counts alone. */
 export async function takeSharedHit(who: string, limit: number, windowMs: number) {

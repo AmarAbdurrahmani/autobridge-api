@@ -11,7 +11,7 @@ const errors: [string, string, string][] = [
   ["403", "market_not_in_plan", "The key was created for another market."],
   ["404", "unknown_market, unknown_make, listing_not_found, not_found", "The thing you asked for does not exist."],
   ["429", "rate_limited", "The limit is used up. Wait until X-RateLimit-Reset."],
-  ["503", "source_unavailable", "The source site is not answering. Try again in a few minutes."],
+  ["503", "source_unavailable, try_again", "The source site or the key check is not answering. Try again in a few minutes."],
 ];
 
 export function DocsIntro() {

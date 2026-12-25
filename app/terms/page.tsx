@@ -33,7 +33,7 @@ export default function Page() {
             <li>Business: €{n(EUR.prices.business)} a month or €{n(amountDue("EUR", "business", "yearly"))} a year, {n(dailyLimit.business!)} requests a day.</li>
             <li>Enterprise: €{n(EUR.prices.enterprise)} a month or €{n(amountDue("EUR", "enterprise", "yearly"))} a year, no daily limit, up to 600 requests a minute.</li>
           </ul>
-          <p>A monthly key works for {paidDays.monthly} days from the payment and a yearly key for {paidDays.yearly} days. A yearly plan is paid once, in advance. The checkout shows the final price, any tax and whether the plan renews automatically before you pay.</p>
+          <p>A monthly key works for {paidDays.monthly} days from the payment and a yearly key for {paidDays.yearly} days. A yearly plan is paid for the whole year in advance. When a plan renews, the same key keeps working for the new period. The checkout shows the final price, any tax and whether the plan renews automatically before you pay.</p>
         </>],
         ["Payment", <>
           <p>Card, PayPal and Apple Pay orders are sold through our reseller Paddle.com. Paddle is the Merchant of Record for these orders: it takes the payment, handles tax, sends the invoice and helps with payment questions and returns. <TextLink href="https://www.paddle.com/legal/checkout-buyer-terms">Paddle’s buyer terms</TextLink> also apply to them.</p>

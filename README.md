@@ -59,11 +59,13 @@ Payments stay off until you add your details in Vercel (Project, Settings, Envir
 
 **Card, with Paddle.** Create six prices, one per plan and billing period, then set `PADDLE_API_KEY`, `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` and the six `NEXT_PUBLIC_PADDLE_PRICE_..._MONTHLY` and `..._YEARLY` ids. A plan cannot be paid by card until its price, the token and the API key are set, because the API key is needed to confirm a payment and issue the key. In Paddle, set the default payment link to `https://your-domain/checkout/pay` and get the domain approved. If both providers are set, Creem is used.
 
+**Paddle subscriptions.** In Paddle, create a notification destination for `https://your-domain/api/webhooks/paddle` with the event `transaction.completed`, and set its secret as `PADDLE_WEBHOOK_SECRET`. The Upstash variables must be set too. After each paid renewal the customer's key stays the same and works until the end of the new period. Without the webhook a key stops after its first period, even if Paddle keeps charging.
+
 After a card payment the customer returns to `/checkout/done`, which asks the provider for the status and shows the key.
 
 Before you sell at volume:
 
-- A monthly key works for 31 days, a yearly key for 366. A year costs six months (`YEARLY_MONTHS` in `lib/plans.ts`). Use one-time products. For automatic renewals, add a webhook that issues the next key.
+- A monthly key works for 31 days, a yearly key for 366. A year costs six months (`YEARLY_MONTHS` in `lib/plans.ts`). Creem has no renewal webhook here, so use one-time products there.
 - The card price and currency come from the product you create at Creem or Paddle, so keep them equal to `lib/plans.ts`.
 - Used transactions are kept in memory. Move them to a database.
 - Set `LEAD_WEBHOOK_URL` so that you have a record of every payment and key.

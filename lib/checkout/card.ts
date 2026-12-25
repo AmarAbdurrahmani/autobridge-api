@@ -1,5 +1,5 @@
 import { createPaidKey, hasSecret } from "../keys";
-import { billings, isPaidPlan, planIds, type Billing, type PaidPlan } from "../plans";
+import { billings, isPaidPlan, paidDays, planIds, type Billing, type PaidPlan } from "../plans";
 
 /*
  * Card payments. Set the variables of ONE provider:
@@ -74,10 +74,34 @@ export async function cardPaymentStatus(provider: Provider, id: string): Promise
 async function paddleStatus(id: string): Promise<Status> {
   const { data } = await call("paddle", `/transactions/${encodeURIComponent(id)}`);
   if (data.status !== "paid" && data.status !== "completed") return { status: "pending" };
-  const price = data.items?.[0]?.price?.id;
-  const offer = price && offers.find((o) => productFor("paddle", o.plan, o.billing) === price);
-  const paidAt = Date.parse(data.billed_at ?? data.created_at);
-  if (!offer || !paidAt) throw new Error("The payment does not match a plan.");
+  const sale = saleOf(data);
+  if (!sale) throw new Error("The payment does not match a plan.");
   const email = data.custom_data?.email;
-  return { status: "paid", ...offer, email: typeof email === "string" ? email : undefined, key: createPaidKey(offer.plan, offer.billing, `paddle:${id}`, paidAt) };
+  return { status: "paid", plan: sale.plan, billing: sale.billing, email: typeof email === "string" ? email : undefined, key: sale.key };
+}
+
+export type PaddleTransaction = {
+  id: string; status: string; origin?: string; subscription_id?: string | null; billed_at?: string | null; created_at: string;
+  billing_period?: { ends_at?: string } | null; items?: { price?: { id?: string } }[]; custom_data?: { email?: unknown } | null;
+};
+
+/** What a Paddle transaction bought, and the key that belongs to it. Null when it is not one of our plans. */
+function saleOf(t: PaddleTransaction) {
+  const price = t.items?.[0]?.price?.id;
+  const offer = price && offers.find((o) => productFor("paddle", o.plan, o.billing) === price);
+  const paidAt = Date.parse(t.billed_at ?? t.created_at);
+  return offer && paidAt ? { ...offer, paidAt, key: createPaidKey(offer.plan, offer.billing, `paddle:${t.id}`, paidAt) } : null;
+}
+
+/** Finds the key a renewal belongs to: the one made from the first payment of the same subscription. */
+export async function renewalOf(t: PaddleTransaction): Promise<{ key: string; plan: PaidPlan; until: number } | null> {
+  const sale = saleOf(t);
+  if (!sale || !t.subscription_id) return null;
+  const query = new URLSearchParams({ subscription_id: t.subscription_id, status: "completed", order_by: "billed_at[ASC]", per_page: "10" });
+  const { data } = (await call("paddle", `/transactions?${query}`)) as { data: PaddleTransaction[] };
+  const first = data.find((x) => x.origin !== "subscription_recurring" && saleOf(x));
+  if (!first) throw new Error(`No first payment found for ${t.subscription_id}`);
+  // One extra day, so that the key does not stop while the next payment is being made.
+  const periodEnd = Date.parse(t.billing_period?.ends_at ?? "") || 0;
+  return { key: saleOf(first)!.key, plan: sale.plan, until: Math.max(sale.paidAt + paidDays[sale.billing] * 86_400_000, periodEnd + 86_400_000) };
 }
