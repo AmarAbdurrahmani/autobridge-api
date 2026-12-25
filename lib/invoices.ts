@@ -1,4 +1,4 @@
-import type { Billing, PaidPlan } from "./plans";
+import { dailyLimit, paidDays, type Billing, type PaidPlan } from "./plans";
 import { redis } from "./store";
 
 /*
@@ -10,7 +10,7 @@ import { redis } from "./store";
  *   ab:invoice-last       the last number given
  */
 export type Invoice = {
-  id: string; number: string; date: string; email: string; description: string;
+  id: string; number: string; date: string; email: string; description: string; details: string[]; until: string;
   amount: number; currency: "USD"; crypto: { amount: string; coin: string }; paymentId: string;
 };
 
@@ -19,6 +19,9 @@ const period: Record<Billing, string> = { monthly: "31 days of access", yearly: 
 
 export const newInvoice = (x: { id: string; number: string; paidAt: number; email: string; plan: PaidPlan; billing: Billing; usd: number; crypto: { amount: number; coin: string }; paymentId: string }): Invoice => ({
   id: x.id, number: x.number, date: new Date(x.paidAt).toISOString(), email: x.email, description: `AutoBridge API ${planName[x.plan]} plan, ${period[x.billing]}`,
+  // Kept with the invoice, so that it stays the same when the plans change.
+  details: ["Real car listings as JSON, all live markets on one API key", dailyLimit[x.plan] ? `Up to ${dailyLimit[x.plan]!.toLocaleString("en-US")} requests a day` : "No daily request limit"],
+  until: new Date(x.paidAt + paidDays[x.billing] * 86_400_000).toISOString(),
   // Written out in full: 0.0000012 and not 1.2e-6.
   amount: x.usd, currency: "USD", crypto: { amount: x.crypto.amount.toLocaleString("en-US", { maximumFractionDigits: 12, useGrouping: false }), coin: x.crypto.coin }, paymentId: x.paymentId,
 });
