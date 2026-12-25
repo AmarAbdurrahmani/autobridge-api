@@ -28,7 +28,7 @@ export function Pipeline() {
       <ol className="mt-10 grid gap-4 md:grid-cols-3">
         {t.how.steps.map((step, i) => (
           <li key={i} className="glass glass-hover flex flex-col p-6">
-            <h3 className="text-xl font-bold"><span className="mr-2 text-slate-900">{i + 1}.</span>{step.t}</h3>
+            <h3 className="text-xl font-bold"><span className="mr-2 text-blue-600">{i + 1}.</span>{step.t}</h3>
             <p className="mt-2.5 mb-5 leading-relaxed text-slate-600">{step.d}</p>
             <pre className="mt-auto overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[12.5px] leading-relaxed text-slate-800">{stepCode[i]}</pre>
           </li>
@@ -42,7 +42,7 @@ export function Pipeline() {
           <div className="mt-5 flex flex-wrap gap-2">
             {normalizeExamples.map((ex) => (
               <button key={ex.raw} type="button" aria-pressed={raw === ex.raw} onClick={() => setRaw(ex.raw)}
-                className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-4 pl-2.5 text-left text-sm transition ${raw === ex.raw ? "border-slate-900 bg-slate-100 text-slate-900" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-400 hover:text-slate-900"}`}>
+                className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-4 pl-2.5 text-left text-sm transition ${raw === ex.raw ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-400 hover:text-slate-900"}`}>
                 <Flag cc={ex.cc} />{ex.raw}
               </button>
             ))}
@@ -50,7 +50,7 @@ export function Pipeline() {
           <label htmlFor={id} className="mt-5 block text-sm font-semibold text-slate-600">{t.how.input}</label>
           <input id={id} value={raw} onChange={(e) => setRaw(e.target.value)} maxLength={120} spellCheck={false} className="field mt-2 h-12 font-mono text-sm" />
         </div>
-        <ArrowRight aria-hidden className="mx-auto size-6 rotate-90 text-slate-900 lg:rotate-0" />
+        <ArrowRight aria-hidden className="mx-auto size-6 rotate-90 text-blue-600 lg:rotate-0" />
         <div aria-live="polite" className="min-w-0 overflow-hidden rounded-xl border border-slate-200">
           {found
             ? <Code code={JSON.stringify(result, null, 2)} lang="json" label="JSON" className="grid min-h-36 content-center text-[15px]" />
@@ -63,7 +63,7 @@ export function Pipeline() {
           const Icon = icons[i];
           return (
             <li key={i} className={`glass glass-hover p-6 ${spans[i]}`}>
-              <Icon aria-hidden className="size-6 text-slate-900" />
+              <Icon aria-hidden className="size-6 text-blue-600" />
               <h3 className="mt-4 text-lg font-bold">{item.t}</h3>
               <p className="mt-1.5 max-w-md leading-relaxed text-slate-600">{item.d}</p>
             </li>

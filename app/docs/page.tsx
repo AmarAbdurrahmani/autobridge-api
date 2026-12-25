@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DocsIntro } from "@/components/docs-intro";
 import { Docs } from "@/components/docs";
-import { searchCars } from "@/lib/cars";
+import { defaultMarket } from "@/lib/markets";
+import { emptyCars, getCars } from "@/lib/scrapers/cars";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -9,11 +10,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/docs" },
 };
 
-export default function DocsPage() {
+export const revalidate = 600;
+
+export default async function DocsPage() {
+  const { rows } = await getCars(defaultMarket, { limit: 1 }).catch(() => emptyCars(defaultMarket));
   return (
     <>
       <DocsIntro />
-      <Docs full sampleId={searchCars("ch", { limit: 1 }, "")!.rows[0].id} />
+      <Docs full sampleId={rows[0]?.id ?? ""} />
     </>
   );
 }

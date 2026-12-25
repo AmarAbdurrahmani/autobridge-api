@@ -17,7 +17,7 @@ export function GET() {
       })),
       responses: {
         200: { description: "OK", content: { "application/json": { schema: ep.id.endsWith("cars") ? { $ref: "#/components/schemas/CarsResponse" } : ep.id === "listing" ? { $ref: "#/components/schemas/Car" } : { type: "object" } } } },
-        ...Object.fromEntries([400, 401, 403, 404, 429].map((s) => [s, { $ref: "#/components/responses/Error" }])),
+        ...Object.fromEntries([400, 401, 403, 404, 429, 503].map((s) => [s, { $ref: "#/components/responses/Error" }])),
       },
     },
   }]));
@@ -36,7 +36,7 @@ export function GET() {
           type: "object",
           properties: {
             cc: { type: "string" }, market: { type: "string" }, source: { type: "string" },
-            mode: { type: "string", enum: ["live", "cached", "sample"], description: "live and cached rows are real listings, sample rows are generated examples" }, total: { type: "integer" },
+            mode: { type: "string", enum: ["live", "cached", "none"], description: "none means that the market is not connected yet and has no rows" }, live: { type: "boolean" }, total: { type: "integer" },
             pages: { type: "integer" }, page: { type: "integer" }, fetchedAt: { type: "string", format: "date-time" },
             rows: { type: "array", items: { $ref: "#/components/schemas/Car" } },
           },

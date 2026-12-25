@@ -94,7 +94,7 @@ export function Docs({ sampleId, full = false }: { sampleId: string; full?: bool
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {fields.map(([name, type, text]) => (
-                  <tr key={name} className="hover:bg-slate-100">
+                  <tr key={name} className="hover:bg-blue-50">
                     <td className="py-2.5 pr-4 pl-6 font-mono text-sm text-sky-700 sm:pl-7">{name}</td>
                     <td className="px-4 font-mono text-sm text-amber-700">{type}</td>
                     <td className="px-4 py-2.5 pr-6 text-slate-600">{text}</td>

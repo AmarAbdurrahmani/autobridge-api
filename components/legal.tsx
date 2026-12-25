@@ -8,7 +8,7 @@ export const legalPages = [
   { href: "/refund-policy", label: "Refund Policy" },
 ];
 
-const link = "font-medium text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-slate-900";
+const link = "font-medium text-blue-600 underline decoration-blue-300 underline-offset-4 hover:text-blue-700";
 export const MailLink = () => <a href={`mailto:${site.email}`} className={`${link} break-all`}>{site.email}</a>;
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return href.startsWith("/")
@@ -25,7 +25,7 @@ export function LegalPage({ path, intro, sections }: { path: string; intro: Reac
       <nav aria-label="Legal pages" className="mt-6 flex flex-wrap gap-2">
         {legalPages.map((p) => (
           <Link key={p.href} href={p.href} aria-current={p.href === path ? "page" : undefined}
-            className="flex h-10 items-center rounded-full border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 hover:border-slate-400 hover:text-slate-900 aria-[current=page]:border-slate-900 aria-[current=page]:bg-slate-100 aria-[current=page]:text-slate-900">{p.label}</Link>
+            className="flex h-10 items-center rounded-full border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 hover:border-blue-400 hover:text-slate-900 aria-[current=page]:border-blue-600 aria-[current=page]:bg-slate-100 aria-[current=page]:text-slate-900">{p.label}</Link>
         ))}
       </nav>
       <div className="glass mt-8 p-6 leading-relaxed sm:p-10">

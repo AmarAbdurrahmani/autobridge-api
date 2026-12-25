@@ -17,7 +17,7 @@ export function Logo({ large = false }: { large?: boolean }) {
       <svg viewBox="0 0 34 24" className={large ? "h-8" : "h-6"} fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path className="stroke-slate-900" d="M9 2C5.500 2 6 4.500 6 7.500S5.500 12 2 12C5.500 12 6 13.500 6 16.500S5.500 22 9 22" />
         <path className="stroke-slate-900" d="M25 2c3.500 0 3 2.500 3 5.500S28.500 12 32 12C28.500 12 28 13.500 28 16.500S28.500 22 25 22" />
-        <path className="stroke-slate-900" d="M11 16a6 6 0 0 1 12 0" />
+        <path className="stroke-blue-600" d="M11 16a6 6 0 0 1 12 0" />
       </svg>
       <span className={`font-display font-bold tracking-tight text-slate-900 ${large ? "text-2xl" : "text-[17px]"}`}>AUTOBRIDGE</span>
     </Link>
@@ -53,7 +53,7 @@ export function CopyButton({ text, className = "", label }: { text: string; clas
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setDone(false), 1600);
       }}
-      className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[13px] font-medium text-slate-800 transition hover:border-slate-400 hover:text-slate-900 ${className}`}
+      className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 text-[13px] font-medium text-slate-800 transition hover:border-blue-400 hover:text-slate-900 ${className}`}
     >
       {done ? <Check className="size-3.5 text-emerald-700" /> : <Copy className="size-3.5" />}
       <span aria-live="polite">{done ? t.form.copied : t.form.copy}</span>
@@ -64,9 +64,9 @@ export function CopyButton({ text, className = "", label }: { text: string; clas
 export function SectionHead({ kicker, a, b, sub, center = false }: { kicker: string; a: string; b: string; sub?: string; center?: boolean }) {
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="text-sm font-medium text-slate-500">{kicker}</p>
+      <p className="text-sm font-semibold text-blue-600">{kicker}</p>
       <h2 className="mt-3 text-3xl leading-[1.12] font-bold tracking-tight sm:text-[2.75rem]">
-        {a} <span className="text-slate-500">{b}</span>
+        {a} <span className="text-blue-600">{b}</span>
       </h2>
       {sub && <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">{sub}</p>}
     </div>
@@ -78,10 +78,10 @@ export function Section({ id, children, className = "" }: { id?: string; childre
 }
 
 /** Says whether the rows on screen are real. */
-export function LiveDot({ mode }: { mode: Mode }) {
-  if (mode === "sample") return <span className="font-mono text-xs font-semibold text-slate-500">SAMPLE</span>;
+export function LiveDot({ mode, dark = false }: { mode: Mode; dark?: boolean }) {
+  if (mode === "none") return <span className={`font-mono text-xs font-semibold ${dark ? "text-slate-300" : "text-slate-500"}`}>OFFLINE</span>;
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-emerald-700">
+    <span className={`inline-flex items-center gap-2 font-mono text-xs font-semibold ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
       <span className="relative flex size-2">
         <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-70" />
         <span className="relative size-2 rounded-full bg-emerald-500" />

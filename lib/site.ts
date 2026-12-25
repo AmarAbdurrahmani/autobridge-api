@@ -17,8 +17,6 @@ export const site = {
       ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000")
   ).replace(/\/$/, ""),
-  /** "sample" shows a small notice under the playground. Set to "live" once real listings are connected. */
-  dataMode: process.env.NEXT_PUBLIC_DATA_MODE === "live" ? "live" : "sample",
 } as const;
 
 export const waLink = (message: string) =>

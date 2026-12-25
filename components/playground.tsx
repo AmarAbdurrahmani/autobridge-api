@@ -43,7 +43,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
   const files = useMemo(() => ({
     "cars.json": JSON.stringify(res, null, 2),
     "request.sh": `# ${market.name}${make === "any" ? "" : `, ${make}`}, page ${page}\ncurl "${origin}${path}" \\\n  -H "x-api-key: YOUR_KEY"`,
-    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${market.domain}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\ndata: ${res.mode}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
+    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${market.domain}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\nlive: ${res.live}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
   }), [res, market, make, page, origin, path]);
 
   const previewProps: PreviewProps = {
@@ -60,7 +60,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
           <p className="truncate font-mono text-[13px] text-slate-500">autobridge / markets / <span className="text-slate-900">{market.name.toLowerCase()}</span></p>
           <span className="ml-auto flex items-center gap-3">
             <span className="hidden font-mono text-xs text-slate-500 tabular-nums sm:inline" aria-live="polite">{loading ? `${t.play.loading}…` : ms ? `${ms} ms` : ""}</span>
-            <LiveDot mode={res.mode} />
+            <LiveDot mode={error ? "none" : res.mode} />
           </span>
         </div>
 
@@ -73,10 +73,10 @@ export function Playground({ initial }: { initial: CarsResponse }) {
                 return (
                   <li key={m.cc} className="shrink-0">
                     <button type="button" aria-pressed={on} data-cc={m.cc} onClick={() => setMarket(m.cc)}
-                      className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors lg:h-10 lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 ${on ? "border-slate-900 bg-slate-100 font-semibold text-slate-900 lg:border-slate-900" : "border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:border-transparent"}`}>
+                      className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors lg:h-10 lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 ${on ? "border-blue-600 bg-blue-600 font-semibold text-white lg:border-blue-600" : "border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-slate-900 lg:border-transparent"}`}>
                       <Flag cc={m.cc} />
                       <span className="truncate">{country(m.cc)}</span>
-                      <span className={`ml-auto rounded px-1.5 py-0.5 text-[10px] font-bold ${m.live ? "bg-emerald-50 text-emerald-700" : "text-slate-500"}`}>{m.live ? "LIVE" : "SAMPLE"}</span>
+                      {m.live && <span className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">LIVE</span>}
                     </button>
                   </li>
                 );
@@ -89,7 +89,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
               <div role="tablist" aria-label="Files" className="no-bar flex min-w-0 flex-1 overflow-x-auto">
                 {tabs.map((name) => (
                   <button key={name} type="button" role="tab" aria-selected={tab === name} aria-controls="play-code" onClick={() => setTab(name)}
-                    className={`h-12 cursor-pointer border-b-2 px-3 font-mono text-[13px] whitespace-nowrap transition-colors ${tab === name ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900"}`}>
+                    className={`h-12 cursor-pointer border-b-2 px-3 font-mono text-[13px] whitespace-nowrap transition-colors ${tab === name ? "border-blue-600 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900"}`}>
                     {tab === name || name === "request.sh" ? (name === "request.sh" ? name : `${market.cc}.${name}`) : name}
                   </button>
                 ))}
@@ -100,7 +100,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
               <span className="shrink-0 font-mono text-[13px] text-slate-500">?make=</span>
               {makes.map((m) => (
                 <button key={m} type="button" aria-pressed={make === m} data-make={m} onClick={() => setMake(m)}
-                  className={`h-8 shrink-0 cursor-pointer rounded-full border px-3 font-mono text-[12.5px] transition ${make === m ? "border-slate-900 bg-slate-900 font-semibold text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-400 hover:text-slate-900"}`}>
+                  className={`h-8 shrink-0 cursor-pointer rounded-full border px-3 font-mono text-[12.5px] transition ${make === m ? "border-blue-600 bg-blue-600 font-semibold text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-400 hover:text-slate-900"}`}>
                   {m}
                 </button>
               ))}
@@ -123,7 +123,6 @@ export function Playground({ initial }: { initial: CarsResponse }) {
         </div>
         <div className="hidden flex-col border-t border-slate-200 lg:max-xl:flex"><Preview {...previewProps} wide /></div>
       </div>
-      {res.mode === "sample" && <p className="mt-4 text-center text-sm text-slate-500">{t.play.sample}</p>}
     </Section>
   );
 }
@@ -141,7 +140,7 @@ function Preview({ res, loading, active, onSelect, onPage, wide = false }: Previ
   const { t, num } = useApp();
   const box = useRef<HTMLUListElement>(null);
   useEffect(() => { box.current?.scrollTo({ top: 0 }); }, [res]);
-  const arrow = "grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-200 text-slate-800 hover:border-slate-400 disabled:cursor-default disabled:opacity-35";
+  const arrow = "grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-200 text-slate-800 hover:border-blue-400 disabled:cursor-default disabled:opacity-35";
   return (
     <>
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 text-[13px] text-slate-500">
@@ -149,11 +148,12 @@ function Preview({ res, loading, active, onSelect, onPage, wide = false }: Previ
         <span className="tabular-nums" data-testid="total">{num(res.total)} {t.play.cars}</span>
       </div>
       <ul ref={box} aria-busy={loading} className={`scroll-slim relative grid content-start gap-2.5 grid-cols-1 overflow-y-auto p-3 transition-opacity ${loading ? "opacity-60" : ""} ${wide ? "max-h-[460px] !grid-cols-[repeat(2,minmax(0,1fr))]" : "max-h-[560px] lg:max-h-none lg:min-h-0 lg:flex-1"}`}>
+        {!res.rows.length && <li className="col-span-full px-4 py-16 text-center text-sm">{res.live ? `0 ${t.play.cars}` : t.play.off}</li>}
         {res.rows.map((row, i) => <CarCard key={row.id} row={row} domain={res.source} active={active === i} onSelect={() => onSelect(i)} />)}
       </ul>
       <div className="flex h-14 shrink-0 items-center justify-between border-t border-slate-200 px-3">
         <button type="button" className={arrow} aria-label={t.play.older} disabled={res.page <= 1 || loading} onClick={() => onPage(res.page - 1)}><ChevronLeft className="size-4" /></button>
-        <span className="font-mono text-[13px] text-slate-500 tabular-nums">{num(res.page)} / {num(res.pages)}</span>
+        <span className="font-mono text-[13px] text-slate-500 tabular-nums">{num(res.page)} / {num(Math.max(1, res.pages))}</span>
         <button type="button" className={arrow} aria-label={t.play.newer} disabled={res.page >= res.pages || loading} onClick={() => onPage(res.page + 1)}><ChevronRight className="size-4" /></button>
       </div>
     </>

@@ -13,31 +13,36 @@ export function KeyForm() {
   const [email, setEmail] = useState("");
   const [market, setMarket] = useState("all");
   const [status, setStatus] = useState<"idle" | "sending" | "bad" | "fail">("idle");
-  const [key, setKey] = useState<string | null>(null);
+  const [made, setMade] = useState<{ key?: string; sent: boolean } | null>(null);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return setStatus("bad");
     setStatus("sending");
     try {
-      const res = await fetch("/api/keys", {
+      const res = await fetch("/api/keys/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, market }),
       });
       if (!res.ok) return setStatus(res.status === 400 ? "bad" : "fail");
-      setKey((await res.json()).key);
+      setMade(await res.json());
       setStatus("idle");
     } catch {
       setStatus("fail");
     }
   }
 
-  if (key) {
+  if (made) {
     return (
       <div className="glass animate-rise p-4 sm:p-5">
-        <KeyReady apiKey={key} cc={market === "all" ? "ch" : market} />
-        <button type="button" onClick={() => { setKey(null); setEmail(""); }} className="mt-3 cursor-pointer py-1 text-sm font-medium text-slate-900 hover:text-slate-600">{t.form.again}</button>
+        {made.key ? <KeyReady apiKey={made.key} cc={market === "all" ? "de" : market} mailed={made.sent} /> : (
+          <div role="status">
+            <p className="font-display text-lg font-bold text-slate-900">{t.form.resent}</p>
+            <p className="text-sm text-slate-600">{t.form.resentSub}</p>
+          </div>
+        )}
+        <button type="button" onClick={() => { setMade(null); setEmail(""); }} className="mt-3 cursor-pointer py-1 text-sm font-medium text-blue-600 hover:text-blue-700">{t.form.again}</button>
       </div>
     );
   }
@@ -56,7 +61,7 @@ export function KeyForm() {
         <div className="relative">
           <label htmlFor={`${id}-m`} className="sr-only">{t.form.market}</label>
           <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center">
-            {market === "all" ? <Globe className="size-5 text-slate-900" /> : <Flag cc={market} />}
+            {market === "all" ? <Globe className="size-5 text-blue-600" /> : <Flag cc={market} />}
           </span>
           <select id={`${id}-m`} value={market} onChange={(e) => setMarket(e.target.value)} className="field h-13 cursor-pointer !pl-12">
             <option value="all">{t.form.all}</option>

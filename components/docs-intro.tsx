@@ -11,18 +11,19 @@ const errors: [string, string, string][] = [
   ["403", "market_not_in_plan", "The key was created for another market."],
   ["404", "unknown_market, unknown_make, listing_not_found, not_found", "The thing you asked for does not exist."],
   ["429", "rate_limited", "The limit is used up. Wait until X-RateLimit-Reset."],
+  ["503", "source_unavailable", "The source site is not answering. Try again in a few minutes."],
 ];
 
 export function DocsIntro() {
   const origin = useOrigin();
-  const js = `const res = await fetch("${origin}/v1/ch/cars?make=bmw", {\n  headers: { "x-api-key": "YOUR_KEY" },\n});\nconst { total, rows } = await res.json();`;
+  const js = `const res = await fetch("${origin}/v1/de/cars?make=bmw", {\n  headers: { "x-api-key": "YOUR_KEY" },\n});\nconst { total, rows } = await res.json();`;
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pt-14 sm:px-6">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Documentation</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Every endpoint is a GET request that answers with JSON. The forms below send real requests, so you can try each one before you write any code.</p>
       <nav aria-label="Endpoints" className="mt-7 flex flex-wrap gap-2">
         {[...endpoints.map((e) => [e.id, e.path]), ["fields", "Fields"], ["errors", "Errors"]].map(([id, label]) => (
-          <a key={id} href={`#${id}`} className="flex h-10 items-center rounded-full border border-slate-200 bg-slate-50 px-4 font-mono text-[13px] text-slate-800 hover:border-slate-400 hover:text-slate-900">{label}</a>
+          <a key={id} href={`#${id}`} className="flex h-10 items-center rounded-full border border-slate-200 bg-slate-50 px-4 font-mono text-[13px] text-slate-800 hover:border-blue-400 hover:text-slate-900">{label}</a>
         ))}
       </nav>
       <div className="mt-10 grid gap-4 lg:grid-cols-2">

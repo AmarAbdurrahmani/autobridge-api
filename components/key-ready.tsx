@@ -6,7 +6,7 @@ import { Code } from "./code";
 import { CopyButton } from "./ui";
 
 /** A finished key with its copy button and a first request. */
-export function KeyReady({ apiKey, cc = "ch" }: { apiKey: string; cc?: string }) {
+export function KeyReady({ apiKey, cc = "de", mailed = false }: { apiKey: string; cc?: string; mailed?: boolean }) {
   const { t } = useApp();
   const origin = useOrigin();
   return (
@@ -15,7 +15,7 @@ export function KeyReady({ apiKey, cc = "ch" }: { apiKey: string; cc?: string })
         <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700"><Check className="size-4" /></span>
         <div>
           <p className="font-display text-lg font-bold text-slate-900">{t.form.done}</p>
-          <p className="text-sm text-slate-600">{t.form.doneSub}</p>
+          <p className="text-sm text-slate-600">{t.form.doneSub}{mailed && ` ${t.form.mailed}`}</p>
         </div>
       </div>
       <div className="mt-4 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-1.5 pl-3">

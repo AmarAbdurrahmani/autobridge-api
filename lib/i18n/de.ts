@@ -2,25 +2,27 @@ import type { Dict } from "./en";
 const de: Dict = {
   nav: { markets: "Märkte", how: "So geht’s", demo: "Live-Demo", docs: "Doku", pricing: "Preise", services: "Services", faq: "FAQ", cta: "Gratis-Key holen", menu: "Menü", skip: "Zum Inhalt springen", language: "Sprache" },
   hero: {
-    badge: "API für Autodaten · 25+ Länder live",
-    a: "Die API für Autodaten.", b: "Über 1,5 Millionen Fahrzeuge aus aller Welt.",
-    sub: "Für Händler, Importeure und Marktplätze. Ein Endpunkt pro Land liefert Preise, Kilometerstand, Fotos und den Link zum Originalinserat als sauberes JSON.",
+    badge: "API für Autodaten · 8 Länder live",
+    a: "Die API für Autodaten.", b: "Echte Inserate aus 8 Ländern.",
+    sub: "Für Händler, Importeure und Marktplätze. Ein Endpunkt pro Land liefert Preise, Kilometerstand, Fotos und den Link zum Originalinserat als sauberes JSON. Jetzt live: Deutschland, Italien, Frankreich, Spanien, Niederlande, Belgien, Österreich und Luxemburg.",
+    figures: "Richtwerte pro Markt.",
     readDocs: "Zur Dokumentation", openDemo: "Live-Demo testen",
   },
   form: {
     email: "Deine E-Mail", market: "Markt", all: "Alle Märkte", submit: "GRATIS-Key holen", sending: "Key wird erstellt…",
     note: "Keine Karte. 100 Anfragen pro Tag, gratis.", done: "Dein Key ist fertig", doneSub: "Jetzt kopieren. Er wird nur einmal angezeigt.",
     copy: "Kopieren", copied: "Kopiert", again: "Weiteren Key erstellen", bad: "Gib eine vollständige E-Mail-Adresse ein, z. B. name@firma.de.", fail: "Der Key konnte nicht erstellt werden. Versuche es gleich noch einmal.",
+    mailed: "Wir haben ihn auch an deine E-Mail geschickt.", resent: "Diese E-Mail hat schon einen Key", resentSub: "Wir haben ihn dir per E-Mail geschickt. Sieh auch im Spam-Ordner nach.",
   },
   play: {
     kicker: "Märkte", a: "Öffne ein Land.", b: "Sieh, was zurückkommt.",
     sub: "Wähle einen Markt, filtere nach Marke und lies die Antwort. Klicke auf ein Auto, um seine Zeile im JSON zu finden.",
     list: "Märkte", preview: "Vorschau", cars: "Autos", loading: "Lädt", error: "Die Anfrage ist fehlgeschlagen.", retry: "Erneut versuchen",
-    sample: "Das sind Beispielinserate, damit du das Format testen kannst.", older: "Vorherige Seite", newer: "Nächste Seite",
+    off: "Dieser Markt ist noch nicht angebunden.", older: "Vorherige Seite", newer: "Nächste Seite",
   },
   stats: {
     kicker: "Autostatistik", a: "Wie viele Autos,", b: "Markt für Markt.", sub: "Klicke auf einen Balken, um den Markt in der Demo zu öffnen.",
-    label: "Fahrzeuge im Angebot", note: "Pro Markt gezählt. Die neuen Märkte unten sind noch nicht in der Summe.", balkans: "Balkan", fresh: "Neue Märkte",
+    label: "Fahrzeuge im Angebot", note: "Richtwerte pro Markt, nicht die Zahl der Autos in der API. Inserate gibt es heute nur für Märkte mit dem Zeichen LIVE.", balkans: "Balkan", fresh: "Neue Märkte",
   },
   how: {
     kicker: "So geht’s", a: "So entsteht", b: "eine Zeile.", sub: "Jede Seite schreibt ihre Inserate anders. Du bekommst immer dieselben 13 Felder.",

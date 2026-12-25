@@ -2,25 +2,27 @@ import type { Dict } from "./en";
 const sq: Dict = {
   nav: { markets: "Tregjet", how: "Si funksionon", demo: "Demo live", docs: "Dokumentimi", pricing: "Çmimet", services: "Shërbimet", faq: "Pyetjet", cta: "Merr çelës falas", menu: "Menyja", skip: "Kalo te përmbajtja", language: "Gjuha" },
   hero: {
-    badge: "API për të dhëna veturash · 25+ shtete live",
-    a: "API-ja për të dhëna veturash.", b: "1.5+ milion vetura nga e gjithë bota.",
-    sub: "E ndërtuar për autosallone, importues dhe platforma shitjeje. Pyet një endpoint për cilindo shtet dhe merr çmimin, kilometrat, fotot dhe linkun e shpalljes origjinale si JSON i pastër.",
+    badge: "API për të dhëna veturash · 8 shtete live",
+    a: "API-ja për të dhëna veturash.", b: "Shpallje reale nga 8 shtete.",
+    sub: "E ndërtuar për autosallone, importues dhe platforma shitjeje. Pyet një endpoint për cilindo shtet dhe merr çmimin, kilometrat, fotot dhe linkun e shpalljes origjinale si JSON i pastër. Live tani: Gjermania, Italia, Franca, Spanja, Holanda, Belgjika, Austria dhe Luksemburgu.",
+    figures: "Shifra orientuese për çdo treg.",
     readDocs: "Lexo dokumentimin", openDemo: "Provo demon live",
   },
   form: {
     email: "Email-i yt", market: "Tregu", all: "Të gjitha tregjet", submit: "Merr çelësin FALAS", sending: "Po krijohet çelësi…",
     note: "Pa kartelë. 100 kërkesa në ditë, falas.", done: "Çelësi yt është gati", doneSub: "Kopjoje tani. Shfaqet vetëm një herë.",
     copy: "Kopjo", copied: "U kopjua", again: "Krijo një çelës tjetër", bad: "Shkruaj një email të plotë, p.sh. emri@kompania.com.", fail: "Çelësi nuk u krijua. Provo përsëri pas pak.",
+    mailed: "E dërguam edhe në email-in tënd.", resent: "Ky email e ka tashmë një çelës", resentSub: "Ta dërguam në email. Shiko edhe te spam.",
   },
   play: {
     kicker: "Tregjet", a: "Hap një shtet.", b: "Shiko çfarë përgjigjet.",
     sub: "Zgjidh një treg, filtro sipas markës dhe lexo përgjigjen. Kliko një veturë për ta gjetur rreshtin e saj në JSON.",
     list: "Tregjet", preview: "Pamja", cars: "vetura", loading: "Duke u ngarkuar", error: "Kërkesa dështoi.", retry: "Provo përsëri",
-    sample: "Këto janë shpallje shembull, që ta provosh formatin.", older: "Faqja e mëparshme", newer: "Faqja tjetër",
+    off: "Ky treg ende nuk është i lidhur.", older: "Faqja e mëparshme", newer: "Faqja tjetër",
   },
   stats: {
     kicker: "Statistika", a: "Sa vetura,", b: "treg pas tregu.", sub: "Kliko një shirit për ta hapur atë treg në demo.",
-    label: "Vetura në shitje", note: "Të numëruara për çdo treg. Tregjet e reja më poshtë ende nuk janë në total.", balkans: "Ballkani", fresh: "Tregje të reja",
+    label: "Vetura në shitje", note: "Shifra orientuese për çdo treg, jo numri i veturave në API. Sot kanë shpallje vetëm tregjet me shenjën LIVE.", balkans: "Ballkani", fresh: "Tregje të reja",
   },
   how: {
     kicker: "Si funksionon", a: "Si krijohet", b: "një rresht.", sub: "Çdo faqe i shkruan shpalljet ndryshe. Ti merr gjithmonë të njëjtat 13 fusha.",

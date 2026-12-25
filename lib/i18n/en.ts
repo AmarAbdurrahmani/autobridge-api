@@ -1,25 +1,27 @@
 const en = {
   nav: { markets: "Markets", how: "How it works", demo: "Live Demo", docs: "Docs", pricing: "Pricing", services: "Services", faq: "FAQ", cta: "Get a free key", menu: "Menu", skip: "Skip to content", language: "Language" },
   hero: {
-    badge: "API for car data · 25+ countries live",
-    a: "The API for car data.", b: "1.5+ million vehicles from all over the world.",
-    sub: "Built for dealers, importers and marketplaces. Ask one endpoint for any country and get prices, mileage, photos and the link to the original ad as clean JSON.",
+    badge: "API for car data · 8 countries live",
+    a: "The API for car data.", b: "Real listings from 8 countries.",
+    sub: "Built for dealers, importers and marketplaces. Ask one endpoint for any country and get prices, mileage, photos and the link to the original ad as clean JSON. Live now: Germany, Italy, France, Spain, the Netherlands, Belgium, Austria and Luxembourg.",
+    figures: "Reference figures per market.",
     readDocs: "Read the docs", openDemo: "Try the live demo",
   },
   form: {
     email: "Your email", market: "Market", all: "All markets", submit: "Get your FREE key", sending: "Creating your key…",
     note: "No card. 100 requests a day, free.", done: "Your key is ready", doneSub: "Copy it now. It is shown only once.",
     copy: "Copy", copied: "Copied", again: "Create another key", bad: "Enter a full email address, like name@company.com.", fail: "The key could not be created. Try again in a moment.",
+    mailed: "We also sent it to your email.", resent: "This email already has a key", resentSub: "We sent it to your inbox. Check the spam folder too.",
   },
   play: {
     kicker: "Markets", a: "Open a country.", b: "See what it answers.",
     sub: "Pick a market, filter by make and read the response. Select a car to find its row in the JSON.",
     list: "Markets", preview: "Preview", cars: "cars", loading: "Loading", error: "The request failed.", retry: "Try again",
-    sample: "These are sample listings, so you can test the format.", older: "Previous page", newer: "Next page",
+    off: "This market is not connected yet.", older: "Previous page", newer: "Next page",
   },
   stats: {
     kicker: "Car statistics", a: "How many cars,", b: "market by market.", sub: "Select a bar to open that market in the playground.",
-    label: "Vehicles for sale", note: "Counted per market. New markets below are not in the total yet.", balkans: "Balkans", fresh: "New markets",
+    label: "Vehicles for sale", note: "Reference figures per market, not the number of cars in the API. Only the markets marked LIVE have listings today.", balkans: "Balkans", fresh: "New markets",
   },
   how: {
     kicker: "How it works", a: "How one row", b: "gets made.", sub: "Every site writes its ads differently. You always get the same 13 fields.",

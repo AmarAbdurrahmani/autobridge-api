@@ -1,10 +1,9 @@
 import type { NextRequest } from "next/server";
-import { listMakes, listModels, searchAll } from "@/lib/cars";
 import { clientIp, readKey, takeHit } from "@/lib/keys";
+import { takeSharedHit } from "@/lib/store";
 import { byCc } from "@/lib/markets";
 import { dailyLimit } from "@/lib/plans";
-import { findListing, getCars } from "@/lib/scrapers/cars";
-import { site } from "@/lib/site";
+import { findListing, getAllCars, getCars, isConnected, listMakes, listModels, SourceError } from "@/lib/scrapers/cars";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -28,7 +27,7 @@ export function OPTIONS() {
 export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) {
   const { path } = await ctx.params;
   const q = req.nextUrl.searchParams;
-  const headers: Record<string, string> = { ...cors, "Cache-Control": "no-store", "X-Data-Mode": "sample" };
+  const headers: Record<string, string> = { ...cors, "Cache-Control": "no-store", "X-Data-Mode": "none" };
   const fail = (status: number, code: string, message: string) =>
     Response.json({ error: { code, message } }, { status, headers });
 
@@ -39,7 +38,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
   if (plan === "expired") return fail(401, "expired_key", "This API key has expired.");
   const daily = plan ? dailyLimit[plan.plan] : null;
   const limit = daily ?? (plan ? 600 : 120);
-  const hit = takeHit(key ?? `ip:${clientIp(req)}`, limit, daily ? DAY : 60_000);
+  const hit = key ? await takeSharedHit(key, limit, daily ? DAY : 60_000) : takeHit(`ip:${clientIp(req)}`, limit, 60_000);
   headers["X-RateLimit-Limit"] = String(limit);
   headers["X-RateLimit-Remaining"] = String(hit.remaining);
   headers["X-RateLimit-Reset"] = String(hit.reset);
@@ -52,43 +51,47 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
   const pick = (name: string) => q.get(name)?.toLowerCase().trim() || undefined;
   const query = { make: pick("make"), model: pick("model"), fuel: pick("fuel"), page, limit: perPage };
 
-  const origin = site.url.includes("localhost") ? req.nextUrl.origin : site.url;
   const bound = plan ? plan.market : "all";
 
-  if (path.length === 1 && path[0] === "cars") {
-    if (bound !== "all") return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);
-    return Response.json(searchAll(query, origin), { headers });
-  }
+  const send = (body: object, mode: string) => Response.json(body, { headers: { ...headers, "X-Data-Mode": mode } });
+  try {
+    if (path.length === 1 && path[0] === "cars") {
+      if (bound !== "all") return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);
+      const cars = await getAllCars(query);
+      return send(cars, cars.mode);
+    }
 
-  const [ccRaw, resource] = path;
-  const cc = ccRaw.toLowerCase();
-  if (path.length !== 2) return fail(404, "not_found", "Unknown endpoint. See /docs.");
-  if (!byCc.has(cc)) return fail(404, "unknown_market", `There is no market "${cc}".`);
-  if (bound !== "all" && bound !== cc) return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);
+    const [ccRaw, resource] = path;
+    const cc = ccRaw.toLowerCase();
+    if (path.length !== 2) return fail(404, "not_found", "Unknown endpoint. See /docs.");
+    const market = byCc.get(cc);
+    if (!market) return fail(404, "unknown_market", `There is no market "${cc}".`);
+    if (bound !== "all" && bound !== cc) return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);
+    const live = isConnected(cc), mode = live ? "live" : "none";
 
-  switch (resource) {
-    case "cars": {
-      const cars = (await getCars(cc, query, origin))!;
-      headers["X-Data-Mode"] = cars.mode;
-      return Response.json(cars, { headers });
+    switch (resource) {
+      case "cars": {
+        const cars = await getCars(market, query);
+        return send(cars, cars.mode);
+      }
+      case "listing": {
+        const id = q.get("id");
+        if (!id) return fail(400, "missing_id", "Send the row's id, for example ?id=...");
+        const row = await findListing(cc, id);
+        return row ? send({ cc, ...row }, "cached") : fail(404, "listing_not_found", "No recent listing has this id. Use an id from a new cars response.");
+      }
+      case "makes":
+        return send({ cc, live, makes: await listMakes(cc) }, mode);
+      case "models": {
+        if (!query.make) return fail(400, "missing_make", "Send a make, for example ?make=bmw");
+        const models = await listModels(cc, query.make);
+        return models.length || !live ? send({ cc, live, make: query.make, models }, mode) : fail(404, "unknown_make", `No models for "${query.make}".`);
+      }
+      default:
+        return fail(404, "not_found", "Unknown endpoint. See /docs.");
     }
-    case "listing": {
-      const id = q.get("id");
-      if (!id) return fail(400, "missing_id", "Send the row's id, for example ?id=...");
-      const row = findListing(cc, id, origin);
-      if (row && !/^\d{8}$/.test(id)) headers["X-Data-Mode"] = "cached";
-      return row ? Response.json({ cc, ...row }, { headers }) : fail(404, "listing_not_found", "No listing has this id.");
-    }
-    case "makes":
-      return Response.json({ cc, mode: "sample", makes: listMakes(cc) }, { headers });
-    case "models": {
-      if (!query.make) return fail(400, "missing_make", "Send a make, for example ?make=bmw");
-      const models = listModels(cc, query.make);
-      return models.length
-        ? Response.json({ cc, mode: "sample", make: query.make, models }, { headers })
-        : fail(404, "unknown_make", `No models for "${query.make}".`);
-    }
-    default:
-      return fail(404, "not_found", "Unknown endpoint. See /docs.");
+  } catch (err) {
+    if (err instanceof SourceError) return fail(503, "source_unavailable", err.message);
+    throw err;
   }
 }

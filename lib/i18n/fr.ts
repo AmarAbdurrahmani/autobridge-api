@@ -2,25 +2,27 @@ import type { Dict } from "./en";
 const fr: Dict = {
   nav: { markets: "Marchés", how: "Fonctionnement", demo: "Démo live", docs: "Docs", pricing: "Tarifs", services: "Services", faq: "FAQ", cta: "Clé gratuite", menu: "Menu", skip: "Aller au contenu", language: "Langue" },
   hero: {
-    badge: "API de données auto · 25+ pays en ligne",
-    a: "L’API des données auto.", b: "Plus de 1,5 million de véhicules du monde entier.",
-    sub: "Pour les concessionnaires, importateurs et places de marché. Un endpoint par pays renvoie prix, kilométrage, photos et lien vers l’annonce d’origine, en JSON propre.",
+    badge: "API de données auto · 8 pays en direct",
+    a: "L’API des données auto.", b: "De vraies annonces de 8 pays.",
+    sub: "Pour les concessionnaires, importateurs et places de marché. Un endpoint par pays renvoie prix, kilométrage, photos et lien vers l’annonce d’origine, en JSON propre. En direct : Allemagne, Italie, France, Espagne, Pays-Bas, Belgique, Autriche et Luxembourg.",
+    figures: "Chiffres indicatifs par marché.",
     readDocs: "Lire la doc", openDemo: "Essayer la démo",
   },
   form: {
     email: "Votre e-mail", market: "Marché", all: "Tous les marchés", submit: "Obtenir ma clé GRATUITE", sending: "Création de la clé…",
     note: "Sans carte. 100 requêtes par jour, gratuites.", done: "Votre clé est prête", doneSub: "Copiez-la maintenant. Elle ne s’affiche qu’une fois.",
     copy: "Copier", copied: "Copié", again: "Créer une autre clé", bad: "Saisissez une adresse complète, par exemple nom@societe.com.", fail: "La clé n’a pas pu être créée. Réessayez dans un instant.",
+    mailed: "Nous l’avons aussi envoyée par e-mail.", resent: "Cette adresse a déjà une clé", resentSub: "Nous l’avons envoyée par e-mail. Vérifiez aussi les spams.",
   },
   play: {
     kicker: "Marchés", a: "Ouvrez un pays.", b: "Voyez la réponse.",
     sub: "Choisissez un marché, filtrez par marque et lisez la réponse. Cliquez sur une voiture pour retrouver sa ligne dans le JSON.",
     list: "Marchés", preview: "Aperçu", cars: "voitures", loading: "Chargement", error: "La requête a échoué.", retry: "Réessayer",
-    sample: "Ce sont des annonces d’exemple, pour tester le format.", older: "Page précédente", newer: "Page suivante",
+    off: "Ce marché n’est pas encore connecté.", older: "Page précédente", newer: "Page suivante",
   },
   stats: {
     kicker: "Statistiques", a: "Combien de voitures,", b: "marché par marché.", sub: "Cliquez sur une barre pour ouvrir ce marché dans la démo.",
-    label: "Véhicules en vente", note: "Comptés par marché. Les nouveaux marchés ci-dessous ne sont pas encore dans le total.", balkans: "Balkans", fresh: "Nouveaux marchés",
+    label: "Véhicules en vente", note: "Chiffres indicatifs par marché, pas le nombre de voitures dans l’API. Seuls les marchés marqués LIVE ont des annonces aujourd’hui.", balkans: "Balkans", fresh: "Nouveaux marchés",
   },
   how: {
     kicker: "Fonctionnement", a: "Comment une ligne", b: "est créée.", sub: "Chaque site rédige ses annonces à sa façon. Vous recevez toujours les mêmes 13 champs.",

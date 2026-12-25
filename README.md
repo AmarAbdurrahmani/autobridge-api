@@ -17,17 +17,20 @@ Open http://localhost:3000. Node.js 20.9 or newer is required.
 
 Install Git, Node.js and the [GitHub CLI](https://cli.github.com), then double-click `deploy.bat` (Windows) or run `./deploy.sh` (Mac, Linux). On the first run a browser window asks you to sign in to GitHub and Vercel. The script creates `AmarAbdurrahmani/autobridge-api`, pushes the code, sets `KEY_SECRET` and deploys.
 
-## Real and sample listings
+## Where the listings come from
 
-Every answer has a `mode`: `live` and `cached` rows are real, `sample` rows are generated.
+Every row is a real advert. `live: true` marks a connected market, and `mode` is `live` (read in the last 10 minutes), `cached` (older) or `none` (not connected, no rows).
 
-Germany is real. `lib/scrapers/autoscout24.ts` reads the public search pages of autoscout24.de, keeps each page for 10 minutes and stops for 10 minutes when the site refuses. It says who it is and follows robots.txt. AutoScout24's terms of use still apply, so get their written permission or a data licence before you sell this data. autoscout24.ch answers with a bot check and is not read.
+Connected: Germany, Italy, France, Austria, Belgium, the Netherlands, Spain and Luxembourg. `lib/scrapers/autoscout24.ts` reads the public search pages of AutoScout24, keeps each page for 10 minutes and stops for 10 minutes when a site refuses. It says who it is and follows robots.txt. AutoScout24's terms of use still apply, so get their written permission or a data licence before you sell this data.
 
-All other markets, `/v1/cars`, `/makes` and `/models` use sample data from `lib/cars.ts`. The vehicle counts in `lib/markets.ts` are fixed numbers. To add a market:
+Not connected, and why:
 
-1. Write a source like `lib/scrapers/autoscout24.ts`, add it to `sources` in `lib/scrapers/cars.ts` and set `live: true` in `lib/markets.ts`.
-2. Update the totals in `lib/markets.ts`.
-3. When every market is real, set `NEXT_PUBLIC_DATA_MODE=live` to hide the sample notice in the checkout.
+- **Switzerland:** autoscout24.ch answers with a bot check.
+- **South Korea:** the robots.txt of api.encar.com and ci.encar.com closes both to all automated access.
+- **Kosovo and Albania:** the robots.txt of MerrJep prohibits collecting content for price or listing aggregation.
+- **The others** have no source yet.
+
+The vehicle counts in `lib/markets.ts` are fixed reference numbers. To add a market, write a source like `lib/scrapers/autoscout24.ts`, use it in `lib/scrapers/cars.ts` and add the country code to `LIVE` in `lib/markets.ts`.
 
 ## Where things are
 
@@ -40,11 +43,11 @@ All other markets, `/v1/cars`, `/makes` and `/models` use sample data from `lib/
 | Checkout | `components/checkout-modal.tsx`, `lib/checkout/`, `app/api/checkout/` |
 | Endpoints shown in the docs | `lib/endpoints.ts` |
 | API | `app/v1/[...path]/route.ts` |
-| Free keys and limits | `lib/keys.ts`, `app/api/keys/route.ts` |
+| Free keys and limits | `lib/keys.ts`, `lib/store.ts`, `lib/mail.ts`, `app/api/keys/create/route.ts` |
 
 ## Settings
 
-See `.env.example`. Sign-up emails are not stored: set `LEAD_WEBHOOK_URL` to receive them. The request counter lives in memory per server instance, so use Redis or a database before you sell limits.
+See `.env.example`. With the two `UPSTASH_` variables, each email address gets one free key, saved in Upstash Redis, and requests are counted there. With `RESEND_API_KEY` the key is also emailed. To reach customers, verify a domain in Resend and set `RESEND_FROM`. Without these variables the key is only shown on the page and requests are counted in memory.
 
 ## Payments
 
@@ -62,5 +65,5 @@ Before you sell at volume:
 
 - A key works for 31 days. Use one-time products. For automatic renewals, add a webhook that issues the next key.
 - The card price and currency come from the product you create at Creem or Paddle, so keep them equal to `lib/plans.ts`.
-- Used transactions and request counts are kept in memory. Move both to a database.
+- Used transactions are kept in memory. Move them to a database.
 - Set `LEAD_WEBHOOK_URL` so that you have a record of every payment and key.

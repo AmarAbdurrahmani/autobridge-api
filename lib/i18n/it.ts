@@ -2,25 +2,27 @@ import type { Dict } from "./en";
 const it: Dict = {
   nav: { markets: "Mercati", how: "Come funziona", demo: "Demo live", docs: "Docs", pricing: "Prezzi", services: "Servizi", faq: "FAQ", cta: "Chiave gratuita", menu: "Menu", skip: "Vai al contenuto", language: "Lingua" },
   hero: {
-    badge: "API per dati auto · 25+ paesi online",
-    a: "L’API per i dati auto.", b: "Oltre 1,5 milioni di veicoli da tutto il mondo.",
-    sub: "Per concessionari, importatori e marketplace. Un endpoint per ogni paese restituisce prezzi, chilometri, foto e link all’annuncio originale in JSON pulito.",
+    badge: "API per dati auto · 8 paesi live",
+    a: "L’API per i dati auto.", b: "Annunci reali da 8 paesi.",
+    sub: "Per concessionari, importatori e marketplace. Un endpoint per ogni paese restituisce prezzi, chilometri, foto e link all’annuncio originale in JSON pulito. Live ora: Germania, Italia, Francia, Spagna, Paesi Bassi, Belgio, Austria e Lussemburgo.",
+    figures: "Cifre indicative per mercato.",
     readDocs: "Leggi la documentazione", openDemo: "Prova la demo live",
   },
   form: {
     email: "La tua email", market: "Mercato", all: "Tutti i mercati", submit: "Ottieni la chiave GRATIS", sending: "Creazione della chiave…",
     note: "Senza carta. 100 richieste al giorno, gratis.", done: "La tua chiave è pronta", doneSub: "Copiala ora. Viene mostrata una sola volta.",
     copy: "Copia", copied: "Copiato", again: "Crea un’altra chiave", bad: "Inserisci un’email completa, ad esempio nome@azienda.com.", fail: "Non è stato possibile creare la chiave. Riprova tra poco.",
+    mailed: "L’abbiamo inviata anche alla tua email.", resent: "Questa email ha già una chiave", resentSub: "Te l’abbiamo inviata per email. Controlla anche lo spam.",
   },
   play: {
     kicker: "Mercati", a: "Apri un paese.", b: "Guarda la risposta.",
     sub: "Scegli un mercato, filtra per marca e leggi la risposta. Seleziona un’auto per trovare la sua riga nel JSON.",
     list: "Mercati", preview: "Anteprima", cars: "auto", loading: "Caricamento", error: "La richiesta non è riuscita.", retry: "Riprova",
-    sample: "Questi sono annunci di esempio, per provare il formato.", older: "Pagina precedente", newer: "Pagina successiva",
+    off: "Questo mercato non è ancora collegato.", older: "Pagina precedente", newer: "Pagina successiva",
   },
   stats: {
     kicker: "Statistiche", a: "Quante auto,", b: "mercato per mercato.", sub: "Seleziona una barra per aprire quel mercato nella demo.",
-    label: "Veicoli in vendita", note: "Contati per mercato. I nuovi mercati qui sotto non sono ancora nel totale.", balkans: "Balcani", fresh: "Nuovi mercati",
+    label: "Veicoli in vendita", note: "Cifre indicative per mercato, non il numero di auto nell’API. Oggi hanno annunci solo i mercati con il segno LIVE.", balkans: "Balcani", fresh: "Nuovi mercati",
   },
   how: {
     kicker: "Come funziona", a: "Come nasce", b: "una riga.", sub: "Ogni sito scrive gli annunci a modo suo. Tu ricevi sempre gli stessi 13 campi.",

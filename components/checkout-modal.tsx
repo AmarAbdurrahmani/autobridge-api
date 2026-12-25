@@ -7,8 +7,9 @@ import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "rea
 import { networkById, networks, type Network, type NetworkId, type PublicQuote } from "@/lib/checkout/networks";
 import { loadPaddle } from "@/lib/checkout/paddle-client";
 import { checkoutText, errorText } from "@/lib/i18n/checkout";
+import { markets } from "@/lib/markets";
 import { currencies, planIds, type Currency, type PaidPlan } from "@/lib/plans";
-import { site, waLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
 import { useApp } from "./app-provider";
 import { BrandIcon } from "./brand-icon";
 import { KeyReady } from "./key-ready";
@@ -55,7 +56,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
         <div data-scroll className="scroll-slim relative max-h-[calc(100dvh-1.5rem)] overflow-x-hidden overflow-y-auto p-5 sm:max-h-[calc(100dvh-3rem)] sm:p-8">
           <div className="flex items-center justify-between gap-4">
             <h2 id={`${id}-title`} className="text-xl font-bold">{key ? c.thanks : c.title}</h2>
-            <button type="button" onClick={() => box.current?.close()} aria-label={c.close} className="grid size-11 cursor-pointer place-items-center rounded-xl border border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900"><X className="size-5" /></button>
+            <button type="button" onClick={() => box.current?.close()} aria-label={c.close} className="grid size-11 cursor-pointer place-items-center rounded-xl border border-slate-200 text-slate-600 hover:border-blue-400 hover:text-slate-900"><X className="size-5" /></button>
           </div>
 
           <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
@@ -68,7 +69,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
 
           {key ? <div className="mt-5"><KeyReady apiKey={key} /></div> : (
             <>
-              {site.dataMode === "sample" && <p className="mt-3 px-1 text-sm text-slate-500">{c.sampleNote}</p>}
+              {markets.some((m) => !m.live) && <p className="mt-3 px-1 text-sm text-slate-500">{c.sampleNote}</p>}
               <div role="tablist" aria-label={c.title} className="mt-5 grid grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-slate-50 p-1"
                 onKeyDown={(e) => {
                   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -78,8 +79,8 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
                 }}>
                 {tabs.map(({ id: name, label, sub, Icon }) => (
                   <button key={name} id={`${id}-${name}`} type="button" role="tab" aria-selected={tab === name} aria-controls={`${id}-panel`} tabIndex={tab === name ? 0 : -1} onClick={() => setTab(name)}
-                    className={`flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-xl border px-2 py-2 text-sm font-semibold transition ${tab === name ? "border-slate-900 bg-slate-100 text-slate-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
-                    <Icon aria-hidden className="hidden size-5 shrink-0 text-slate-900 sm:block" />
+                    className={`flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-xl border px-2 py-2 text-sm font-semibold transition ${tab === name ? "border-blue-600 bg-blue-50 text-blue-700" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+                    <Icon aria-hidden className="hidden size-5 shrink-0 text-blue-600 sm:block" />
                     <span>{label}{sub && <span className="block text-xs font-normal text-slate-500">{sub}</span>}</span>
                   </button>
                 ))}
@@ -93,7 +94,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
                       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
                         {networks.map((n) => (
                           <button key={n.id} type="button" aria-pressed={network === n.id} onClick={() => setNetwork(n.id)}
-                            className={`h-11 cursor-pointer rounded-xl border text-sm font-semibold transition ${network === n.id ? "border-slate-900 bg-slate-100 text-slate-900" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-400 hover:text-slate-900"}`}>{n.label}</button>
+                            className={`h-11 cursor-pointer rounded-xl border text-sm font-semibold transition ${network === n.id ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-400 hover:text-slate-900"}`}>{n.label}</button>
                         ))}
                       </div>
                       <CryptoPay key={network} plan={plan} network={networkById.get(network)!} email={email} emailField={emailField} onPaid={setKey} />
@@ -118,7 +119,7 @@ function Problem({ code, plan }: { code: string; plan: string }) {
     <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[15px] text-amber-900">
       <p>{errorText(c, code)}</p>
       {!code.startsWith("invalid_") && (
-        <a href={waLink(`Hi Amar, I would like the AutoBridge API ${plan} plan. (${code})`)} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-2 py-1 font-semibold text-slate-900 hover:text-slate-600">
+        <a href={waLink(`Hi Amar, I would like the AutoBridge API ${plan} plan. (${code})`)} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-2 py-1 font-semibold text-blue-600 hover:text-blue-700">
           <BrandIcon name="whatsapp" className="size-4 text-emerald-700" />{c.help}
         </a>
       )}

@@ -7,23 +7,25 @@ export type Market = {
   total: number;
   /** New markets are listed but not yet added to the vehicle counter. */
   isNew?: boolean;
-  /** Has a real source in lib/scrapers. The others answer with sample rows. */
+  /** Has a real source in lib/scrapers. The others answer without rows. */
   live?: boolean;
   cities: string[];
 };
 
+const LIVE = ["de", "it", "fr", "at", "be", "nl", "es", "lu"];
+
 const m = (
   cc: string, name: string, src: string, domain: string, cur: string,
   total: number, cities: string, isNew = false,
-): Market => ({ cc, name, src, domain, cur, total, cities: cities.split("|"), ...(isNew && { isNew }) });
+): Market => ({ cc, name, src, domain, cur, total, cities: cities.split("|"), ...(isNew && { isNew }), ...(LIVE.includes(cc) && { live: true }) });
 
 export const markets: Market[] = [
-  { ...m("de", "Germany", "as24", "autoscout24.de", "EUR", 519599, "Berlin|München|Hamburg|Köln|Stuttgart|Leipzig"), live: true },
+  m("de", "Germany", "as24", "autoscout24.de", "EUR", 519599, "Berlin|München|Hamburg|Köln|Stuttgart|Leipzig"),
   m("ch", "Switzerland", "as24", "autoscout24.ch", "CHF", 77232, "Zürich|Bern|Basel|Luzern|Winterthur|Genève"),
   m("kr", "South Korea", "encar", "encar.com", "KRW", 210480, "서울|부산|인천|대구|수원|대전"),
-  m("at", "Austria", "wh", "willhaben.at", "EUR", 69092, "Wien|Graz|Linz|Salzburg|Innsbruck"),
+  m("at", "Austria", "as24", "autoscout24.at", "EUR", 69092, "Wien|Graz|Linz|Salzburg|Innsbruck"),
   m("it", "Italy", "as24", "autoscout24.it", "EUR", 158953, "Milano|Roma|Torino|Bologna|Verona"),
-  m("fr", "France", "lc", "lacentrale.fr", "EUR", 42030, "Paris|Lyon|Marseille|Lille|Bordeaux"),
+  m("fr", "France", "as24", "autoscout24.fr", "EUR", 42030, "Paris|Lyon|Marseille|Lille|Bordeaux"),
   m("gb", "United Kingdom", "ph", "pistonheads.com", "GBP", 38214, "London|Manchester|Leeds|Bristol|Glasgow", true),
   m("ca", "Canada", "at", "autotrader.ca", "CAD", 274255, "Toronto|Montréal|Vancouver|Calgary|Ottawa"),
   m("xk", "Kosovo", "mj", "merrjep.com", "EUR", 11240, "Prishtinë|Prizren|Pejë|Gjakovë|Ferizaj|Gjilan"),
@@ -49,6 +51,7 @@ export const markets: Market[] = [
 ];
 
 export const byCc = new Map(markets.map((x) => [x.cc, x]));
+export const liveCount = markets.filter((x) => x.live).length;
 export const defaultMarket = markets[0];
 
 export const BALKANS = ["xk", "al", "mk", "ba", "hr"];

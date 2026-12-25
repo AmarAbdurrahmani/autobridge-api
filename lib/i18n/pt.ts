@@ -2,25 +2,27 @@ import type { Dict } from "./en";
 const pt: Dict = {
   nav: { markets: "Mercados", how: "Como funciona", demo: "Demo ao vivo", docs: "Docs", pricing: "Preços", services: "Serviços", faq: "FAQ", cta: "Chave grátis", menu: "Menu", skip: "Ir para o conteúdo", language: "Idioma" },
   hero: {
-    badge: "API de dados automóveis · 25+ países online",
-    a: "A API de dados automóveis.", b: "Mais de 1,5 milhões de veículos de todo o mundo.",
-    sub: "Para stands, importadores e marketplaces. Um endpoint por país devolve preços, quilómetros, fotos e o link do anúncio original em JSON limpo.",
+    badge: "API de dados automóveis · 8 países ao vivo",
+    a: "A API de dados automóveis.", b: "Anúncios reais de 8 países.",
+    sub: "Para stands, importadores e marketplaces. Um endpoint por país devolve preços, quilómetros, fotos e o link do anúncio original em JSON limpo. Ao vivo: Alemanha, Itália, França, Espanha, Países Baixos, Bélgica, Áustria e Luxemburgo.",
+    figures: "Valores indicativos por mercado.",
     readDocs: "Ler a documentação", openDemo: "Experimentar a demo",
   },
   form: {
     email: "O seu email", market: "Mercado", all: "Todos os mercados", submit: "Obter a chave GRÁTIS", sending: "A criar a chave…",
     note: "Sem cartão. 100 pedidos por dia, grátis.", done: "A sua chave está pronta", doneSub: "Copie-a agora. Só é mostrada uma vez.",
     copy: "Copiar", copied: "Copiado", again: "Criar outra chave", bad: "Escreva um email completo, por exemplo nome@empresa.com.", fail: "Não foi possível criar a chave. Tente de novo dentro de momentos.",
+    mailed: "Também a enviámos para o seu email.", resent: "Este email já tem uma chave", resentSub: "Enviámo-la para o seu email. Veja também o spam.",
   },
   play: {
     kicker: "Mercados", a: "Abra um país.", b: "Veja a resposta.",
     sub: "Escolha um mercado, filtre por marca e leia a resposta. Selecione um carro para encontrar a sua linha no JSON.",
     list: "Mercados", preview: "Pré-visualização", cars: "carros", loading: "A carregar", error: "O pedido falhou.", retry: "Tentar de novo",
-    sample: "Estes são anúncios de exemplo, para testar o formato.", older: "Página anterior", newer: "Página seguinte",
+    off: "Este mercado ainda não está ligado.", older: "Página anterior", newer: "Página seguinte",
   },
   stats: {
     kicker: "Estatísticas", a: "Quantos carros,", b: "mercado a mercado.", sub: "Selecione uma barra para abrir esse mercado na demo.",
-    label: "Veículos à venda", note: "Contados por mercado. Os novos mercados abaixo ainda não estão no total.", balkans: "Balcãs", fresh: "Novos mercados",
+    label: "Veículos à venda", note: "Valores indicativos por mercado, não o número de carros na API. Hoje só os mercados com a marca LIVE têm anúncios.", balkans: "Balcãs", fresh: "Novos mercados",
   },
   how: {
     kicker: "Como funciona", a: "Como se faz", b: "uma linha.", sub: "Cada site escreve os anúncios à sua maneira. Recebe sempre os mesmos 13 campos.",

@@ -20,7 +20,7 @@ export function Pricing() {
         <div role="group" aria-label={t.pricing.currency} className="flex rounded-xl border border-slate-200 bg-slate-50 p-1">
           {(Object.keys(currencies) as Currency[]).map((c) => (
             <button key={c} type="button" aria-pressed={cur === c} onClick={() => setCur(c)}
-              className={`h-10 cursor-pointer rounded-lg px-4 text-sm font-semibold transition ${cur === c ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`}>
+              className={`h-10 cursor-pointer rounded-lg px-4 text-sm font-semibold transition ${cur === c ? "bg-blue-600 text-white" : "text-slate-600 hover:text-slate-900"}`}>
               {currencies[c].label}
             </button>
           ))}
@@ -31,10 +31,10 @@ export function Pricing() {
           const popular = i === 2;
           const price = `${sign}${num(prices[planIds[i]])}`;
           return (
-            <li key={plan.n} className={`glass flex flex-col p-6 ${popular ? "!border-slate-900 !bg-slate-100" : "glass-hover"}`}>
+            <li key={plan.n} className={`glass flex flex-col p-6 ${popular ? "!border-blue-600 ring-1 ring-blue-600" : "glass-hover"}`}>
               <div className="flex min-h-7 items-center justify-between gap-2">
                 <h3 className="text-lg font-bold">{plan.n}</h3>
-                {popular && <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-bold text-white">{t.pricing.popular}</span>}
+                {popular && <span className="rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">{t.pricing.popular}</span>}
               </div>
               <p className="mt-4 flex flex-wrap items-baseline gap-x-1.5">
                 <span data-testid={`price-${i}`} className="font-display text-[2.6rem] leading-none font-bold tracking-tight text-slate-900 tabular-nums">{price}</span>
@@ -43,7 +43,7 @@ export function Pricing() {
               <p className="mt-4 font-semibold text-slate-900">{plan.q}</p>
               <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{plan.d}</p>
               <ul className="mt-5 mb-7 grid gap-2.5 border-t border-slate-200 pt-5 text-[15px]">
-                {plan.f.map((f) => <li key={f} className="flex gap-2.5"><Check aria-hidden className="mt-1 size-4 shrink-0 text-slate-900" />{f}</li>)}
+                {plan.f.map((f) => <li key={f} className="flex gap-2.5"><Check aria-hidden className="mt-1 size-4 shrink-0 text-blue-600" />{f}</li>)}
               </ul>
               {i === 0
                 ? <a href="#get-key" className="btn-ghost mt-auto h-12 px-4 text-center">{plan.c}</a>

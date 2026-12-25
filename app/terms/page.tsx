@@ -19,7 +19,7 @@ export default function Page() {
       sections={[
         ["The service", <>
           <p>{site.brand} is a web API that returns vehicle listing data as JSON: for example make, model, price, mileage, a picture and a source link.</p>
-          <p>Where the website shows a sample data notice, the listings are generated examples for testing the format. They are not real offers.</p>
+          <p>Not every market is connected. The website and the field “live” in each answer show which ones are. A market that is not connected returns no listings.</p>
         </>],
         ["API keys", <ul key="b">
           <li>You must give a valid email address and be at least 18 years old, or act for a company.</li>

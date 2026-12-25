@@ -22,7 +22,7 @@ export function Faq() {
               <h3>
                 <button type="button" aria-expanded={on} aria-controls={`${id}-${i}`} onClick={() => setOpen(on ? null : i)}
                   className="flex min-h-15 w-full cursor-pointer items-center justify-between gap-5 rounded-2xl px-5 py-4 text-left text-[17px] font-semibold text-slate-900 sm:px-6">
-                  {item.q}<Plus aria-hidden className={`size-5 shrink-0 text-slate-900 transition-transform duration-200 ${on ? "rotate-45" : ""}`} />
+                  {item.q}<Plus aria-hidden className={`size-5 shrink-0 text-blue-600 transition-transform duration-200 ${on ? "rotate-45" : ""}`} />
                 </button>
               </h3>
               <div id={`${id}-${i}`} inert={!on} className={`grid transition-[grid-template-rows] duration-300 ${on ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
@@ -42,7 +42,7 @@ export function Cta() {
     <Section className="!pt-4">
       <div className="glass relative overflow-hidden px-6 py-14 text-center sm:px-10 sm:py-20">
         <div className="relative">
-          <h2 className="mx-auto max-w-2xl text-3xl leading-tight font-bold tracking-tight sm:text-5xl">{t.cta.a} <span className="text-slate-500">{t.cta.b}</span></h2>
+          <h2 className="mx-auto max-w-2xl text-3xl leading-tight font-bold tracking-tight sm:text-5xl">{t.cta.a} <span className="text-blue-600">{t.cta.b}</span></h2>
           <p className="mt-4 text-lg text-slate-600">{t.cta.sub}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="#get-key" className="btn-primary h-13 px-7">{t.nav.cta}<ArrowRight className="size-4" /></a>

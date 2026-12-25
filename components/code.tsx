@@ -57,7 +57,7 @@ export const Code = memo(function Code({ code, lang, activeRow = null, numbers =
     <div ref={box} tabIndex={0} role="region" aria-label={label} className={`scroll-slim relative overflow-auto bg-slate-50 py-4 font-mono text-[12.5px] leading-[1.7] text-slate-600 ${className}`}>
       <pre className="w-max min-w-full font-mono">
         {lines.map(({ text, own }, i) => (
-          <div key={i} data-row={own >= 0 ? own : undefined} className={`pr-6 ${own >= 0 && own === activeRow ? "bg-slate-100" : ""}`}>
+          <div key={i} data-row={own >= 0 ? own : undefined} className={`pr-6 ${own >= 0 && own === activeRow ? "bg-blue-100/70" : ""}`}>
             {numbers && <span aria-hidden className="mr-5 inline-block w-11 text-right text-slate-400 select-none">{i + 1}</span>}
             {!numbers && <span aria-hidden className="inline-block w-4" />}
             {painters[lang](text)}

@@ -24,6 +24,8 @@ export default function Page() {
         ["Who receives it", <>
           <ul>
             <li><strong className="text-slate-900">Vercel</strong> hosts the website and the API and processes technical logs.</li>
+            <li><strong className="text-slate-900">Upstash</strong> stores free keys with their email address, and counts requests.</li>
+            <li><strong className="text-slate-900">Resend</strong> delivers the email with your key.</li>
             <li><strong className="text-slate-900">Paddle.com</strong> handles card, PayPal and Apple Pay orders as Merchant of Record, under its own <TextLink href="https://www.paddle.com/legal/privacy">privacy policy</TextLink>.</li>
             <li><strong className="text-slate-900">Blockchain services</strong> (TronGrid, BNB Smart Chain nodes and mempool.space) receive the details needed to look a crypto payment up. Blockchain transactions are public and permanent.</li>
             <li><strong className="text-slate-900">WhatsApp</strong>, if you choose to contact us there.</li>

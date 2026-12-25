@@ -2,7 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { PAID_DAYS, planIds, type PaidPlan, type PlanId } from "./plans";
 
 /*
- * Keys are signed, not stored: ab_<plan>_<market>_<expiry>_<id>_<signature>.
+ * Keys are signed, so they work without a database: ab_<plan>_<market>_<expiry>_<id>_<signature>.
  * KEY_SECRET must be set in production. Without it free keys use a public
  * fallback, and paid keys and payments are switched off.
  */
@@ -37,8 +37,8 @@ export function readKey(key: string): { plan: PlanId; market: string } | "invali
 }
 
 /*
- * In-memory counter. It is per server instance, so for strict limits across
- * several instances swap it for Redis or your database.
+ * In-memory counter, per server instance. Keys are counted for all instances
+ * together by takeSharedHit in lib/store.ts.
  */
 const hits = new Map<string, { n: number; reset: number }>();
 export function takeHit(who: string, limit: number, windowMs: number) {
