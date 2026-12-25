@@ -25,6 +25,17 @@ export function HeroCar({ row, delay }: { row: CarRow; delay: number }) {
   );
 }
 
+/** Stands in for a HeroCar while a market loads. It appears a moment later, so quick answers do not flicker. */
+export function HeroCarSkeleton() {
+  return (
+    <li aria-hidden className="animate-rise flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-2.5 [animation-delay:120ms] sm:gap-4">
+      <span className="skeleton h-15 w-24 shrink-0 sm:h-[4.25rem] sm:w-28" />
+      <span className="grid flex-1 gap-2.5"><span className="skeleton h-4 w-4/5" /><span className="skeleton h-3 w-2/5" /></span>
+      <span className="skeleton mr-1.5 hidden h-5 w-20 sm:block" />
+    </li>
+  );
+}
+
 /** Full card used in the playground preview. Selecting it marks the matching JSON row. */
 export function CarCard({ row, domain, active, onSelect }: { row: CarRow; domain: string; active: boolean; onSelect: () => void }) {
   const { t, money, num } = useApp();

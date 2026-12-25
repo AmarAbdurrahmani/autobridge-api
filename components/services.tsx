@@ -21,7 +21,7 @@ export function Services() {
         <span>{s.talk} <strong className="font-semibold whitespace-nowrap text-slate-900">WhatsApp {site.whatsapp}</strong></span>
       </a>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <article className="glass relative flex flex-col overflow-hidden p-7 sm:p-10 md:col-span-2 lg:row-span-2">
+        <article className="glass glass-hover relative flex flex-col overflow-hidden p-7 sm:p-10 md:col-span-2 lg:row-span-2">
           <div className="relative flex flex-1 flex-col">
             <p className="text-sm font-semibold text-blue-600">{s.tag}</p>
             <h3 className="mt-3 max-w-md text-3xl leading-tight font-bold tracking-tight sm:text-[2.6rem]">{s.main.t}</h3>

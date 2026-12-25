@@ -7,17 +7,13 @@ export type Market = {
   total: number;
   /** New markets are listed but not yet added to the vehicle counter. */
   isNew?: boolean;
-  /** Has a real source in lib/scrapers. The others answer without rows. */
-  live?: boolean;
   cities: string[];
 };
-
-const LIVE = ["de", "it", "fr", "at", "be", "nl", "es", "lu"];
 
 const m = (
   cc: string, name: string, src: string, domain: string, cur: string,
   total: number, cities: string, isNew = false,
-): Market => ({ cc, name, src, domain, cur, total, cities: cities.split("|"), ...(isNew && { isNew }), ...(LIVE.includes(cc) && { live: true }) });
+): Market => ({ cc, name, src, domain, cur, total, cities: cities.split("|"), ...(isNew && { isNew }) });
 
 export const markets: Market[] = [
   m("de", "Germany", "as24", "autoscout24.de", "EUR", 519599, "Berlin|München|Hamburg|Köln|Stuttgart|Leipzig"),
@@ -51,7 +47,6 @@ export const markets: Market[] = [
 ];
 
 export const byCc = new Map(markets.map((x) => [x.cc, x]));
-export const liveCount = markets.filter((x) => x.live).length;
 export const defaultMarket = markets[0];
 
 export const BALKANS = ["xk", "al", "mk", "ba", "hr"];

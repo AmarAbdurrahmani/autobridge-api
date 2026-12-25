@@ -14,7 +14,7 @@ const makes = ["any", "bmw", "mercedes-benz", "audi", "volkswagen", "porsche", "
 const tabs = ["cars.json", "request.sh", "market.yml"] as const;
 
 export function Playground({ initial }: { initial: CarsResponse }) {
-  const { t, market, setMarket, country } = useApp();
+  const { t, market, setMarket, country, live } = useApp();
   const origin = useOrigin();
   const [tab, setTab] = useState<(typeof tabs)[number]>("cars.json");
   const [make, setMake] = useState("any");
@@ -43,7 +43,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
   const files = useMemo(() => ({
     "cars.json": JSON.stringify(res, null, 2),
     "request.sh": `# ${market.name}${make === "any" ? "" : `, ${make}`}, page ${page}\ncurl "${origin}${path}" \\\n  -H "x-api-key: YOUR_KEY"`,
-    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${market.domain}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\nlive: ${res.live}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
+    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${res.source}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\nlive: ${res.live}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
   }), [res, market, make, page, origin, path]);
 
   const previewProps: PreviewProps = {
@@ -60,7 +60,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
           <p className="truncate font-mono text-[13px] text-slate-500">autobridge / markets / <span className="text-slate-900">{market.name.toLowerCase()}</span></p>
           <span className="ml-auto flex items-center gap-3">
             <span className="hidden font-mono text-xs text-slate-500 tabular-nums sm:inline" aria-live="polite">{loading ? `${t.play.loading}…` : ms ? `${ms} ms` : ""}</span>
-            <LiveDot mode={error ? "none" : res.mode} />
+            <LiveDot mode={error ? "error" : res.mode} />
           </span>
         </div>
 
@@ -76,7 +76,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
                       className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors lg:h-10 lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 ${on ? "border-blue-600 bg-blue-600 font-semibold text-white lg:border-blue-600" : "border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-slate-900 lg:border-transparent"}`}>
                       <Flag cc={m.cc} />
                       <span className="truncate">{country(m.cc)}</span>
-                      {m.live && <span className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">LIVE</span>}
+                      {live.includes(m.cc) && <span className="ml-auto rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">LIVE</span>}
                     </button>
                   </li>
                 );

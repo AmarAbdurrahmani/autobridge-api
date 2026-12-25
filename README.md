@@ -30,7 +30,20 @@ Not connected, and why:
 - **Kosovo and Albania:** the robots.txt of MerrJep prohibits collecting content for price or listing aggregation.
 - **The others** have no source yet.
 
-The vehicle counts in `lib/markets.ts` are fixed reference numbers. To add a market, write a source like `lib/scrapers/autoscout24.ts`, use it in `lib/scrapers/cars.ts` and add the country code to `LIVE` in `lib/markets.ts`.
+### Partner feeds for Switzerland, South Korea and Kosovo
+
+These three markets show listings that you send yourself, from a source that allows it. Set `ADMIN_INGEST_SECRET`, copy `feed.example.json`, fill in real listings and send the file:
+
+```sh
+curl -X POST https://your-domain/api/v1/ingest -H "x-admin-secret: YOUR_SECRET" -H "Content-Type: application/json" --data-binary @feed-ch.json
+```
+
+- Each delivery replaces the market's earlier listings and stays in Upstash (`listings:<cc>`) for 24 hours. After that the market shows "Coming soon" until the next delivery.
+- At most 500 listings, each with all 13 fields. If one is wrong, nothing is saved and the answer names the row and the fields. An empty `rows` list removes the market's listings.
+- The title `t` must contain the make, for example "2021 BMW X5", because `?make=` searches the title.
+- Send only listings and photos you may publish. Do not send pages collected from sites that forbid it, such as the three above.
+
+The vehicle counts in `lib/markets.ts` are fixed reference numbers. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
 
 ## Where things are
 

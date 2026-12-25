@@ -63,7 +63,7 @@ export function CopyButton({ text, className = "", label }: { text: string; clas
 
 export function SectionHead({ kicker, a, b, sub, center = false }: { kicker: string; a: string; b: string; sub?: string; center?: boolean }) {
   return (
-    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <div data-reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p className="text-sm font-semibold text-blue-600">{kicker}</p>
       <h2 className="mt-3 text-3xl leading-[1.12] font-bold tracking-tight sm:text-[2.75rem]">
         {a} <span className="text-blue-600">{b}</span>
@@ -78,12 +78,12 @@ export function Section({ id, children, className = "" }: { id?: string; childre
 }
 
 /** Says whether the rows on screen are real. */
-export function LiveDot({ mode, dark = false }: { mode: Mode; dark?: boolean }) {
-  if (mode === "none") return <span className={`font-mono text-xs font-semibold ${dark ? "text-slate-300" : "text-slate-500"}`}>OFFLINE</span>;
+export function LiveDot({ mode, dark = false }: { mode: Mode | "error"; dark?: boolean }) {
+  if (mode === "none" || mode === "error") return <span className={`font-mono text-xs font-semibold ${dark ? "text-slate-300" : "text-slate-500"}`}>{mode === "none" ? "COMING SOON" : "OFFLINE"}</span>;
   return (
     <span className={`inline-flex items-center gap-2 font-mono text-xs font-semibold ${dark ? "text-emerald-300" : "text-emerald-700"}`}>
       <span className="relative flex size-2">
-        <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-70" />
+        <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-50 [animation-duration:2s]" />
         <span className="relative size-2 rounded-full bg-emerald-500" />
       </span>
       {mode === "live" ? "LIVE" : "CACHED"}

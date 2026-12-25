@@ -3,7 +3,7 @@ import { clientIp, readKey, takeHit } from "@/lib/keys";
 import { renewedPlan, takeSharedHit } from "@/lib/store";
 import { byCc } from "@/lib/markets";
 import { dailyLimit } from "@/lib/plans";
-import { findListing, getAllCars, getCars, isConnected, listMakes, listModels, SourceError } from "@/lib/scrapers/cars";
+import { findListing, getAllCars, getCars, isLive, listMakes, listModels, SourceError } from "@/lib/scrapers/cars";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -76,7 +76,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
     const market = byCc.get(cc);
     if (!market) return fail(404, "unknown_market", `There is no market "${cc}".`);
     if (bound !== "all" && bound !== cc) return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);
-    const live = isConnected(cc), mode = live ? "live" : "none";
+    const live = await isLive(cc), mode = live ? "live" : "none";
 
     switch (resource) {
       case "cars": {

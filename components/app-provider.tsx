@@ -25,13 +25,17 @@ type Ctx = {
   setLocale: (l: Locale) => void;
   market: Market;
   setMarket: (cc: string) => void;
+  /** Country codes that have listings now. */
+  live: string[];
+  /** Fills {n} and {list} in a text with the number and the names of the live countries. */
+  withLive: (text: string) => string;
   country: (cc: string) => string;
   num: (n: number, decimals?: number) => string;
   money: (n: number, cur: string) => string;
 };
 const AppContext = createContext<Ctx | null>(null);
 
-export function AppProvider({ children }: { children: ReactNode }) {
+export function AppProvider({ live, children }: { live: string[]; children: ReactNode }) {
   const locale = useSyncExternalStore(subscribe, readLocale, () => "en" as Locale);
   const [market, setMarketState] = useState<Market>(defaultMarket);
 
@@ -47,13 +51,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Ctx>(() => {
     const names = locale === "en" ? null : new Intl.DisplayNames([locale], { type: "region" });
     const format = new Intl.NumberFormat(locale === "en" ? "en-US" : locale, { useGrouping: "always" } as Intl.NumberFormatOptions);
+    const country = (cc: string) => names?.of(cc.toUpperCase()) ?? byCc.get(cc)?.name ?? cc;
+    const list = new Intl.ListFormat(locale === "en" ? "en-GB" : locale).format(live.map(country));
     return {
+      live, withLive: (text) => text.replace("{n}", String(live.length)).replace("{list}", list),
       t: dictionaries[locale], locale, setLocale, market, setMarket,
-      country: (cc) => names?.of(cc.toUpperCase()) ?? byCc.get(cc)?.name ?? cc,
+      country,
       num: (n, decimals) => (decimals ? n.toLocaleString(locale === "en" ? "en-US" : locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : format.format(n)),
       money: (n, cur) => `${cur} ${format.format(n)}`,
     };
-  }, [locale, market, setLocale, setMarket]);
+  }, [locale, market, live, setLocale, setMarket]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

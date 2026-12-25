@@ -3,9 +3,9 @@
 import { ArrowRight, Globe } from "lucide-react";
 import { useState } from "react";
 import type { CarsResponse } from "@/lib/cars";
-import { BALKANS, byCc, liveCount } from "@/lib/markets";
+import { BALKANS, byCc } from "@/lib/markets";
 import { useApp } from "./app-provider";
-import { HeroCar } from "./car-card";
+import { HeroCar, HeroCarSkeleton } from "./car-card";
 import { KeyForm } from "./key-form";
 import { Flag, LiveDot, Logo } from "./ui";
 import { useApi } from "./use-api";
@@ -19,21 +19,23 @@ const tiles: { cc: string; flags: string[]; count: string }[] = [
 ];
 
 export function Hero({ initial }: { initial: CarsResponse }) {
-  const { t, country } = useApp();
+  const { t, country, live, withLive } = useApp();
   const [cc, setCc] = useState("de");
   const endpoint = cc === "all" ? "/v1/cars" : `/v1/${cc}/cars`;
   const { data, error, loading, retry } = useApi<CarsResponse>(`${endpoint}?limit=3`, initial);
+  // The last answer stays in `data`, so it can still belong to the country chosen before.
+  const switching = loading && data!.cc !== cc;
 
   return (
     <section className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 pt-14 pb-16 sm:px-6 lg:grid-cols-[1.02fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
       <div className="min-w-0">
         <p className="inline-flex items-center gap-2.5 rounded-full border border-blue-100 bg-white/75 px-3.5 py-1.5 text-sm text-slate-800">
-          <span className="size-2 rounded-full bg-emerald-500" />{t.hero.badge}
+          <span className="size-2 rounded-full bg-emerald-500" />{withLive(t.hero.badge)}
         </p>
         <h1 className="mt-6 text-[2.5rem] leading-[1.05] font-bold tracking-[-0.03em] sm:text-6xl">
-          {t.hero.a} <span className="text-blue-600">{t.hero.b}</span>
+          {t.hero.a} <span className="text-blue-600">{withLive(t.hero.b)}</span>
         </h1>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">{t.hero.sub}</p>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">{withLive(t.hero.sub)}</p>
         <div id="get-key" className="mt-8 max-w-xl"><KeyForm /></div>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 px-2 text-[15px] font-semibold">
           <a href="#docs" className="py-1 text-blue-600 hover:text-blue-700">{t.hero.readDocs}</a>
@@ -51,7 +53,7 @@ export function Hero({ initial }: { initial: CarsResponse }) {
                 {flags.length ? <span className="flex shrink-0 -space-x-1.5">{flags.map((f) => <Flag key={f} cc={f} />)}</span> : <Globe aria-hidden className="size-5 shrink-0" />}
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{code === "all" ? t.form.all : code === "xk" ? t.stats.balkans : country(code)}</span>
-                  <span className={`block truncate text-xs ${on ? "text-slate-600" : "text-slate-300"}`}>{code === "all" ? `${liveCount} live` : `${count} ${t.play.cars}`}</span>
+                  <span className={`block truncate text-xs ${on ? "text-slate-600" : "text-slate-300"}`}>{code === "all" ? `${live.length} live` : `${count} ${t.play.cars}`}</span>
                 </span>
               </button>
             );
@@ -61,9 +63,11 @@ export function Hero({ initial }: { initial: CarsResponse }) {
         <div className="mx-auto my-4 flex w-fit rounded-full border border-white/60 bg-white/95 px-6 py-2.5 shadow-lg shadow-blue-600/25"><Logo /></div>
         <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
           <code className="truncate font-mono text-[13px] text-white"><span className="text-emerald-300">GET</span> {endpoint}</code>
-          <LiveDot mode={error ? "none" : data!.mode} dark />
+          {!switching && <LiveDot mode={error ? "error" : data!.mode} dark />}
         </div>
-        {error ? (
+        {switching ? (
+          <ul aria-busy className="mt-3 grid grid-cols-1 gap-2.5">{[0, 1, 2].map((i) => <HeroCarSkeleton key={i} />)}</ul>
+        ) : error ? (
           <div role="alert" className="grid h-[17rem] place-content-center gap-3 text-center text-sm text-slate-200">
             <p>{t.play.error} {error}</p>
             <button type="button" onClick={retry} className="btn-ghost h-10 px-4">{t.play.retry}</button>

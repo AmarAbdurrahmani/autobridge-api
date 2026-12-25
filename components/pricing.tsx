@@ -47,7 +47,7 @@ export function Pricing() {
           const year = amountDue(cur, planIds[i], "yearly");
           const half = yearly && i > 0;
           return (
-            <li key={plan.n} className={`glass flex flex-col p-6 ${popular ? "!border-blue-600 ring-1 ring-blue-600" : "glass-hover"}`}>
+            <li key={plan.n} className={`glass glass-hover flex flex-col p-6 ${popular ? "!border-blue-600 ring-1 ring-blue-600" : ""}`}>
               <div className="flex min-h-7 items-center justify-between gap-2">
                 <h3 className="text-lg font-bold">{plan.n}</h3>
                 {popular && <span className="rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">{t.pricing.popular}</span>}

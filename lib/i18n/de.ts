@@ -2,9 +2,9 @@ import type { Dict } from "./en";
 const de: Dict = {
   nav: { markets: "Märkte", how: "So geht’s", demo: "Live-Demo", docs: "Doku", pricing: "Preise", services: "Services", faq: "FAQ", cta: "Gratis-Key holen", menu: "Menü", skip: "Zum Inhalt springen", language: "Sprache" },
   hero: {
-    badge: "API für Autodaten · 8 Länder live",
-    a: "Die API für Autodaten.", b: "Echte Inserate aus 8 Ländern.",
-    sub: "Für Händler, Importeure und Marktplätze. Ein Endpunkt pro Land liefert Preise, Kilometerstand, Fotos und den Link zum Originalinserat als sauberes JSON. Jetzt live: Deutschland, Italien, Frankreich, Spanien, Niederlande, Belgien, Österreich und Luxemburg.",
+    badge: "API für Autodaten · {n} Länder live",
+    a: "Die API für Autodaten.", b: "Echte Inserate aus {n} Ländern.",
+    sub: "Für Händler, Importeure und Marktplätze. Ein Endpunkt pro Land liefert Preise, Kilometerstand, Fotos und den Link zum Originalinserat als sauberes JSON. Jetzt live: {list}.",
     figures: "Richtwerte pro Markt.",
     readDocs: "Zur Dokumentation", openDemo: "Live-Demo testen",
   },
@@ -18,7 +18,7 @@ const de: Dict = {
     kicker: "Märkte", a: "Öffne ein Land.", b: "Sieh, was zurückkommt.",
     sub: "Wähle einen Markt, filtere nach Marke und lies die Antwort. Klicke auf ein Auto, um seine Zeile im JSON zu finden.",
     list: "Märkte", preview: "Vorschau", cars: "Autos", loading: "Lädt", error: "Die Anfrage ist fehlgeschlagen.", retry: "Erneut versuchen",
-    off: "Dieser Markt ist noch nicht angebunden.", older: "Vorherige Seite", newer: "Nächste Seite",
+    off: "Demnächst. Dieser Markt hat noch keine Inserate.", older: "Vorherige Seite", newer: "Nächste Seite",
   },
   stats: {
     kicker: "Autostatistik", a: "Wie viele Autos,", b: "Markt für Markt.", sub: "Klicke auf einen Balken, um den Markt in der Demo zu öffnen.",

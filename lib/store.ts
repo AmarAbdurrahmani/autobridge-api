@@ -9,6 +9,7 @@ import { dailyLimit, isPaidPlan, type PaidPlan } from "./plans";
  *   ab:key:<key>      { email, market, plan, limit, createdAt }
  *   ab:mail:<email>   exists while this address must not get another email
  *   ab:paid:<key>     { plan, until } of a renewed key
+ *   listings:<cc>     a partner feed, see lib/feed.ts
  *   ab:use:<...>      request counters, removed by Redis when they run out
  */
 const base = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/$/, "");
@@ -16,7 +17,7 @@ const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
 export const hasStore = Boolean(base && token);
 
 /** Runs the commands together: all of them or none. */
-async function redis(...commands: (string | number)[][]): Promise<unknown[]> {
+export async function redis(...commands: (string | number)[][]): Promise<unknown[]> {
   const res = await fetch(`${base}/multi-exec`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },

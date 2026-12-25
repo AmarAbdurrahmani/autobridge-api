@@ -2,7 +2,7 @@ import type { Locale } from ".";
 
 const en = {
   title: "Checkout", close: "Close", card: "Card / PayPal / Apple Pay", crypto: "Pay with Crypto", days: "31 days of access", year: "12 months of access",
-  sampleNote: "8 markets are live: Germany, Italy, France, Spain, the Netherlands, Belgium, Austria and Luxembourg. The others have no listings yet.",
+  sampleNote: "{n} markets are live: {list}. The others have no listings yet.",
   cardNote: "You pay on a secure page and come back here for your API key.", cardGo: "Continue to Card Payment", cardWait: "Opening the payment page…",
   network: "Network", amount: "Exact amount", address: "Wallet address", qr: "QR code with the wallet address",
   usd: "Crypto is charged at the US dollar price:", exact: "Send the full amount shown. The last digits identify your payment.",
@@ -29,7 +29,7 @@ type Checkout = typeof en;
 
 const sq: Checkout = {
   title: "Pagesa", close: "Mbyll", card: "Kartelë / PayPal / Apple Pay", crypto: "Paguaj me kripto", days: "31 ditë qasje", year: "12 muaj qasje",
-  sampleNote: "8 tregje janë live: Gjermania, Italia, Franca, Spanja, Holanda, Belgjika, Austria dhe Luksemburgu. Të tjerat ende nuk kanë shpallje.",
+  sampleNote: "{n} tregje janë live: {list}. Të tjerat ende nuk kanë shpallje.",
   cardNote: "Paguan në një faqe të sigurt dhe kthehesh këtu për çelësin API.", cardGo: "Vazhdo te pagesa me kartelë", cardWait: "Po hapet faqja e pagesës…",
   network: "Rrjeti", amount: "Shuma e saktë", address: "Adresa e kuletës", qr: "Kodi QR me adresën e kuletës",
   usd: "Kripto paguhet sipas çmimit në dollarë:", exact: "Dërgo shumën e plotë siç shfaqet. Shifrat e fundit e identifikojnë pagesën tënde.",
@@ -54,7 +54,7 @@ const sq: Checkout = {
 };
 const de: Checkout = {
   title: "Bezahlen", close: "Schließen", card: "Karte / PayPal / Apple Pay", crypto: "Mit Krypto zahlen", days: "31 Tage Zugang", year: "12 Monate Zugang",
-  sampleNote: "8 Märkte sind live: Deutschland, Italien, Frankreich, Spanien, Niederlande, Belgien, Österreich und Luxemburg. Die anderen haben noch keine Inserate.",
+  sampleNote: "{n} Märkte sind live: {list}. Die anderen haben noch keine Inserate.",
   cardNote: "Du bezahlst auf einer sicheren Seite und bekommst danach hier deinen API-Key.", cardGo: "Weiter zur Kartenzahlung", cardWait: "Zahlungsseite wird geöffnet…",
   network: "Netzwerk", amount: "Genauer Betrag", address: "Wallet-Adresse", qr: "QR-Code mit der Wallet-Adresse",
   usd: "Krypto wird zum US-Dollar-Preis berechnet:", exact: "Sende genau den angezeigten Betrag. Die letzten Ziffern kennzeichnen deine Zahlung.",
@@ -79,7 +79,7 @@ const de: Checkout = {
 };
 const fr: Checkout = {
   title: "Paiement", close: "Fermer", card: "Carte / PayPal / Apple Pay", crypto: "Payer en crypto", days: "31 jours d’accès", year: "12 mois d’accès",
-  sampleNote: "8 marchés sont en direct : Allemagne, Italie, France, Espagne, Pays-Bas, Belgique, Autriche et Luxembourg. Les autres n’ont pas encore d’annonces.",
+  sampleNote: "{n} marchés sont en direct : {list}. Les autres n’ont pas encore d’annonces.",
   cardNote: "Vous payez sur une page sécurisée, puis revenez ici pour votre clé API.", cardGo: "Continuer vers le paiement par carte", cardWait: "Ouverture de la page de paiement…",
   network: "Réseau", amount: "Montant exact", address: "Adresse du portefeuille", qr: "QR code avec l’adresse du portefeuille",
   usd: "Le prix en crypto suit le tarif en dollars :", exact: "Envoyez exactement le montant affiché. Les derniers chiffres identifient votre paiement.",
@@ -104,7 +104,7 @@ const fr: Checkout = {
 };
 const it: Checkout = {
   title: "Pagamento", close: "Chiudi", card: "Carta / PayPal / Apple Pay", crypto: "Paga in cripto", days: "31 giorni di accesso", year: "12 mesi di accesso",
-  sampleNote: "8 mercati sono live: Germania, Italia, Francia, Spagna, Paesi Bassi, Belgio, Austria e Lussemburgo. Gli altri non hanno ancora annunci.",
+  sampleNote: "{n} mercati sono live: {list}. Gli altri non hanno ancora annunci.",
   cardNote: "Paghi su una pagina sicura e poi torni qui per la tua chiave API.", cardGo: "Continua al pagamento con carta", cardWait: "Apertura della pagina di pagamento…",
   network: "Rete", amount: "Importo esatto", address: "Indirizzo del wallet", qr: "Codice QR con l’indirizzo del wallet",
   usd: "In cripto si paga il prezzo in dollari:", exact: "Invia esattamente l’importo indicato. Le ultime cifre identificano il tuo pagamento.",
@@ -129,7 +129,7 @@ const it: Checkout = {
 };
 const pt: Checkout = {
   title: "Pagamento", close: "Fechar", card: "Cartão / PayPal / Apple Pay", crypto: "Pagar com cripto", days: "31 dias de acesso", year: "12 meses de acesso",
-  sampleNote: "8 mercados estão ao vivo: Alemanha, Itália, França, Espanha, Países Baixos, Bélgica, Áustria e Luxemburgo. Os outros ainda não têm anúncios.",
+  sampleNote: "{n} mercados estão ao vivo: {list}. Os outros ainda não têm anúncios.",
   cardNote: "Paga numa página segura e volta aqui para receber a chave API.", cardGo: "Continuar para o pagamento com cartão", cardWait: "A abrir a página de pagamento…",
   network: "Rede", amount: "Valor exato", address: "Endereço da carteira", qr: "Código QR com o endereço da carteira",
   usd: "Em cripto paga-se o preço em dólares:", exact: "Envie exatamente o valor indicado. Os últimos dígitos identificam o seu pagamento.",

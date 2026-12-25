@@ -2,9 +2,9 @@ import type { Dict } from "./en";
 const pt: Dict = {
   nav: { markets: "Mercados", how: "Como funciona", demo: "Demo ao vivo", docs: "Docs", pricing: "Preços", services: "Serviços", faq: "FAQ", cta: "Chave grátis", menu: "Menu", skip: "Ir para o conteúdo", language: "Idioma" },
   hero: {
-    badge: "API de dados automóveis · 8 países ao vivo",
-    a: "A API de dados automóveis.", b: "Anúncios reais de 8 países.",
-    sub: "Para stands, importadores e marketplaces. Um endpoint por país devolve preços, quilómetros, fotos e o link do anúncio original em JSON limpo. Ao vivo: Alemanha, Itália, França, Espanha, Países Baixos, Bélgica, Áustria e Luxemburgo.",
+    badge: "API de dados automóveis · {n} países ao vivo",
+    a: "A API de dados automóveis.", b: "Anúncios reais de {n} países.",
+    sub: "Para stands, importadores e marketplaces. Um endpoint por país devolve preços, quilómetros, fotos e o link do anúncio original em JSON limpo. Ao vivo: {list}.",
     figures: "Valores indicativos por mercado.",
     readDocs: "Ler a documentação", openDemo: "Experimentar a demo",
   },
@@ -18,7 +18,7 @@ const pt: Dict = {
     kicker: "Mercados", a: "Abra um país.", b: "Veja a resposta.",
     sub: "Escolha um mercado, filtre por marca e leia a resposta. Selecione um carro para encontrar a sua linha no JSON.",
     list: "Mercados", preview: "Pré-visualização", cars: "carros", loading: "A carregar", error: "O pedido falhou.", retry: "Tentar de novo",
-    off: "Este mercado ainda não está ligado.", older: "Página anterior", newer: "Página seguinte",
+    off: "Em breve. Este mercado ainda não tem anúncios.", older: "Página anterior", newer: "Página seguinte",
   },
   stats: {
     kicker: "Estatísticas", a: "Quantos carros,", b: "mercado a mercado.", sub: "Selecione uma barra para abrir esse mercado na demo.",

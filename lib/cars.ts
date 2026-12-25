@@ -9,7 +9,8 @@ export type Gear = "automatic" | "manual";
 /**
  * live    read from the source within the last ten minutes
  * cached  real, but older, because a refresh is due or failed
- * none    the market has no source yet, so there are no rows
+ *         (for a partner feed: delivered within the last 24 hours)
+ * none    the market has no listings yet, so there are no rows
  */
 export type Mode = "live" | "cached" | "none";
 export type CarsResponse = {

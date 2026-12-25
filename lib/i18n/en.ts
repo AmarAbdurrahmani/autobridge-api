@@ -1,9 +1,9 @@
 const en = {
   nav: { markets: "Markets", how: "How it works", demo: "Live Demo", docs: "Docs", pricing: "Pricing", services: "Services", faq: "FAQ", cta: "Get a free key", menu: "Menu", skip: "Skip to content", language: "Language" },
   hero: {
-    badge: "API for car data · 8 countries live",
-    a: "The API for car data.", b: "Real listings from 8 countries.",
-    sub: "Built for dealers, importers and marketplaces. Ask one endpoint for any country and get prices, mileage, photos and the link to the original ad as clean JSON. Live now: Germany, Italy, France, Spain, the Netherlands, Belgium, Austria and Luxembourg.",
+    badge: "API for car data · {n} countries live",
+    a: "The API for car data.", b: "Real listings from {n} countries.",
+    sub: "Built for dealers, importers and marketplaces. Ask one endpoint for any country and get prices, mileage, photos and the link to the original ad as clean JSON. Live now: {list}.",
     figures: "Reference figures per market.",
     readDocs: "Read the docs", openDemo: "Try the live demo",
   },
@@ -17,7 +17,7 @@ const en = {
     kicker: "Markets", a: "Open a country.", b: "See what it answers.",
     sub: "Pick a market, filter by make and read the response. Select a car to find its row in the JSON.",
     list: "Markets", preview: "Preview", cars: "cars", loading: "Loading", error: "The request failed.", retry: "Try again",
-    off: "This market is not connected yet.", older: "Previous page", newer: "Next page",
+    off: "Coming soon. This market has no listings yet.", older: "Previous page", newer: "Next page",
   },
   stats: {
     kicker: "Car statistics", a: "How many cars,", b: "market by market.", sub: "Select a bar to open that market in the playground.",

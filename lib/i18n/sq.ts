@@ -2,9 +2,9 @@ import type { Dict } from "./en";
 const sq: Dict = {
   nav: { markets: "Tregjet", how: "Si funksionon", demo: "Demo live", docs: "Dokumentimi", pricing: "Çmimet", services: "Shërbimet", faq: "Pyetjet", cta: "Merr çelës falas", menu: "Menyja", skip: "Kalo te përmbajtja", language: "Gjuha" },
   hero: {
-    badge: "API për të dhëna veturash · 8 shtete live",
-    a: "API-ja për të dhëna veturash.", b: "Shpallje reale nga 8 shtete.",
-    sub: "E ndërtuar për autosallone, importues dhe platforma shitjeje. Pyet një endpoint për cilindo shtet dhe merr çmimin, kilometrat, fotot dhe linkun e shpalljes origjinale si JSON i pastër. Live tani: Gjermania, Italia, Franca, Spanja, Holanda, Belgjika, Austria dhe Luksemburgu.",
+    badge: "API për të dhëna veturash · {n} shtete live",
+    a: "API-ja për të dhëna veturash.", b: "Shpallje reale nga {n} shtete.",
+    sub: "E ndërtuar për autosallone, importues dhe platforma shitjeje. Pyet një endpoint për cilindo shtet dhe merr çmimin, kilometrat, fotot dhe linkun e shpalljes origjinale si JSON i pastër. Live tani: {list}.",
     figures: "Shifra orientuese për çdo treg.",
     readDocs: "Lexo dokumentimin", openDemo: "Provo demon live",
   },
@@ -18,7 +18,7 @@ const sq: Dict = {
     kicker: "Tregjet", a: "Hap një shtet.", b: "Shiko çfarë përgjigjet.",
     sub: "Zgjidh një treg, filtro sipas markës dhe lexo përgjigjen. Kliko një veturë për ta gjetur rreshtin e saj në JSON.",
     list: "Tregjet", preview: "Pamja", cars: "vetura", loading: "Duke u ngarkuar", error: "Kërkesa dështoi.", retry: "Provo përsëri",
-    off: "Ky treg ende nuk është i lidhur.", older: "Faqja e mëparshme", newer: "Faqja tjetër",
+    off: "Së shpejti. Ky treg ende nuk ka shpallje.", older: "Faqja e mëparshme", newer: "Faqja tjetër",
   },
   stats: {
     kicker: "Statistika", a: "Sa vetura,", b: "treg pas tregu.", sub: "Kliko një shirit për ta hapur atë treg në demo.",

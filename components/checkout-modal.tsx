@@ -18,7 +18,7 @@ import { CopyButton } from "./ui";
 const validEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
 export function CheckoutModal({ plan, billing, currency, onClose }: { plan: PaidPlan; billing: Billing; currency: Currency; onClose: () => void }) {
-  const { t, num, locale } = useApp();
+  const { t, num, locale, live, withLive } = useApp();
   const c = checkoutText[locale];
   const id = useId();
   const box = useRef<HTMLDialogElement>(null);
@@ -68,7 +68,7 @@ export function CheckoutModal({ plan, billing, currency, onClose }: { plan: Paid
 
           {key ? <div className="mt-5"><KeyReady apiKey={key} /></div> : (
             <>
-              {markets.some((m) => !m.live) && <p className="mt-3 px-1 text-sm text-slate-500">{c.sampleNote}</p>}
+              {live.length < markets.length && <p className="mt-3 px-1 text-sm text-slate-500">{withLive(c.sampleNote)}</p>}
               <div role="tablist" aria-label={c.title} className="mt-5 grid grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-slate-50 p-1"
                 onKeyDown={(e) => {
                   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
