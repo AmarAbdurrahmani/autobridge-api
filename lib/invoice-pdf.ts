@@ -1,5 +1,6 @@
-import { PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
+import { PDFDocument, rgb, StandardFonts, type PDFFont, type PDFPage } from "pdf-lib";
 import type { Invoice } from "./invoices";
+import { logoBraces, logoName, logoSize } from "./logo-paths";
 import { site } from "./site";
 
 const navy = rgb(0.06, 0.13, 0.28), ink = rgb(0.09, 0.12, 0.2), soft = rgb(0.36, 0.42, 0.52), line = rgb(0.8, 0.84, 0.89), pale = rgb(0.955, 0.965, 0.98), white = rgb(1, 1, 1), sky = rgb(0.75, 0.83, 0.96), green = rgb(0.02, 0.45, 0.32);
@@ -37,6 +38,20 @@ function words(n: number): string {
 /** NOWPayments writes coin and network as one word: USDTTRC20 is USDT on TRC20. */
 const coinName = (coin: string) => coin.replace(/^(USDT|USDC)(.+)$/, "$1 ($2 network)");
 
+/** The number plate from the top of the site. y is its upper edge. */
+function drawLogo(page: PDFPage, x: number, y: number, scale: number) {
+  const { width: w, height: h } = logoSize, dark = rgb(0.06, 0.09, 0.16);
+  const draw = (path: string, color: typeof dark) => page.drawSvgPath(path, { x, y, scale, color, borderWidth: 0 });
+  const seal = (top: number, color: typeof dark, ring: typeof dark) => page.drawCircle({ x: x + 245.5 * scale, y: y - top * scale, size: 4.6 * scale, color, borderColor: ring, borderWidth: 0.9 * scale });
+  draw(`M6 0H${w - 6}Q${w} 0 ${w} 6V${h - 6}Q${w} ${h} ${w - 6} ${h}H6Q0 ${h} 0 ${h - 6}V6Q0 0 6 0Z`, dark);
+  draw(`M45.8 1.2H${w - 6}Q${w - 1.2} 1.2 ${w - 1.2} 6V${h - 6}Q${w - 1.2} ${h - 1.2} ${w - 6} ${h - 1.2}H45.8Z`, white);
+  draw(`M45.8 1.2H6Q1.2 1.2 1.2 6V${h - 6}Q1.2 ${h - 1.2} 6 ${h - 1.2}H45.8Z`, rgb(0.114, 0.306, 0.847));
+  draw(logoBraces, white);
+  draw(logoName, dark);
+  seal(17, rgb(0.73, 0.78, 0.84), rgb(0.5, 0.56, 0.65));
+  seal(29, rgb(0.98, 0.7, 0.13), rgb(0.76, 0.45, 0.05));
+}
+
 /** One A4 page. */
 export async function invoicePdf(x: Invoice): Promise<Uint8Array> {
   const pdf = await PDFDocument.create(), page = pdf.addPage([595.28, 841.89]);
@@ -64,10 +79,10 @@ export async function invoicePdf(x: Invoice): Promise<Uint8Array> {
 
   // Letterhead
   page.drawRectangle({ x: 0, y: 751.89, width: 595.28, height: 90, color: navy });
-  put(site.brand, left, 798, { size: 20, font: bold, color: white });
-  put("Car listings data service", left, 780, { size: 9.5, color: sky });
-  put("INVOICE", right, 798, { size: 20, font: bold, color: white, end: true });
-  put(`No. ${x.number}`, right, 780, { size: 9.5, color: sky, end: true });
+  drawLogo(page, left, 818, 0.62);
+  put("Car listings data service", left, 772, { size: 9.5, color: sky });
+  put("INVOICE", right, 797, { size: 20, font: bold, color: white, end: true });
+  put(`No. ${x.number}`, right, 772, { size: 9.5, color: sky, end: true });
 
   // Facts
   box(left, 692, right - left, 40, pale);
