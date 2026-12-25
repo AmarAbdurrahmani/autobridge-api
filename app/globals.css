@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-night: #060913;
+  --color-panel: #0b1122;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+  @keyframes drift {
+    to { transform: translate3d(6vw, 5vh, 0) scale(1.12); }
+  }
+}
+
+@utility glass {
+  @apply rounded-2xl border border-white/10 bg-white/[0.04] shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-xl;
+}
+@utility glass-hover {
+  @apply transition-colors duration-200 hover:border-cyan-400/30 hover:bg-white/[0.06];
+}
+/* Menus sit above blurred surfaces, so they need a solid background to stay readable. */
+@utility menu-panel {
+  @apply rounded-2xl border border-white/10 bg-[#0c1326] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)];
+}
+@utility btn-primary {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-cyan-300 font-semibold text-slate-950 shadow-[0_6px_28px_rgba(34,211,238,0.28)] transition hover:bg-cyan-200 active:translate-y-px disabled:cursor-default disabled:opacity-60;
+}
+@utility btn-ghost {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] font-semibold text-white transition hover:border-cyan-400/40 hover:bg-white/10;
+}
+@utility field {
+  @apply w-full rounded-xl border border-white/10 bg-black/25 px-4 text-white transition placeholder:text-slate-400 focus:border-cyan-400/60;
+}
+@utility scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+@utility no-bar {
+  scrollbar-width: none;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    color-scheme: dark;
+    background: var(--color-night);
+  }
+  body {
+    @apply font-sans text-slate-300 antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-white;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-300);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(34 211 238 / 0.3);
+  }
+  select option {
+    background: #0c1326;
+    color: white;
+  }
+  input:-webkit-autofill {
+    -webkit-text-fill-color: white;
+    transition: background-color 99999s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
