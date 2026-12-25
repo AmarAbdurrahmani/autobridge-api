@@ -60,7 +60,7 @@ export function Hero({ initial }: { initial: CarsResponse }) {
           })}
         </div>
         <p className="mt-2 px-1 text-xs text-slate-400">{t.hero.figures}</p>
-        <div className="mx-auto my-4 flex w-fit rounded-full border border-white/60 bg-white/95 px-6 py-2.5 shadow-lg shadow-blue-600/25"><Logo /></div>
+        <div className="mx-auto my-4 flex w-fit rounded-md shadow-lg shadow-blue-600/25"><Logo /></div>
         <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
           <code className="truncate font-mono text-[13px] text-white"><span className="text-emerald-300">GET</span> {endpoint}</code>
           {!switching && <LiveDot mode={error ? "error" : data!.mode} dark />}

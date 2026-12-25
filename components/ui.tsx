@@ -11,15 +11,20 @@ export function Flag({ cc, className = "size-5" }: { cc: string; className?: str
   return <img src={`/flags/${cc}.svg`} alt="" width={20} height={20} className={`${className} shrink-0 rounded-full ring-1 ring-slate-900/10`} />;
 }
 
+/** The brand as a European number plate: blue strip, name, two inspection seals, API. */
 export function Logo({ large = false }: { large?: boolean }) {
+  const seal = `rounded-full ring-1 ring-inset ${large ? "size-2.5" : "size-[7px]"}`;
   return (
-    <Link href="/" aria-label="AutoBridge API" className="flex shrink-0 items-center gap-2.5">
-      <svg viewBox="0 0 34 24" className={large ? "h-8" : "h-6"} fill="none" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path className="stroke-slate-900" d="M9 2C5.500 2 6 4.500 6 7.500S5.500 12 2 12C5.500 12 6 13.500 6 16.500S5.500 22 9 22" />
-        <path className="stroke-slate-900" d="M25 2c3.500 0 3 2.500 3 5.500S28.500 12 32 12C28.500 12 28 13.500 28 16.500S28.500 22 25 22" />
-        <path className="stroke-blue-600" d="M11 16a6 6 0 0 1 12 0" />
-      </svg>
-      <span className={`font-display font-bold tracking-tight text-slate-900 ${large ? "text-2xl" : "text-[17px]"}`}>AUTOBRIDGE</span>
+    <Link href="/" aria-label="AutoBridge API" className="inline-flex shrink-0 items-stretch overflow-hidden rounded-md border-[1.5px] border-slate-900/90 bg-white bg-linear-to-b from-white via-white to-slate-200/70 shadow-sm">
+      <span aria-hidden className={`flex flex-col items-center justify-center bg-[#1D4ED8] font-mono leading-none font-bold text-white ${large ? "px-2 text-base" : "px-1 text-[11px] sm:px-1.5 sm:text-xs"}`}>{"{ }"}</span>
+      <span aria-hidden className={`flex items-center font-display font-extrabold tracking-wider whitespace-nowrap text-slate-900 ${large ? "gap-2 px-2.5 py-1.5 text-lg sm:gap-2.5 sm:px-3.5 sm:text-2xl" : "gap-1.5 px-1.5 py-1 text-[11px] min-[375px]:text-xs sm:gap-2 sm:px-2.5 sm:text-sm"}`}>
+        AUTOBRIDGE
+        <span className="flex flex-col gap-0.5">
+          <span className={`${seal} bg-linear-to-br from-slate-200 to-slate-400 ring-slate-500/50`} />
+          <span className={`${seal} bg-linear-to-br from-amber-300 to-amber-500 ring-amber-700/50`} />
+        </span>
+        API
+      </span>
     </Link>
   );
 }

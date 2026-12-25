@@ -60,7 +60,7 @@ export function Navbar() {
         <div className="ml-auto flex items-center gap-2 xl:ml-0">
           <button type="button" aria-label={`${t.nav.language}: ${locale.toUpperCase()}`} aria-expanded={open === "language"} aria-controls="nav-language" onClick={() => toggle("language")}
             className="flex h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-[13px] font-semibold text-slate-800 hover:border-blue-400 hover:text-slate-900">
-            <Globe className="size-4 text-blue-600" />{locale.toUpperCase()}
+            <Globe className="size-4 text-blue-600 max-[374px]:hidden" />{locale.toUpperCase()}
           </button>
           <Link href="/#get-key" onClick={close} className="btn-primary hidden h-11 px-4 text-sm whitespace-nowrap sm:inline-flex">{t.nav.cta}<ArrowRight className="size-4" /></Link>
           <button type="button" aria-label={t.nav.menu} aria-expanded={open === "menu"} aria-controls="nav-menu" onClick={() => toggle("menu")}
