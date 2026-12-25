@@ -43,6 +43,21 @@ curl -X POST https://your-domain/api/v1/ingest -H "x-admin-secret: YOUR_SECRET" 
 - The title `t` must contain the make, for example "2021 BMW X5", because `?make=` searches the title.
 - Send only listings and photos you may publish. Do not send pages collected from sites that forbid it, such as the ones above. Check data licences too: Auto.dev, for example, covers only the USA and does not allow passing its data on through an API without an Enterprise agreement.
 
+### Import a CSV file
+
+A dealer can usually export the stock as CSV (in Excel: Save As, "CSV UTF-8"). `feed.example.csv` has the column names for a dealer who has no export. Put the file into `feeds/`, which git ignores, and run:
+
+```sh
+node scripts/import-csv.mjs feeds/dealer.csv xk
+```
+
+This only shows the result: which column became which field, the first rows, and the rows that are left out with the reason. Add `--send` to publish it for 24 hours. It replaces the market's earlier listings, so put several dealers of one market into one file.
+
+- The columns are found by name in the languages of the markets. If one is missed, name it: `--map city=Branch`. The fields are `id`, `t` (title), `make`, `model`, `variant`, `p` (price), `cur`, `eur`, `y` (year), `km`, `miles`, `f` (fuel), `g` (gearbox), `city`, `img` and `u` (link).
+- For values that are the same in every row: `--city Name`, `--link https://dealer.example/cars`, `--cur EUR` and `--source "Dealer name"`.
+- Prices are turned into euros with the daily rates of the European Central Bank (hryvnia: National Bank of Ukraine). There is no rate for the Moroccan dirham, so those files need a column `EUR`.
+- Node.js 22.18 or newer is required.
+
 The vehicle counts in `lib/markets.ts` are fixed reference numbers, and 0 means that there is none. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
 
 ## Where things are

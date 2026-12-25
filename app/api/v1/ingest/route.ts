@@ -1,6 +1,7 @@
 import type { CarRow } from "@/lib/cars";
-import { checkRow, feedMarkets, MAX_FEED_ROWS, saveFeed } from "@/lib/feed";
+import { feedMarkets, MAX_FEED_ROWS, saveFeed } from "@/lib/feed";
 import { clientIp, sameText, takeHit } from "@/lib/keys";
+import { checkRow } from "@/lib/row";
 import { hasStore } from "@/lib/store";
 
 const fail = (status: number, code: string, message: string, extra = {}) =>
