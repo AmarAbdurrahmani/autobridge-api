@@ -74,7 +74,7 @@ const pt: Dict = {
     ],
   },
   cta: { a: "O seu primeiro pedido está", b: "a um minuto.", sub: "Crie a chave, cole o comando, veja os carros." },
-  footer: { tag: "Dados automóveis para importadores, stands, marketplaces e quem os programa.", talk: "Falar com uma pessoa", product: "Produto", dev: "Programadores", creator: "Criador", portfolio: "Portefólio", built: "Desenhado e desenvolvido por", rights: "Todos os direitos reservados." },
+  footer: { tag: "Dados automóveis para importadores, stands, marketplaces e quem os programa.", talk: "Falar com uma pessoa", product: "Produto", dev: "Programadores", creator: "Criador", portfolio: "Portefólio", legal: "Informação legal", terms: "Termos de serviço", privacy: "Privacidade", refund: "Reembolsos", built: "Desenhado e desenvolvido por", rights: "Todos os direitos reservados." },
   fuel: { petrol: "Gasolina", diesel: "Diesel", hybrid: "Híbrido", electric: "Elétrico" },
   gear: { automatic: "Automática", manual: "Manual" },
 };

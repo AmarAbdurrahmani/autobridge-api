@@ -1,7 +1,7 @@
 import type { Locale } from ".";
 
 const en = {
-  title: "Checkout", close: "Close", card: "Card / Apple Pay", crypto: "Pay with Crypto", days: "31 days of access",
+  title: "Checkout", close: "Close", card: "Card / PayPal / Apple Pay", crypto: "Pay with Crypto", days: "31 days of access",
   sampleNote: "The API currently answers with sample listings.",
   cardNote: "You pay on a secure page and come back here for your API key.", cardGo: "Continue to Card Payment", cardWait: "Opening the payment page…",
   network: "Network", amount: "Exact amount", address: "Wallet address", qr: "QR code with the wallet address",
@@ -28,7 +28,7 @@ const en = {
 type Checkout = typeof en;
 
 const sq: Checkout = {
-  title: "Pagesa", close: "Mbyll", card: "Kartelë / Apple Pay", crypto: "Paguaj me kripto", days: "31 ditë qasje",
+  title: "Pagesa", close: "Mbyll", card: "Kartelë / PayPal / Apple Pay", crypto: "Paguaj me kripto", days: "31 ditë qasje",
   sampleNote: "API-ja aktualisht përgjigjet me shpallje shembull.",
   cardNote: "Paguan në një faqe të sigurt dhe kthehesh këtu për çelësin API.", cardGo: "Vazhdo te pagesa me kartelë", cardWait: "Po hapet faqja e pagesës…",
   network: "Rrjeti", amount: "Shuma e saktë", address: "Adresa e kuletës", qr: "Kodi QR me adresën e kuletës",
@@ -53,7 +53,7 @@ const sq: Checkout = {
   },
 };
 const de: Checkout = {
-  title: "Bezahlen", close: "Schließen", card: "Karte / Apple Pay", crypto: "Mit Krypto zahlen", days: "31 Tage Zugang",
+  title: "Bezahlen", close: "Schließen", card: "Karte / PayPal / Apple Pay", crypto: "Mit Krypto zahlen", days: "31 Tage Zugang",
   sampleNote: "Die API liefert derzeit Beispielinserate.",
   cardNote: "Du bezahlst auf einer sicheren Seite und bekommst danach hier deinen API-Key.", cardGo: "Weiter zur Kartenzahlung", cardWait: "Zahlungsseite wird geöffnet…",
   network: "Netzwerk", amount: "Genauer Betrag", address: "Wallet-Adresse", qr: "QR-Code mit der Wallet-Adresse",
@@ -78,7 +78,7 @@ const de: Checkout = {
   },
 };
 const fr: Checkout = {
-  title: "Paiement", close: "Fermer", card: "Carte / Apple Pay", crypto: "Payer en crypto", days: "31 jours d’accès",
+  title: "Paiement", close: "Fermer", card: "Carte / PayPal / Apple Pay", crypto: "Payer en crypto", days: "31 jours d’accès",
   sampleNote: "L’API renvoie actuellement des annonces d’exemple.",
   cardNote: "Vous payez sur une page sécurisée, puis revenez ici pour votre clé API.", cardGo: "Continuer vers le paiement par carte", cardWait: "Ouverture de la page de paiement…",
   network: "Réseau", amount: "Montant exact", address: "Adresse du portefeuille", qr: "QR code avec l’adresse du portefeuille",
@@ -103,7 +103,7 @@ const fr: Checkout = {
   },
 };
 const it: Checkout = {
-  title: "Pagamento", close: "Chiudi", card: "Carta / Apple Pay", crypto: "Paga in cripto", days: "31 giorni di accesso",
+  title: "Pagamento", close: "Chiudi", card: "Carta / PayPal / Apple Pay", crypto: "Paga in cripto", days: "31 giorni di accesso",
   sampleNote: "Al momento l’API risponde con annunci di esempio.",
   cardNote: "Paghi su una pagina sicura e poi torni qui per la tua chiave API.", cardGo: "Continua al pagamento con carta", cardWait: "Apertura della pagina di pagamento…",
   network: "Rete", amount: "Importo esatto", address: "Indirizzo del wallet", qr: "Codice QR con l’indirizzo del wallet",
@@ -128,7 +128,7 @@ const it: Checkout = {
   },
 };
 const pt: Checkout = {
-  title: "Pagamento", close: "Fechar", card: "Cartão / Apple Pay", crypto: "Pagar com cripto", days: "31 dias de acesso",
+  title: "Pagamento", close: "Fechar", card: "Cartão / PayPal / Apple Pay", crypto: "Pagar com cripto", days: "31 dias de acesso",
   sampleNote: "De momento, a API responde com anúncios de exemplo.",
   cardNote: "Paga numa página segura e volta aqui para receber a chave API.", cardGo: "Continuar para o pagamento com cartão", cardWait: "A abrir a página de pagamento…",
   network: "Rede", amount: "Valor exato", address: "Endereço da carteira", qr: "Código QR com o endereço da carteira",

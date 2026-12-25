@@ -1,23 +1,24 @@
 import { createPaidKey, hasSecret } from "../keys";
-import { isPaidPlan, type PaidPlan } from "../plans";
+import { isPaidPlan, planIds, type PaidPlan } from "../plans";
 
 /*
  * Card payments. Set the variables of ONE provider:
  *   Creem:  CREEM_API_KEY,  CREEM_PRODUCT_PRO,  CREEM_PRODUCT_BUSINESS,  CREEM_PRODUCT_ENTERPRISE
- *   Paddle: PADDLE_API_KEY, PADDLE_PRICE_PRO,   PADDLE_PRICE_BUSINESS,   PADDLE_PRICE_ENTERPRISE,
- *           NEXT_PUBLIC_PADDLE_CLIENT_TOKEN
+ *   Paddle: PADDLE_API_KEY, NEXT_PUBLIC_PADDLE_CLIENT_TOKEN, NEXT_PUBLIC_PADDLE_PRICE_PRO,
+ *           NEXT_PUBLIC_PADDLE_PRICE_BUSINESS, NEXT_PUBLIC_PADDLE_PRICE_ENTERPRISE
+ * Paddle needs its API key too: without it a payment cannot be confirmed, so no payment is started.
  * Test keys are recognised by their prefix and go to the provider's test system.
  */
 export type Provider = "creem" | "paddle";
 type Status = { status: "pending" } | { status: "paid"; key: string; plan: PaidPlan; email?: string };
 
 const env = (name: string) => process.env[name]?.trim() || "";
-const productFor = (p: Provider, plan: PaidPlan) => env(`${p === "creem" ? "CREEM_PRODUCT" : "PADDLE_PRICE"}_${plan.toUpperCase()}`);
+const productFor = (p: Provider, plan: PaidPlan) => env(`${p === "creem" ? "CREEM_PRODUCT" : "NEXT_PUBLIC_PADDLE_PRICE"}_${plan.toUpperCase()}`);
 
 export function activeProvider(plan: PaidPlan): Provider | null {
   if (!hasSecret) return null;
   if (env("CREEM_API_KEY") && productFor("creem", plan)) return "creem";
-  if (env("PADDLE_API_KEY") && productFor("paddle", plan) && env("NEXT_PUBLIC_PADDLE_CLIENT_TOKEN")) return "paddle";
+  if (env("PADDLE_API_KEY") && productFor("paddle", plan) && /^(live|test)_/.test(env("NEXT_PUBLIC_PADDLE_CLIENT_TOKEN"))) return "paddle";
   return null;
 }
 
@@ -38,36 +39,40 @@ async function call(provider: Provider, path: string, body?: unknown) {
   return data;
 }
 
-/** Creates the hosted payment page and returns its address. */
-export async function startCardPayment(provider: Provider, plan: PaidPlan, email: string, origin: string): Promise<string> {
-  const meta = { plan, email, started_at: String(Date.now()) };
+/** Creem gives the address of its payment page. Paddle opens over our own page and only needs the price. */
+export async function startCardPayment(provider: Provider, plan: PaidPlan, email: string, origin: string): Promise<{ url: string } | { priceId: string }> {
   if (provider === "creem") {
     const data = await call("creem", "/v1/checkouts", {
       product_id: productFor("creem", plan),
       customer: { email },
-      metadata: meta,
+      metadata: { plan, email, started_at: String(Date.now()) },
       success_url: `${origin}/checkout/done?provider=creem`,
     });
-    return data.checkout_url;
+    if (!data.checkout_url) throw new Error("creem sent no checkout address");
+    return { url: data.checkout_url };
   }
-  const { data } = await call("paddle", "/transactions", {
-    items: [{ price_id: productFor("paddle", plan), quantity: 1 }],
-    custom_data: meta,
-    // Paddle only accepts https pages on an approved domain. Otherwise your default payment link is used.
-    ...(origin.startsWith("https://") && { checkout: { url: `${origin}/checkout/pay` } }),
-  });
-  return data.checkout.url;
+  return { priceId: productFor("paddle", plan) };
 }
 
 /** Asks the provider whether the payment went through. Only then is a key made. */
 export async function cardPaymentStatus(provider: Provider, id: string): Promise<Status> {
-  const data = provider === "creem"
-    ? await call("creem", `/v1/checkouts?checkout_id=${encodeURIComponent(id)}`)
-    : (await call("paddle", `/transactions/${encodeURIComponent(id)}`)).data;
-  const meta = (provider === "creem" ? data.metadata : data.custom_data) ?? {};
-  const paid = provider === "creem" ? data.status === "completed" : data.status === "paid" || data.status === "completed";
-  if (!paid) return { status: "pending" };
-  const bought = provider === "creem" ? (typeof data.product === "string" ? data.product : data.product?.id) : data.items?.[0]?.price?.id;
+  if (provider === "paddle") return paddleStatus(id);
+  const data = await call("creem", `/v1/checkouts?checkout_id=${encodeURIComponent(id)}`);
+  const meta = data.metadata ?? {};
+  if (data.status !== "completed") return { status: "pending" };
+  const bought = typeof data.product === "string" ? data.product : data.product?.id;
   if (!isPaidPlan(meta.plan) || bought !== productFor(provider, meta.plan)) throw new Error("The payment does not match a plan.");
   return { status: "paid", plan: meta.plan, email: meta.email, key: createPaidKey(meta.plan, `${provider}:${id}`, Number(meta.started_at)) };
+}
+
+/** custom_data is written by the browser, so the plan and the date come from Paddle's own record of the payment. */
+async function paddleStatus(id: string): Promise<Status> {
+  const { data } = await call("paddle", `/transactions/${encodeURIComponent(id)}`);
+  if (data.status !== "paid" && data.status !== "completed") return { status: "pending" };
+  const price = data.items?.[0]?.price?.id;
+  const plan = price && planIds.filter(isPaidPlan).find((p) => productFor("paddle", p) === price);
+  const paidAt = Date.parse(data.billed_at ?? data.created_at);
+  if (!plan || !paidAt) throw new Error("The payment does not match a plan.");
+  const email = data.custom_data?.email;
+  return { status: "paid", plan, email: typeof email === "string" ? email : undefined, key: createPaidKey(plan, `paddle:${id}`, paidAt) };
 }

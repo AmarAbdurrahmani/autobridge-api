@@ -73,7 +73,7 @@ const en = {
     ],
   },
   cta: { a: "Your first request is", b: "a minute away.", sub: "Create a key, paste the command, see cars." },
-  footer: { tag: "Car data for importers, dealers, marketplaces and the developers who build them.", talk: "Talk to a person", product: "Product", dev: "Developers", creator: "Creator", portfolio: "Portfolio", built: "Designed and built by", rights: "All rights reserved." },
+  footer: { tag: "Car data for importers, dealers, marketplaces and the developers who build them.", talk: "Talk to a person", product: "Product", dev: "Developers", creator: "Creator", portfolio: "Portfolio", legal: "Legal", terms: "Terms of Service", privacy: "Privacy Policy", refund: "Refund Policy", built: "Designed and built by", rights: "All rights reserved." },
   fuel: { petrol: "Petrol", diesel: "Diesel", hybrid: "Hybrid", electric: "Electric" },
   gear: { automatic: "Automatic", manual: "Manual" },
 };

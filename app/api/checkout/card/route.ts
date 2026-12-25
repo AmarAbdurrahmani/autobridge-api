@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 const fail = (code: string, status: number) => Response.json({ error: code }, { status });
 
-/** POST { email, plan }: answers with the address of the payment page. */
+/** POST { email, plan }: answers with { url } of a payment page, or { priceId } for the Paddle window. */
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { email?: unknown; plan?: unknown } | null;
   if (!isEmail(body?.email)) return fail("invalid_email", 400);
@@ -15,9 +15,7 @@ export async function POST(req: Request) {
   if (!provider) return fail("not_configured", 503);
   try {
     const origin = site.url.includes("localhost") ? new URL(req.url).origin : site.url;
-    const url = await startCardPayment(provider, body.plan, body.email.trim().toLowerCase(), origin);
-    if (!url) throw new Error(`${provider} sent no checkout address`);
-    return Response.json({ url, provider });
+    return Response.json({ provider, ...(await startCardPayment(provider, body.plan, body.email.trim().toLowerCase(), origin)) });
   } catch (err) {
     console.error("Card checkout failed:", err);
     return fail("provider_error", 502);

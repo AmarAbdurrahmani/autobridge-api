@@ -22,6 +22,7 @@ export function Footer() {
     [<BrandIcon key="i" name="whatsapp" className="size-4" />, `WhatsApp (${site.whatsapp})`, hello],
     [<Mail key="i" className="size-4" />, site.email, `mailto:${site.email}`],
   ];
+  const legal: [string, string][] = [[t.footer.terms, "/terms"], [t.footer.privacy, "/privacy"], [t.footer.refund, "/refund-policy"]];
   const head = "font-sans text-sm font-semibold text-slate-400";
   return (
     <footer id="contact" className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6">
@@ -50,6 +51,8 @@ export function Footer() {
               <li><Link href="/docs#fields" className={link}>JSON schema</Link></li>
               <li><a href="/openapi.json" className={link}>openapi.json</a></li>
             </ul>
+            <h2 className={`${head} mt-7`}>{t.footer.legal}</h2>
+            <ul className="mt-3">{legal.map(([label, href]) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}</ul>
           </div>
           <div>
             <h2 className={head}>{t.footer.creator}</h2>

@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowRight, Bitcoin, CreditCard, TriangleAlert, X } from "lucide-react";
+import Link from "next/link";
 import QRCode from "qrcode";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { networkById, networks, type Network, type NetworkId, type PublicQuote } from "@/lib/checkout/networks";
+import { loadPaddle } from "@/lib/checkout/paddle-client";
 import { checkoutText, errorText } from "@/lib/i18n/checkout";
 import { currencies, planIds, type Currency, type PaidPlan } from "@/lib/plans";
 import { site, waLink } from "@/lib/site";
@@ -86,7 +88,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
               </div>
               <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${tab}`} className="mt-6">
                 {tab === "card"
-                  ? <CardPay plan={plan} email={email} emailField={emailField} />
+                  ? <CardPay plan={plan} email={email} emailField={emailField} onLeave={() => box.current?.close()} />
                   : (
                     <>
                       <p className="text-sm font-semibold text-slate-200">{c.network}</p>
@@ -100,6 +102,9 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
                     </>
                   )}
               </div>
+              <p className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1 border-t border-white/10 pt-4 text-sm text-slate-400">
+                {([[t.footer.terms, "/terms"], [t.footer.privacy, "/privacy"], [t.footer.refund, "/refund-policy"]]).map(([label, href]) => <Link key={href} href={href} target="_blank" className="underline decoration-white/20 underline-offset-4 hover:text-white">{label}</Link>)}
+              </p>
             </>
           )}
         </div>
@@ -125,7 +130,7 @@ function Problem({ code, plan }: { code: string; plan: string }) {
 
 type PayProps = { plan: PaidPlan; email: string; emailField: (error: string | null) => React.ReactNode };
 
-function CardPay({ plan, email, emailField }: PayProps) {
+function CardPay({ plan, email, emailField, onLeave }: PayProps & { onLeave: () => void }) {
   const { locale } = useApp();
   const c = checkoutText[locale];
   const [busy, setBusy] = useState(false);
@@ -139,7 +144,19 @@ function CardPay({ plan, email, emailField }: PayProps) {
     try {
       const res = await fetch("/api/checkout/card", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, plan }) });
       const data = await res.json();
-      if (res.ok) return window.location.assign(data.url);
+      if (res.ok && data.url) return window.location.assign(data.url);
+      if (res.ok) {
+        const paddle = await loadPaddle();
+        if (!paddle) throw new Error("Paddle is not available");
+        // An open <dialog> covers everything else on the page, the Paddle window too, so it has to close first.
+        onLeave();
+        return paddle.Checkout.open({
+          items: [{ priceId: data.priceId, quantity: 1 }],
+          customer: { email: email.trim() },
+          customData: { plan, email: email.trim().toLowerCase() },
+          settings: { displayMode: "overlay", theme: "dark", locale: locale === "sq" ? "en" : locale },
+        });
+      }
       setError(data.error);
     } catch {
       setError("other");

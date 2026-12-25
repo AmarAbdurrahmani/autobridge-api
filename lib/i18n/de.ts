@@ -74,7 +74,7 @@ const de: Dict = {
     ],
   },
   cta: { a: "Deine erste Anfrage ist", b: "eine Minute entfernt.", sub: "Key erstellen, Befehl einfügen, Autos sehen." },
-  footer: { tag: "Autodaten für Importeure, Händler, Marktplätze und die Entwickler dahinter.", talk: "Mit einem Menschen sprechen", product: "Produkt", dev: "Entwickler", creator: "Entwickelt von", portfolio: "Portfolio", built: "Entworfen und gebaut von", rights: "Alle Rechte vorbehalten." },
+  footer: { tag: "Autodaten für Importeure, Händler, Marktplätze und die Entwickler dahinter.", talk: "Mit einem Menschen sprechen", product: "Produkt", dev: "Entwickler", creator: "Entwickelt von", portfolio: "Portfolio", legal: "Rechtliches", terms: "Nutzungsbedingungen", privacy: "Datenschutz", refund: "Rückerstattung", built: "Entworfen und gebaut von", rights: "Alle Rechte vorbehalten." },
   fuel: { petrol: "Benzin", diesel: "Diesel", hybrid: "Hybrid", electric: "Elektro" },
   gear: { automatic: "Automatik", manual: "Schaltgetriebe" },
 };

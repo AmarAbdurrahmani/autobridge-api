@@ -74,7 +74,7 @@ const sq: Dict = {
     ],
   },
   cta: { a: "Kërkesa jote e parë është", b: "një minutë larg.", sub: "Krijo çelësin, ngjit komandën, shiko veturat." },
-  footer: { tag: "Të dhëna veturash për importues, autosallone, platforma dhe zhvilluesit që i ndërtojnë.", talk: "Fol me një person", product: "Produkti", dev: "Zhvilluesit", creator: "Krijuesi", portfolio: "Portofoli", built: "Dizajnuar dhe ndërtuar nga", rights: "Të gjitha të drejtat e rezervuara." },
+  footer: { tag: "Të dhëna veturash për importues, autosallone, platforma dhe zhvilluesit që i ndërtojnë.", talk: "Fol me një person", product: "Produkti", dev: "Zhvilluesit", creator: "Krijuesi", portfolio: "Portofoli", legal: "Ligjore", terms: "Kushtet e shërbimit", privacy: "Politika e privatësisë", refund: "Politika e rimbursimit", built: "Dizajnuar dhe ndërtuar nga", rights: "Të gjitha të drejtat e rezervuara." },
   fuel: { petrol: "Benzinë", diesel: "Naftë", hybrid: "Hibrid", electric: "Elektrik" },
   gear: { automatic: "Automatik", manual: "Manual" },
 };

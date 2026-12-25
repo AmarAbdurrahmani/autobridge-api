@@ -50,7 +50,7 @@ Payments stay off until you add your details in Vercel (Project, Settings, Envir
 
 **Card, with Creem.** Create three products, then set `CREEM_API_KEY` and the three `CREEM_PRODUCT_...` ids. Keys that start with `creem_test_` use the test system.
 
-**Card, with Paddle.** Create three prices, then set `PADDLE_API_KEY`, `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` and the three `PADDLE_PRICE_...` ids. In Paddle, set the default payment link to `https://your-domain/checkout/pay` and get the domain approved. If both providers are set, Creem is used.
+**Card, with Paddle.** Create three prices, then set `PADDLE_API_KEY`, `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` and the three `NEXT_PUBLIC_PADDLE_PRICE_...` ids. The card tab stays off until all five are set, because the API key is needed to confirm a payment and issue the key. In Paddle, set the default payment link to `https://your-domain/checkout/pay` and get the domain approved. If both providers are set, Creem is used.
 
 After a card payment the customer returns to `/checkout/done`, which asks the provider for the status and shows the key.
 

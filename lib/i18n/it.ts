@@ -74,7 +74,7 @@ const it: Dict = {
     ],
   },
   cta: { a: "La tua prima richiesta è", b: "a un minuto da qui.", sub: "Crea la chiave, incolla il comando, guarda le auto." },
-  footer: { tag: "Dati auto per importatori, concessionari, marketplace e per chi li sviluppa.", talk: "Parla con una persona", product: "Prodotto", dev: "Sviluppatori", creator: "Creatore", portfolio: "Portfolio", built: "Progettato e realizzato da", rights: "Tutti i diritti riservati." },
+  footer: { tag: "Dati auto per importatori, concessionari, marketplace e per chi li sviluppa.", talk: "Parla con una persona", product: "Prodotto", dev: "Sviluppatori", creator: "Creatore", portfolio: "Portfolio", legal: "Note legali", terms: "Termini di servizio", privacy: "Privacy", refund: "Rimborsi", built: "Progettato e realizzato da", rights: "Tutti i diritti riservati." },
   fuel: { petrol: "Benzina", diesel: "Diesel", hybrid: "Ibrida", electric: "Elettrica" },
   gear: { automatic: "Automatico", manual: "Manuale" },
 };
