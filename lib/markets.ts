@@ -4,6 +4,7 @@ export type Market = {
   src: string;
   domain: string;
   cur: string;
+  /** Reference figure. 0 when we have none, and then it is not shown. */
   total: number;
   /** New markets are listed but not yet added to the vehicle counter. */
   isNew?: boolean;
@@ -44,6 +45,12 @@ export const markets: Market[] = [
   m("se", "Sweden", "by", "bytbil.com", "SEK", 7340, "Stockholm|Göteborg|Malmö|Uppsala", true),
   m("gr", "Greece", "cgr", "car.gr", "EUR", 4415, "Αθήνα|Θεσσαλονίκη|Πάτρα|Λάρισα", true),
   m("us", "United States", "cg", "cargurus.com", "USD", 9850, "Austin, TX|Miami, FL|Denver, CO|Phoenix, AZ", true),
+  m("no", "Norway", "feed", "partner feed", "NOK", 0, "Oslo|Bergen|Trondheim|Stavanger", true),
+  m("hu", "Hungary", "feed", "partner feed", "HUF", 0, "Budapest|Debrecen|Szeged|Pécs", true),
+  m("tr", "Türkiye", "feed", "partner feed", "TRY", 0, "İstanbul|Ankara|İzmir|Bursa", true),
+  m("ua", "Ukraine", "feed", "partner feed", "UAH", 0, "Київ|Львів|Одеса|Дніпро", true),
+  m("ma", "Morocco", "feed", "partner feed", "MAD", 0, "Casablanca|Rabat|Marrakech|Tanger", true),
+  m("cn", "China", "feed", "partner feed", "CNY", 0, "北京|上海|广州|深圳", true),
 ];
 
 export const byCc = new Map(markets.map((x) => [x.cc, x]));

@@ -43,7 +43,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
   const files = useMemo(() => ({
     "cars.json": JSON.stringify(res, null, 2),
     "request.sh": `# ${market.name}${make === "any" ? "" : `, ${make}`}, page ${page}\ncurl "${origin}${path}" \\\n  -H "x-api-key: YOUR_KEY"`,
-    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${res.source}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\nlive: ${res.live}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
+    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${res.source}\nsrc: ${market.src}\ncurrency: ${market.cur}${market.total ? `\nlisted: ${market.total}` : ""}\nlive: ${res.live}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
   }), [res, market, make, page, origin, path]);
 
   const previewProps: PreviewProps = {

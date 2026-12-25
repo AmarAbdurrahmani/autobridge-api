@@ -7,8 +7,8 @@ const fail = (status: number, code: string, message: string, extra = {}) =>
   Response.json({ error: { code, message, ...extra } }, { status, headers: { "Cache-Control": "no-store" } });
 
 /**
- * POST { cc, rows, source? } with the header x-admin-secret. Replaces the listings of ch, kr or xk
- * for 24 hours. Send only listings you have the right to publish. An empty `rows` removes them.
+ * POST { cc, rows, source? } with the header x-admin-secret. Replaces the listings of a market
+ * for 24 hours. Every market takes a feed, except those read from AutoScout24. Send only listings you have the right to publish. An empty `rows` removes them.
  */
 export async function POST(req: Request) {
   const secret = process.env.ADMIN_INGEST_SECRET?.trim() ?? "";

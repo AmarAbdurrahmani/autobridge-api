@@ -1,5 +1,5 @@
 import type { CarRow, CarsResponse, Mode, Query } from "../cars";
-import { feedMarkets, filterFeed, readFeed, titleHas } from "../feed";
+import { fedMarkets, filterFeed, readFeed, titleHas } from "../feed";
 import { byCc, markets, type Market } from "../markets";
 import { autoScout24Makes, autoScout24Markets, autoScout24Models, CACHE_SECONDS, searchAutoScout24, type Found } from "./autoscout24";
 
@@ -13,8 +13,8 @@ const NOT_CONNECTED = "Coming soon: this market has no listings yet.";
 
 /** Country codes that have listings now. A partner feed counts while it is younger than 24 hours. */
 export async function liveMarkets(): Promise<string[]> {
-  const fed = await Promise.all(feedMarkets.map((cc) => readFeed(cc).catch(() => null)));
-  return markets.map((m) => m.cc).filter((cc) => connected.has(cc) || fed[feedMarkets.indexOf(cc)]);
+  const fed = await fedMarkets().catch(() => []) as string[];
+  return markets.map((m) => m.cc).filter((cc) => connected.has(cc) || fed.includes(cc));
 }
 export const isLive = async (cc: string) => connected.has(cc) || Boolean(await ask(cc, readFeed(cc)));
 
@@ -59,27 +59,44 @@ export async function getCars(market: Market, q: Query): Promise<CarsResponse> {
 export async function getAllCars(q: Query): Promise<CarsResponse> {
   const page = q.page ?? 1, limit = q.limit ?? 20, start = (page - 1) * limit;
   const live = await liveMarkets();
-  const list = markets.filter((m) => live.includes(m.cc)), n = list.length;
-  // Position i of the answer is listing floor(i / n) of market i % n.
-  const before = (i: number, m: number) => Math.floor((i + n - 1 - m) / n);
-  const settled = await Promise.allSettled(list.map(async (market, m) => {
-    const from = before(start, m), count = before(start + limit, m) - from;
-    const found = await ask(market.cc, search(market.cc, q, from, Math.max(1, count)));
+  const list = markets.filter((m) => live.includes(m.cc));
+  const read = async (market: Market, at: number, count: number) => {
+    const found = await ask(market.cc, search(market.cc, q, at, count));
     if (!found) throw new SourceError(`${market.name} has no listings.`);
-    remember(market.cc, found.rows);
-    return { found, rows: count ? found.rows.map((row) => ({ cc: market.cc, ...row })) : [] };
-  }));
+    return found;
+  };
+  // How many listings each market can give. A small feed then runs out without leaving gaps in the pages.
+  const settled = await Promise.allSettled(list.map(async (market) => ({ market, found: await read(market, 0, 1) })));
   const parts = settled.flatMap((s) => (s.status === "fulfilled" ? [s.value] : []));
   if (!parts.length) throw new SourceError("No source is answering. Try again in a few minutes.");
-  const depth = Math.max(...parts.map((x) => x.rows.length));
-  const rows = Array.from({ length: depth }, (_, i) => parts.flatMap((x) => x.rows[i] ?? [])).flat();
+
+  // Round after round, each market that still has listings gives one. `turns` are those of this page.
+  const turns: { cc: string; at: number }[] = [];
+  const deepest = Math.max(...parts.map((x) => x.found.reach));
+  for (let at = 0, i = 0; at < deepest && i < start + limit; at++) {
+    for (const { market, found } of parts) {
+      if (at < found.reach && i++ >= start && turns.length < limit) turns.push({ cc: market.cc, at });
+    }
+  }
+  const picked = new Map<string, CarRow>();
+  await Promise.allSettled(parts.map(async ({ market }) => {
+    const mine = turns.filter((x) => x.cc === market.cc);
+    if (!mine.length) return;
+    const { rows } = await read(market, mine[0].at, mine.length);
+    remember(market.cc, rows);
+    rows.forEach((row, i) => picked.set(`${market.cc}:${mine[0].at + i}`, row));
+  }));
+  const rows = turns.flatMap(({ cc, at }) => {
+    const row = picked.get(`${cc}:${at}`);
+    return row ? [{ cc, ...row }] : [];
+  });
   // Partner feeds are left out here: they are daily, and one of them would make the whole answer look old.
   const times = parts.filter((x) => !x.found.source).map((x) => x.found.fetchedAt).sort();
   const fetchedAt = times[0] ?? parts[0].found.fetchedAt;
   return {
     cc: "all", market: "All markets", source: "all", live: true, mode: modeOf(fetchedAt),
     total: parts.reduce((sum, x) => sum + x.found.total, 0),
-    pages: Math.ceil((n * Math.max(...parts.map((x) => x.found.reach))) / limit), page, fetchedAt, rows,
+    pages: Math.ceil(parts.reduce((sum, x) => sum + x.found.reach, 0) / limit), page, fetchedAt, rows,
   };
 }
 

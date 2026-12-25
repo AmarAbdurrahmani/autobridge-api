@@ -30,9 +30,9 @@ Not connected, and why:
 - **Kosovo and Albania:** the robots.txt of MerrJep prohibits collecting content for price or listing aggregation.
 - **The others** have no source yet.
 
-### Partner feeds for Switzerland, South Korea and Kosovo
+### Partner feeds for all other markets
 
-These three markets show listings that you send yourself, from a source that allows it. Set `ADMIN_INGEST_SECRET`, copy `feed.example.json`, fill in real listings and send the file:
+Every market that does not come from AutoScout24 shows listings that you send yourself, from a source that allows it. Set `ADMIN_INGEST_SECRET`, copy `feed.example.json`, fill in real listings and send the file:
 
 ```sh
 curl -X POST https://your-domain/api/v1/ingest -H "x-admin-secret: YOUR_SECRET" -H "Content-Type: application/json" --data-binary @feed-ch.json
@@ -41,9 +41,9 @@ curl -X POST https://your-domain/api/v1/ingest -H "x-admin-secret: YOUR_SECRET" 
 - Each delivery replaces the market's earlier listings and stays in Upstash (`listings:<cc>`) for 24 hours. After that the market shows "Coming soon" until the next delivery.
 - At most 500 listings, each with all 13 fields. If one is wrong, nothing is saved and the answer names the row and the fields. An empty `rows` list removes the market's listings.
 - The title `t` must contain the make, for example "2021 BMW X5", because `?make=` searches the title.
-- Send only listings and photos you may publish. Do not send pages collected from sites that forbid it, such as the three above.
+- Send only listings and photos you may publish. Do not send pages collected from sites that forbid it, such as the ones above. Check data licences too: Auto.dev, for example, covers only the USA and does not allow passing its data on through an API without an Enterprise agreement.
 
-The vehicle counts in `lib/markets.ts` are fixed reference numbers. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
+The vehicle counts in `lib/markets.ts` are fixed reference numbers, and 0 means that there is none. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
 
 ## Where things are
 

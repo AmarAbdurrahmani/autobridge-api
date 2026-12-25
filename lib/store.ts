@@ -10,6 +10,7 @@ import { dailyLimit, isPaidPlan, type PaidPlan } from "./plans";
  *   ab:mail:<email>   exists while this address must not get another email
  *   ab:paid:<key>     { plan, until } of a renewed key
  *   listings:<cc>     a partner feed, see lib/feed.ts
+ *   listings:index    when each partner feed arrived
  *   ab:use:<...>      request counters, removed by Redis when they run out
  */
 const base = process.env.UPSTASH_REDIS_REST_URL?.trim().replace(/\/$/, "");

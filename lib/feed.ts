@@ -1,12 +1,15 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import type { CarRow, Query } from "./cars";
+import { markets } from "./markets";
+import { autoScout24Markets } from "./scrapers/autoscout24";
 import { hasStore, redis } from "./store";
 
 /*
  * Partner feeds: listings that a partner or our own collector sends to /api/v1/ingest.
  * They stay in Upstash Redis under listings:<cc> for 24 hours. Each delivery replaces the one before.
+ * Every market that does not come from AutoScout24 takes a feed.
  */
-export const feedMarkets = ["ch", "kr", "xk"];
+export const feedMarkets = markets.map((m) => m.cc).filter((cc) => !autoScout24Markets.includes(cc));
 export const FEED_SECONDS = 86_400;
 export const MAX_FEED_ROWS = 500;
 type Feed = { at: string; source: string; rows: CarRow[] };
@@ -17,17 +20,33 @@ const load = unstable_cache(async (cc: string): Promise<Feed | null> => {
   return typeof value === "string" ? (JSON.parse(value) as Feed) : null;
 }, ["partner-feed-v1"], { tags: [TAG], revalidate: 600 });
 
+/** When each market was last delivered. One small read tells which of them are live. */
+const INDEX = "listings:index";
+const loadIndex = unstable_cache(async (): Promise<string[]> => {
+  const [flat] = await redis(["HGETALL", INDEX]);
+  return Array.isArray(flat) ? flat.map(String) : [];
+}, ["partner-feed-index-v1"], { tags: [TAG], revalidate: 600 });
+const fresh = (at: string) => Date.now() - Date.parse(at) < FEED_SECONDS * 1000;
+
+export async function fedMarkets(): Promise<string[]> {
+  if (!hasStore) return [];
+  const flat = await loadIndex();
+  return feedMarkets.filter((cc) => { const i = flat.indexOf(cc); return i >= 0 && fresh(flat[i + 1]); });
+}
+
 /** The current feed of a market, or null when there is none or it is older than 24 hours. */
 export async function readFeed(cc: string): Promise<Feed | null> {
   if (!hasStore || !feedMarkets.includes(cc)) return null;
   const feed = await load(cc);
-  return feed?.rows.length && Date.now() - Date.parse(feed.at) < FEED_SECONDS * 1000 ? feed : null;
+  return feed?.rows.length && fresh(feed.at) ? feed : null;
 }
 
 /** Saves a delivery and refreshes the pages. An empty list takes the market offline. */
 export async function saveFeed(cc: string, source: string, rows: CarRow[]) {
   const at = new Date().toISOString();
-  await redis(rows.length ? ["SET", `listings:${cc}`, JSON.stringify({ at, source, rows }), "EX", FEED_SECONDS] : ["DEL", `listings:${cc}`]);
+  await (rows.length
+    ? redis(["SET", `listings:${cc}`, JSON.stringify({ at, source, rows }), "EX", FEED_SECONDS], ["HSET", INDEX, cc, at])
+    : redis(["DEL", `listings:${cc}`], ["HDEL", INDEX, cc]));
   revalidateTag(TAG, { expire: 0 });
   revalidatePath("/", "layout");
   return rows.length ? new Date(Date.parse(at) + FEED_SECONDS * 1000).toISOString() : null;
