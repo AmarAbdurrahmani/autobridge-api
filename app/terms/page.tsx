@@ -37,7 +37,7 @@ export default function Page() {
         </>],
         ["Payment", <>
           <p>Card, PayPal and Apple Pay orders are sold through our reseller Paddle.com. Paddle is the Merchant of Record for these orders: it takes the payment, handles tax, sends the invoice and helps with payment questions and returns. <TextLink href="https://www.paddle.com/legal/checkout-buyer-terms">Paddle’s buyer terms</TextLink> also apply to them.</p>
-          <p>Crypto payments are made directly to {site.creator} at the US dollar price of the plan. Send the exact amount on the network shown. We cannot recover funds sent on another network or to another address.</p>
+          <p>Crypto payments are made directly to {site.creator} at the US dollar price of the plan. NOWPayments processes them. Send the exact amount on the network shown. We cannot recover funds sent on another network or to another address.</p>
         </>],
         ["Cancellation and refunds", <p key="b">You can cancel a plan that renews at any time, and it then ends with the period you paid for. You can get a full refund within 14 days of a payment. See the <TextLink href="/refund-policy">Refund Policy</TextLink>.</p>],
         ["Acceptable use", <>

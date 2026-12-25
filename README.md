@@ -76,7 +76,8 @@ The vehicle counts in `lib/markets.ts` are fixed reference numbers, and 0 means 
 | Countries, sources, totals | `lib/markets.ts` |
 | Texts in 6 languages | `lib/i18n/` |
 | Prices and limits | `lib/plans.ts` |
-| Checkout | `components/checkout-modal.tsx`, `lib/checkout/`, `app/api/checkout/` |
+| Checkout | `components/checkout-modal.tsx`, `lib/checkout/`, `app/api/checkout/`, `app/api/payments/` |
+| Invoices | `lib/invoices.ts`, `lib/invoice-pdf.ts`, `app/api/invoices/` |
 | Endpoints shown in the docs | `lib/endpoints.ts` |
 | API | `app/v1/[...path]/route.ts` |
 | Free keys and limits | `lib/keys.ts`, `lib/store.ts`, `lib/mail.ts`, `app/api/keys/create/route.ts` |
@@ -89,7 +90,9 @@ See `.env.example`. With the two `UPSTASH_` variables, each email address gets o
 
 Payments stay off until you add your details in Vercel (Project, Settings, Environment Variables) and deploy again. Until then the checkout offers WhatsApp instead. **Connect real listings before you charge anyone.**
 
-**Crypto.** Set `WALLET_TRC20`, `WALLET_BEP20` (used for USDT and USDC) and `WALLET_BTC`. Check each address twice: payments go straight to it and cannot be reversed. Every checkout gets its own exact amount, up to 1 dollar below the USD price, which ties the payment to the customer. `POST /api/checkout/crypto` looks the transaction up on TronGrid, BNB Smart Chain or mempool.space and creates the key only if address, coin, amount, time and confirmations are right.
+**Crypto, with NOWPayments.** Set `NOWPAYMENTS_API_KEY` and `NOWPAYMENTS_IPN_SECRET`; the Upstash variables must be set too. The checkout makes a payment page in US dollars and the customer picks the coin there. NOWPayments reports to `/api/payments/nowpayments/webhook`. A signed `finished` payment that matches the order activates the key, writes the invoice and emails both. Partial, repeated and wrong-asset deposits activate nothing: they are held for you to check, as NOWPayments advises, and appear in the logs and at `LEAD_WEBHOOK_URL`.
+
+**Invoices.** Every crypto payment gets a numbered invoice in Upstash. `/api/invoices/<id>/pdf` makes the PDF. Customers find it after paying, in the email and on `/invoices`, which opens with their API key. The seller on it comes from `lib/site.ts`. Paddle sends the invoices for card payments.
 
 **Card, with Creem.** Create six products, one per plan and billing period, then set `CREEM_API_KEY` and the six `CREEM_PRODUCT_...` ids. Keys that start with `creem_test_` use the test system.
 
@@ -103,5 +106,4 @@ Before you sell at volume:
 
 - A monthly key works for 31 days, a yearly key for 366. A year costs six months (`YEARLY_MONTHS` in `lib/plans.ts`). Creem has no renewal webhook here, so use one-time products there.
 - The card price and currency come from the product you create at Creem or Paddle, so keep them equal to `lib/plans.ts`.
-- Used transactions are kept in memory. Move them to a database.
 - Set `LEAD_WEBHOOK_URL` so that you have a record of every payment and key.

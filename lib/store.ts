@@ -9,6 +9,8 @@ import { dailyLimit, isPaidPlan, type PaidPlan } from "./plans";
  *   ab:key:<key>      { email, market, plan, limit, createdAt }
  *   ab:mail:<email>   exists while this address must not get another email
  *   ab:paid:<key>     { plan, until } of a renewed key
+ *   ab:order: ...     crypto orders, see lib/checkout/nowpayments.ts
+ *   ab:invoice: ...   invoices, see lib/invoices.ts
  *   listings:<cc>     a partner feed, see lib/feed.ts
  *   listings:index    when each partner feed arrived
  *   ab:use:<...>      request counters, removed by Redis when they run out

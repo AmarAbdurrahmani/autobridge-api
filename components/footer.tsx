@@ -3,6 +3,7 @@
 import { Globe, Mail } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { checkoutText } from "@/lib/i18n/checkout";
 import { markets } from "@/lib/markets";
 import { site, waLink } from "@/lib/site";
 import { useApp } from "./app-provider";
@@ -12,7 +13,7 @@ import { Flag, Logo } from "./ui";
 const link = "inline-flex min-h-8 items-center gap-2.5 text-[15px] text-slate-600 hover:text-slate-900";
 
 export function Footer() {
-  const { t, country, setMarket } = useApp();
+  const { t, locale, country, setMarket } = useApp();
   const hello = waLink("Hi Amar, I have a question about the AutoBridge API.");
   const product: [string, string][] = [[t.nav.markets, "/#stats"], [t.nav.how, "/#how"], [t.nav.demo, "/#playground"], [t.nav.pricing, "/#pricing"], [t.nav.services, "/#services"], [t.nav.faq, "/#faq"]];
   const contacts: [ReactNode, string, string][] = [
@@ -22,7 +23,7 @@ export function Footer() {
     [<BrandIcon key="i" name="whatsapp" className="size-4" />, `WhatsApp (${site.whatsapp})`, hello],
     [<Mail key="i" className="size-4" />, site.email, `mailto:${site.email}`],
   ];
-  const legal: [string, string][] = [[t.footer.terms, "/terms"], [t.footer.privacy, "/privacy"], [t.footer.refund, "/refund-policy"]];
+  const legal: [string, string][] = [[t.footer.terms, "/terms"], [t.footer.privacy, "/privacy"], [t.footer.refund, "/refund-policy"], [checkoutText[locale].invoices, "/invoices"]];
   const head = "font-sans text-sm font-semibold text-slate-500";
   return (
     <footer id="contact" className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6">
