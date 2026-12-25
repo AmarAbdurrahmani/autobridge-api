@@ -95,15 +95,23 @@ async function answers(url) {
   for (const method of ["HEAD", "GET"]) {
     try {
       const res = await fetch(url, { method, signal: AbortSignal.timeout(10000), headers: { "User-Agent": "AutoBridgeAPI/1.0", Accept: "image/*" } });
+      const type = res.headers.get("content-type") ?? "";
+      if (res.ok && method === "GET" && /octet-stream|^$/.test(type)) {
+        // Sent as a plain file: JPEG, PNG, GIF, WebP and AVIF are known by their first bytes.
+        let start = Buffer.alloc(0);
+        for await (const part of res.body ?? []) { start = Buffer.concat([start, part]); if (start.length >= 12) break; }
+        return /^(ffd8ff|89504e47|47494638|52494646.{8}57454250|.{8}6674797061766966)/.test(start.toString("hex", 0, 12));
+      }
       await res.body?.cancel();
-      if (res.ok && res.headers.get("content-type")?.startsWith("image/")) return true;
+      if (res.ok && type.startsWith("image/")) return true;
+      if (res.ok && method === "HEAD" && /octet-stream|^$/.test(type)) continue;
       // Some servers do not allow HEAD.
       if (![400, 403, 405, 501].includes(res.status)) return false;
     } catch { return false; }
   }
   return false;
 }
-const photoWorks = (url) => { if (!photoState.has(url)) photoState.set(url, answers(url)); return photoState.get(url); };
+const photoWorks = (url) => { if (!photoState.has(url)) photoState.set(url, answers(url).then(async (ok) => ok || (await new Promise((done) => setTimeout(done, 1500)), answers(url)))); return photoState.get(url); };
 /** Reserved or local addresses cannot belong to a real advert. */
 const madeUp = (url) => /(^|\.)(example\.(com|org|net)|example|test|invalid|localhost|local)$/.test(new URL(url).hostname) || /^[\d.]+$|^\[/.test(new URL(url).hostname);
 const links = (text) => [...text.matchAll(/https:\/\/[^\s;|"]+?(?=,\s*https?:|[\s;|"]|$)/g)].map((m) => m[0]).filter((u) => URL.canParse(u));

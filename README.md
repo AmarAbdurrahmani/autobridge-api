@@ -62,6 +62,10 @@ This only shows the result: which column became which field, the first rows, and
 
 `node scripts/map-dealer-feeds.mjs` reads every CSV and XML file in `feeds/` and writes one clean file per country, `feeds/ready-<cc>.csv`, for the import above. The country comes from a country column or from the file name, for example `feeds/auto-ilir-xk.csv`. Rows without an `https` link, a photo that opens or another needed value are left out and listed with the reason in `feeds/skipped.csv`. For dealers who leave out the city, add `--city xk=Prizren`. It sends nothing.
 
+### Real listings from public sources
+
+`node scripts/fetch-real-feeds.mjs` writes `feeds/real-<cc>.csv` from sources that document public reuse. So far that is the United States only: vehicles the US government sells on GSA Auctions. The price is the highest bid so far, which every title says. Auctions end, so fetch, map and import again every day. GSA's conditions: no sign of being affiliated with GSA, no logo, no bid button. For daily use put a free key from https://api.data.gov/signup/ into `.env.local` as `GSA_API_KEY`.
+
 The vehicle counts in `lib/markets.ts` are fixed reference numbers, and 0 means that there is none. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
 
 ## Where things are
