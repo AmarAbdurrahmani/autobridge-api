@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AppProvider } from "@/components/app-provider";
 import { Footer, WhatsAppButton } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
@@ -39,6 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <WhatsAppButton />
           <Reveal />
         </AppProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
