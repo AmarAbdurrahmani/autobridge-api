@@ -9,7 +9,7 @@ import { useApp } from "./app-provider";
 import { BrandIcon } from "./brand-icon";
 import { Flag, Logo } from "./ui";
 
-const link = "inline-flex min-h-8 items-center gap-2.5 text-[15px] text-slate-300 hover:text-white";
+const link = "inline-flex min-h-8 items-center gap-2.5 text-[15px] text-slate-600 hover:text-slate-900";
 
 export function Footer() {
   const { t, country, setMarket } = useApp();
@@ -23,18 +23,18 @@ export function Footer() {
     [<Mail key="i" className="size-4" />, site.email, `mailto:${site.email}`],
   ];
   const legal: [string, string][] = [[t.footer.terms, "/terms"], [t.footer.privacy, "/privacy"], [t.footer.refund, "/refund-policy"]];
-  const head = "font-sans text-sm font-semibold text-slate-400";
+  const head = "font-sans text-sm font-semibold text-slate-500";
   return (
     <footer id="contact" className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6">
       <div className="glass p-6 sm:p-10">
-        <div className="flex flex-wrap items-center justify-between gap-8 border-b border-white/10 pb-9">
+        <div className="flex flex-wrap items-center justify-between gap-8 border-b border-slate-200 pb-9">
           <div className="max-w-lg">
             <Logo large />
-            <p className="mt-4 text-lg text-slate-200">{t.footer.tag}</p>
+            <p className="mt-4 text-lg text-slate-800">{t.footer.tag}</p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="mr-1 text-[15px] text-slate-300">{t.footer.talk}</span>
-            <a href={hello} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.whatsapp}`} className="btn-ghost size-12 !rounded-full text-emerald-300"><BrandIcon name="whatsapp" /></a>
+            <span className="mr-1 text-[15px] text-slate-600">{t.footer.talk}</span>
+            <a href={hello} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.whatsapp}`} className="btn-ghost size-12 !rounded-full text-emerald-700"><BrandIcon name="whatsapp" /></a>
             <a href={`mailto:${site.email}`} aria-label={`Email ${site.email}`} className="btn-ghost size-12 !rounded-full"><Mail className="size-5" /></a>
           </div>
         </div>
@@ -56,10 +56,10 @@ export function Footer() {
           </div>
           <div>
             <h2 className={head}>{t.footer.creator}</h2>
-            <p className="mt-3 font-display text-xl font-bold text-white">{site.creator}</p>
+            <p className="mt-3 font-display text-xl font-bold text-slate-900">{site.creator}</p>
             <ul className="mt-2">
               {contacts.map(([icon, label, href]) => (
-                <li key={href}><a href={href} className={`${link} break-all`} {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}><span className="text-cyan-300">{icon}</span>{label}</a></li>
+                <li key={href}><a href={href} className={`${link} break-all`} {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}><span className="text-slate-900">{icon}</span>{label}</a></li>
               ))}
             </ul>
           </div>
@@ -70,9 +70,9 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-sm text-slate-400">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500">
           <p>© 2026 {site.brand}. {t.footer.rights}</p>
-          <p>{t.footer.built} <a href={site.portfolio} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-200 hover:text-white">{site.creator}</a></p>
+          <p>{t.footer.built} <a href={site.portfolio} target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-800 hover:text-slate-900">{site.creator}</a></p>
         </div>
       </div>
     </footer>
@@ -82,7 +82,7 @@ export function Footer() {
 export function WhatsAppButton() {
   return (
     <a href={waLink("Hi Amar, I have a question about the AutoBridge API.")} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.whatsapp}`}
-      className="fixed right-4 bottom-4 z-40 grid size-13 place-items-center rounded-full bg-[#25d366] text-[#06210f] shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition hover:scale-105 sm:right-6 sm:bottom-6">
+      className="fixed right-4 bottom-4 z-40 grid size-13 place-items-center rounded-full bg-[#25d366] text-[#06210f] shadow-md transition hover:scale-105 sm:right-6 sm:bottom-6">
       <BrandIcon name="whatsapp" className="size-6" />
     </a>
   );

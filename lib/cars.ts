@@ -7,8 +7,10 @@ export type CarRow = {
 };
 export type Fuel = "petrol" | "diesel" | "hybrid" | "electric";
 export type Gear = "automatic" | "manual";
+/** live and cached rows are real, sample rows are generated. See lib/scrapers/cars.ts. */
+export type Mode = "live" | "cached" | "sample";
 export type CarsResponse = {
-  cc: string; market: string; source: string; total: number; pages: number;
+  cc: string; market: string; source: string; mode: Mode; total: number; pages: number;
   page: number; fetchedAt: string; rows: CarRow[];
 };
 export type Body = "sedan" | "wagon" | "suv" | "hatch" | "coupe";
@@ -20,9 +22,8 @@ const s = (make: string, model: string, label: string, body: Body, f: Fuel, eur:
 
 /*
  * SAMPLE CATALOGUE
- * Rows are generated from this list so that every endpoint, filter and page works
- * before a data source is connected. To go live, replace searchCars() and
- * getListing() with calls to your own store and keep the return types.
+ * Rows are generated from this list for markets without a real source, and when a
+ * source does not answer. Real sources live in lib/scrapers.
  */
 const catalogue: Spec[] = [
   s("bmw", "3-series", "BMW 320d Touring", "wagon", "diesel", 41000),
@@ -135,7 +136,7 @@ export function searchCars(cc: string, q: Query, origin: string): CarsResponse |
     return buildRow(market, pool[pool.length % 7 === 0 ? (i + block) % pool.length : at], i, origin);
   });
   return {
-    cc, market: market.name, source: market.domain, total,
+    cc, market: market.name, source: market.domain, mode: "sample", total,
     pages: Math.ceil(total / limit), page, fetchedAt: new Date().toISOString(), rows,
   };
 }
@@ -150,7 +151,7 @@ export function searchAll(q: Query, origin: string) {
     parts.flatMap((part) => (part.rows[i] ? [{ cc: part.cc, ...part.rows[i] }] : [])),
   ).flat().slice(0, limit);
   const total = markets.reduce((sum, x) => sum + searchCars(x.cc, { ...q, page: 1, limit: 1 }, origin)!.total, 0);
-  return { cc: "all", market: "All markets", source: "all", total, pages: Math.ceil(total / limit), page, fetchedAt: new Date().toISOString(), rows };
+  return { cc: "all", market: "All markets", source: "all", mode: "sample" as Mode, total, pages: Math.ceil(total / limit), page, fetchedAt: new Date().toISOString(), rows };
 }
 
 export function getListing(cc: string, id: string, origin: string): CarRow | null {

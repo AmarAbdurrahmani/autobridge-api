@@ -14,19 +14,19 @@ export default function Page() {
       intro={<p>This policy explains which personal data {site.brand} uses and why. {site.creator} operates the service and is responsible for the data (the “controller”). You can reach us at <MailLink />.</p>}
       sections={[
         ["Data we use", <ul key="b">
-          <li><strong className="text-white">Email address and market</strong>, when you create a free key or pay for a plan. We use them to provide the key, answer you and keep a record of the order.</li>
-          <li><strong className="text-white">Payment details</strong>: the plan, the order or transaction number and the payment status. We never see or store your full card number.</li>
-          <li><strong className="text-white">Crypto transaction hash and network</strong>, when you pay with crypto, to check the payment on the blockchain.</li>
-          <li><strong className="text-white">IP address and request data</strong>, to apply request limits, keep the service secure and find errors.</li>
-          <li><strong className="text-white">Messages</strong> you send us by email or WhatsApp.</li>
+          <li><strong className="text-slate-900">Email address and market</strong>, when you create a free key or pay for a plan. We use them to provide the key, answer you and keep a record of the order.</li>
+          <li><strong className="text-slate-900">Payment details</strong>: the plan, the order or transaction number and the payment status. We never see or store your full card number.</li>
+          <li><strong className="text-slate-900">Crypto transaction hash and network</strong>, when you pay with crypto, to check the payment on the blockchain.</li>
+          <li><strong className="text-slate-900">IP address and request data</strong>, to apply request limits, keep the service secure and find errors.</li>
+          <li><strong className="text-slate-900">Messages</strong> you send us by email or WhatsApp.</li>
         </ul>],
         ["Why we may use it", <p key="b">We use this data to provide the service you asked for (contract), to keep it secure and prevent abuse (legitimate interest), and to meet accounting and tax duties (legal obligation). We do not sell personal data and do not use it for advertising.</p>],
         ["Who receives it", <>
           <ul>
-            <li><strong className="text-white">Vercel</strong> hosts the website and the API and processes technical logs.</li>
-            <li><strong className="text-white">Paddle.com</strong> handles card, PayPal and Apple Pay orders as Merchant of Record, under its own <TextLink href="https://www.paddle.com/legal/privacy">privacy policy</TextLink>.</li>
-            <li><strong className="text-white">Blockchain services</strong> (TronGrid, BNB Smart Chain nodes and mempool.space) receive the details needed to look a crypto payment up. Blockchain transactions are public and permanent.</li>
-            <li><strong className="text-white">WhatsApp</strong>, if you choose to contact us there.</li>
+            <li><strong className="text-slate-900">Vercel</strong> hosts the website and the API and processes technical logs.</li>
+            <li><strong className="text-slate-900">Paddle.com</strong> handles card, PayPal and Apple Pay orders as Merchant of Record, under its own <TextLink href="https://www.paddle.com/legal/privacy">privacy policy</TextLink>.</li>
+            <li><strong className="text-slate-900">Blockchain services</strong> (TronGrid, BNB Smart Chain nodes and mempool.space) receive the details needed to look a crypto payment up. Blockchain transactions are public and permanent.</li>
+            <li><strong className="text-slate-900">WhatsApp</strong>, if you choose to contact us there.</li>
           </ul>
           <p>Some of these companies process data outside your country. They use the safeguards that the law requires for this, such as standard contractual clauses.</p>
         </>],

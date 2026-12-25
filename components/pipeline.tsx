@@ -28,9 +28,9 @@ export function Pipeline() {
       <ol className="mt-10 grid gap-4 md:grid-cols-3">
         {t.how.steps.map((step, i) => (
           <li key={i} className="glass glass-hover flex flex-col p-6">
-            <h3 className="text-xl font-bold"><span className="mr-2 text-cyan-300">{i + 1}.</span>{step.t}</h3>
-            <p className="mt-2.5 mb-5 leading-relaxed text-slate-300">{step.d}</p>
-            <pre className="mt-auto overflow-x-auto rounded-xl border border-white/10 bg-black/30 p-4 font-mono text-[12.5px] leading-relaxed text-slate-200">{stepCode[i]}</pre>
+            <h3 className="text-xl font-bold"><span className="mr-2 text-slate-900">{i + 1}.</span>{step.t}</h3>
+            <p className="mt-2.5 mb-5 leading-relaxed text-slate-600">{step.d}</p>
+            <pre className="mt-auto overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[12.5px] leading-relaxed text-slate-800">{stepCode[i]}</pre>
           </li>
         ))}
       </ol>
@@ -38,23 +38,23 @@ export function Pipeline() {
       <div className="glass mt-4 grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <div className="min-w-0">
           <h3 className="text-xl font-bold">{t.how.normT}</h3>
-          <p className="mt-2 text-slate-300">{t.how.normS}</p>
+          <p className="mt-2 text-slate-600">{t.how.normS}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {normalizeExamples.map((ex) => (
               <button key={ex.raw} type="button" aria-pressed={raw === ex.raw} onClick={() => setRaw(ex.raw)}
-                className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-4 pl-2.5 text-left text-sm transition ${raw === ex.raw ? "border-cyan-300/70 bg-cyan-300/15 text-white" : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-cyan-400/30 hover:text-white"}`}>
+                className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-full border py-1.5 pr-4 pl-2.5 text-left text-sm transition ${raw === ex.raw ? "border-slate-900 bg-slate-100 text-slate-900" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-400 hover:text-slate-900"}`}>
                 <Flag cc={ex.cc} />{ex.raw}
               </button>
             ))}
           </div>
-          <label htmlFor={id} className="mt-5 block text-sm font-semibold text-slate-300">{t.how.input}</label>
+          <label htmlFor={id} className="mt-5 block text-sm font-semibold text-slate-600">{t.how.input}</label>
           <input id={id} value={raw} onChange={(e) => setRaw(e.target.value)} maxLength={120} spellCheck={false} className="field mt-2 h-12 font-mono text-sm" />
         </div>
-        <ArrowRight aria-hidden className="mx-auto size-6 rotate-90 text-cyan-300 lg:rotate-0" />
-        <div aria-live="polite" className="min-w-0 overflow-hidden rounded-xl border border-white/10">
+        <ArrowRight aria-hidden className="mx-auto size-6 rotate-90 text-slate-900 lg:rotate-0" />
+        <div aria-live="polite" className="min-w-0 overflow-hidden rounded-xl border border-slate-200">
           {found
             ? <Code code={JSON.stringify(result, null, 2)} lang="json" label="JSON" className="grid min-h-36 content-center text-[15px]" />
-            : <p className="grid min-h-36 place-content-center bg-[#050812]/70 p-6 text-center text-sm text-slate-300">{t.how.none}</p>}
+            : <p className="grid min-h-36 place-content-center bg-slate-50 p-6 text-center text-sm text-slate-600">{t.how.none}</p>}
         </div>
       </div>
 
@@ -63,9 +63,9 @@ export function Pipeline() {
           const Icon = icons[i];
           return (
             <li key={i} className={`glass glass-hover p-6 ${spans[i]}`}>
-              <Icon aria-hidden className="size-6 text-cyan-300" />
+              <Icon aria-hidden className="size-6 text-slate-900" />
               <h3 className="mt-4 text-lg font-bold">{item.t}</h3>
-              <p className="mt-1.5 max-w-md leading-relaxed text-slate-300">{item.d}</p>
+              <p className="mt-1.5 max-w-md leading-relaxed text-slate-600">{item.d}</p>
             </li>
           );
         })}

@@ -37,7 +37,7 @@ export function KeyForm() {
     return (
       <div className="glass animate-rise p-4 sm:p-5">
         <KeyReady apiKey={key} cc={market === "all" ? "ch" : market} />
-        <button type="button" onClick={() => { setKey(null); setEmail(""); }} className="mt-3 cursor-pointer py-1 text-sm font-medium text-cyan-300 hover:text-cyan-200">{t.form.again}</button>
+        <button type="button" onClick={() => { setKey(null); setEmail(""); }} className="mt-3 cursor-pointer py-1 text-sm font-medium text-slate-900 hover:text-slate-600">{t.form.again}</button>
       </div>
     );
   }
@@ -51,12 +51,12 @@ export function KeyForm() {
           <input id={`${id}-e`} type="email" autoComplete="email" inputMode="email" value={email}
             onChange={(e) => { setEmail(e.target.value); if (status !== "sending") setStatus("idle"); }}
             aria-invalid={status === "bad"} aria-describedby={error ? `${id}-err` : undefined}
-            placeholder="you@company.com" className="field h-13 aria-invalid:border-rose-400/70" />
+            placeholder="you@company.com" className="field h-13 aria-invalid:border-rose-500" />
         </div>
         <div className="relative">
           <label htmlFor={`${id}-m`} className="sr-only">{t.form.market}</label>
           <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center">
-            {market === "all" ? <Globe className="size-5 text-cyan-300" /> : <Flag cc={market} />}
+            {market === "all" ? <Globe className="size-5 text-slate-900" /> : <Flag cc={market} />}
           </span>
           <select id={`${id}-m`} value={market} onChange={(e) => setMarket(e.target.value)} className="field h-13 cursor-pointer !pl-12">
             <option value="all">{t.form.all}</option>
@@ -67,8 +67,8 @@ export function KeyForm() {
           {status === "sending" ? t.form.sending : <>{t.form.submit} <ArrowRight className="size-4" /></>}
         </button>
       </form>
-      {error && <p id={`${id}-err`} role="alert" className="mt-3 px-2 text-sm text-rose-300">{error}</p>}
-      <p className="mt-3 px-2 text-sm text-slate-400">{t.form.note}</p>
+      {error && <p id={`${id}-err`} role="alert" className="mt-3 px-2 text-sm text-rose-700">{error}</p>}
+      <p className="mt-3 px-2 text-sm text-slate-500">{t.form.note}</p>
     </div>
   );
 }

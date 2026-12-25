@@ -17,13 +17,17 @@ Open http://localhost:3000. Node.js 20.9 or newer is required.
 
 Install Git, Node.js and the [GitHub CLI](https://cli.github.com), then double-click `deploy.bat` (Windows) or run `./deploy.sh` (Mac, Linux). On the first run a browser window asks you to sign in to GitHub and Vercel. The script creates `AmarAbdurrahmani/autobridge-api`, pushes the code, sets `KEY_SECRET` and deploys.
 
-## The listings are sample data
+## Real and sample listings
 
-`lib/cars.ts` generates cars from a small catalogue, and `app/cars/[file]` draws their pictures. The vehicle counts in `lib/markets.ts` are fixed numbers. To go live:
+Every answer has a `mode`: `live` and `cached` rows are real, `sample` rows are generated.
 
-1. Replace `searchCars()`, `searchAll()`, `getListing()`, `listMakes()` and `listModels()` in `lib/cars.ts` with calls to your own data. Keep the return types and nothing else has to change.
+Germany is real. `lib/scrapers/autoscout24.ts` reads the public search pages of autoscout24.de, keeps each page for 10 minutes and stops for 10 minutes when the site refuses. It says who it is and follows robots.txt. AutoScout24's terms of use still apply, so get their written permission or a data licence before you sell this data. autoscout24.ch answers with a bot check and is not read.
+
+All other markets, `/v1/cars`, `/makes` and `/models` use sample data from `lib/cars.ts`. The vehicle counts in `lib/markets.ts` are fixed numbers. To add a market:
+
+1. Write a source like `lib/scrapers/autoscout24.ts`, add it to `sources` in `lib/scrapers/cars.ts` and set `live: true` in `lib/markets.ts`.
 2. Update the totals in `lib/markets.ts`.
-3. Set `NEXT_PUBLIC_DATA_MODE=live` to hide the notice under the playground.
+3. When every market is real, set `NEXT_PUBLIC_DATA_MODE=live` to hide the sample notice in the checkout.
 
 ## Where things are
 

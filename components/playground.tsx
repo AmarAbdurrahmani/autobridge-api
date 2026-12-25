@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CarsResponse } from "@/lib/cars";
 import { markets } from "@/lib/markets";
-import { site } from "@/lib/site";
 import { useApp, useOrigin } from "./app-provider";
 import { CarCard } from "./car-card";
 import { Code } from "./code";
@@ -44,7 +43,7 @@ export function Playground({ initial }: { initial: CarsResponse }) {
   const files = useMemo(() => ({
     "cars.json": JSON.stringify(res, null, 2),
     "request.sh": `# ${market.name}${make === "any" ? "" : `, ${make}`}, page ${page}\ncurl "${origin}${path}" \\\n  -H "x-api-key: YOUR_KEY"`,
-    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${market.domain}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\nstatus: ${market.isNew ? "new" : "live"}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
+    "market.yml": `cc: ${market.cc}\nmarket: ${market.name}\nsource: ${market.domain}\nsrc: ${market.src}\ncurrency: ${market.cur}\nlisted: ${market.total}\ndata: ${res.mode}\nendpoints:\n  - cars: /v1/${market.cc}/cars\n  - listing: /v1/${market.cc}/listing\n  - makes: /v1/${market.cc}/makes\n  - models: /v1/${market.cc}/models`,
   }), [res, market, make, page, origin, path]);
 
   const previewProps: PreviewProps = {
@@ -57,28 +56,27 @@ export function Playground({ initial }: { initial: CarsResponse }) {
     <Section id="playground">
       <SectionHead center {...t.play} />
       <div className="glass mt-12 overflow-hidden">
-        <div className="flex h-12 items-center gap-2 border-b border-white/10 px-4">
-          <span aria-hidden className="hidden gap-2 sm:flex"><i className="size-3 rounded-full bg-[#ff5f57]" /><i className="size-3 rounded-full bg-[#febc2e]" /><i className="size-3 rounded-full bg-[#28c840]" /></span>
-          <p className="truncate font-mono text-[13px] text-slate-400 sm:ml-2">autobridge / markets / <span className="text-white">{market.name.toLowerCase()}</span></p>
+        <div className="flex h-12 items-center gap-2 border-b border-slate-200 px-4">
+          <p className="truncate font-mono text-[13px] text-slate-500">autobridge / markets / <span className="text-slate-900">{market.name.toLowerCase()}</span></p>
           <span className="ml-auto flex items-center gap-3">
-            <span className="hidden font-mono text-xs text-slate-400 tabular-nums sm:inline" aria-live="polite">{loading ? `${t.play.loading}…` : ms ? `${ms} ms` : ""}</span>
-            <LiveDot />
+            <span className="hidden font-mono text-xs text-slate-500 tabular-nums sm:inline" aria-live="polite">{loading ? `${t.play.loading}…` : ms ? `${ms} ms` : ""}</span>
+            <LiveDot mode={res.mode} />
           </span>
         </div>
 
         <div className="grid lg:h-[660px] lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[230px_minmax(0,1fr)_390px]">
-          <div className="flex min-h-0 min-w-0 flex-col border-b border-white/10 lg:border-r lg:border-b-0">
-            <p className="hidden px-4 pt-4 pb-2 text-[13px] font-semibold text-slate-400 lg:block">{t.play.list} · {markets.length}</p>
+          <div className="flex min-h-0 min-w-0 flex-col border-b border-slate-200 lg:border-r lg:border-b-0">
+            <p className="hidden px-4 pt-4 pb-2 text-[13px] font-semibold text-slate-500 lg:block">{t.play.list} · {markets.length}</p>
             <ul ref={list} className="scroll-slim relative flex gap-2 overflow-auto p-3 lg:block lg:min-h-0 lg:flex-1 lg:p-0 lg:pb-3">
               {markets.map((m) => {
                 const on = m.cc === market.cc;
                 return (
                   <li key={m.cc} className="shrink-0">
                     <button type="button" aria-pressed={on} data-cc={m.cc} onClick={() => setMarket(m.cc)}
-                      className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors lg:h-10 lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 ${on ? "border-cyan-300/70 bg-cyan-300/10 font-semibold text-white lg:border-cyan-300" : "border-white/10 text-slate-300 hover:bg-white/[0.05] hover:text-white lg:border-transparent"}`}>
+                      className={`flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors lg:h-10 lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 ${on ? "border-slate-900 bg-slate-100 font-semibold text-slate-900 lg:border-slate-900" : "border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:border-transparent"}`}>
                       <Flag cc={m.cc} />
                       <span className="truncate">{country(m.cc)}</span>
-                      <span className={`ml-auto rounded px-1.5 py-0.5 text-[10px] font-bold ${m.isNew ? "bg-violet-400/15 text-violet-300" : "bg-emerald-400/10 text-emerald-300"}`}>{m.isNew ? "NEW" : "LIVE"}</span>
+                      <span className={`ml-auto rounded px-1.5 py-0.5 text-[10px] font-bold ${m.live ? "bg-emerald-50 text-emerald-700" : "text-slate-500"}`}>{m.live ? "LIVE" : "SAMPLE"}</span>
                     </button>
                   </li>
                 );
@@ -87,22 +85,22 @@ export function Playground({ initial }: { initial: CarsResponse }) {
           </div>
 
           <div className="flex min-h-0 min-w-0 flex-col">
-            <div className="flex items-center gap-1 border-b border-white/10 pr-2.5 pl-2">
+            <div className="flex items-center gap-1 border-b border-slate-200 pr-2.5 pl-2">
               <div role="tablist" aria-label="Files" className="no-bar flex min-w-0 flex-1 overflow-x-auto">
                 {tabs.map((name) => (
                   <button key={name} type="button" role="tab" aria-selected={tab === name} aria-controls="play-code" onClick={() => setTab(name)}
-                    className={`h-12 cursor-pointer border-b-2 px-3 font-mono text-[13px] whitespace-nowrap transition-colors ${tab === name ? "border-cyan-300 text-white" : "border-transparent text-slate-400 hover:text-white"}`}>
+                    className={`h-12 cursor-pointer border-b-2 px-3 font-mono text-[13px] whitespace-nowrap transition-colors ${tab === name ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900"}`}>
                     {tab === name || name === "request.sh" ? (name === "request.sh" ? name : `${market.cc}.${name}`) : name}
                   </button>
                 ))}
               </div>
               <CopyButton text={files[tab]} label={tab} />
             </div>
-            <div className="no-bar flex shrink-0 items-center gap-2 overflow-x-auto border-b border-white/10 px-4 py-2.5 lg:flex-wrap">
-              <span className="shrink-0 font-mono text-[13px] text-slate-400">?make=</span>
+            <div className="no-bar flex shrink-0 items-center gap-2 overflow-x-auto border-b border-slate-200 px-4 py-2.5 lg:flex-wrap">
+              <span className="shrink-0 font-mono text-[13px] text-slate-500">?make=</span>
               {makes.map((m) => (
                 <button key={m} type="button" aria-pressed={make === m} data-make={m} onClick={() => setMake(m)}
-                  className={`h-8 shrink-0 cursor-pointer rounded-full border px-3 font-mono text-[12.5px] transition ${make === m ? "border-cyan-300 bg-cyan-300 font-semibold text-slate-950" : "border-white/10 bg-white/[0.04] text-slate-300 hover:border-cyan-400/40 hover:text-white"}`}>
+                  className={`h-8 shrink-0 cursor-pointer rounded-full border px-3 font-mono text-[12.5px] transition ${make === m ? "border-slate-900 bg-slate-900 font-semibold text-white" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-400 hover:text-slate-900"}`}>
                   {m}
                 </button>
               ))}
@@ -119,13 +117,13 @@ export function Playground({ initial }: { initial: CarsResponse }) {
             </div>
           </div>
 
-          <div className="flex min-h-0 min-w-0 flex-col border-t border-white/10 lg:col-span-2 lg:max-xl:hidden xl:col-span-1 xl:border-t-0 xl:border-l">
+          <div className="flex min-h-0 min-w-0 flex-col border-t border-slate-200 lg:col-span-2 lg:max-xl:hidden xl:col-span-1 xl:border-t-0 xl:border-l">
             <Preview {...previewProps} />
           </div>
         </div>
-        <div className="hidden flex-col border-t border-white/10 lg:max-xl:flex"><Preview {...previewProps} wide /></div>
+        <div className="hidden flex-col border-t border-slate-200 lg:max-xl:flex"><Preview {...previewProps} wide /></div>
       </div>
-      {site.dataMode === "sample" && <p className="mt-4 text-center text-sm text-slate-400">{t.play.sample}</p>}
+      {res.mode === "sample" && <p className="mt-4 text-center text-sm text-slate-500">{t.play.sample}</p>}
     </Section>
   );
 }
@@ -143,19 +141,19 @@ function Preview({ res, loading, active, onSelect, onPage, wide = false }: Previ
   const { t, num } = useApp();
   const box = useRef<HTMLUListElement>(null);
   useEffect(() => { box.current?.scrollTo({ top: 0 }); }, [res]);
-  const arrow = "grid size-9 cursor-pointer place-items-center rounded-lg border border-white/10 text-slate-200 hover:border-cyan-400/40 disabled:cursor-default disabled:opacity-35";
+  const arrow = "grid size-9 cursor-pointer place-items-center rounded-lg border border-slate-200 text-slate-800 hover:border-slate-400 disabled:cursor-default disabled:opacity-35";
   return (
     <>
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 text-[13px] text-slate-400">
-        <span>{t.play.preview} · <span className="font-mono text-slate-300">{res.source}</span></span>
+      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 text-[13px] text-slate-500">
+        <span>{t.play.preview} · <span className="font-mono text-slate-600">{res.source}</span></span>
         <span className="tabular-nums" data-testid="total">{num(res.total)} {t.play.cars}</span>
       </div>
-      <ul ref={box} aria-busy={loading} className={`scroll-slim relative grid content-start gap-2.5 grid-cols-1 overflow-y-auto p-3 transition-opacity ${loading ? "opacity-60" : ""} ${wide ? "max-h-[460px] !grid-cols-2" : "max-h-[560px] lg:max-h-none lg:min-h-0 lg:flex-1"}`}>
+      <ul ref={box} aria-busy={loading} className={`scroll-slim relative grid content-start gap-2.5 grid-cols-1 overflow-y-auto p-3 transition-opacity ${loading ? "opacity-60" : ""} ${wide ? "max-h-[460px] !grid-cols-[repeat(2,minmax(0,1fr))]" : "max-h-[560px] lg:max-h-none lg:min-h-0 lg:flex-1"}`}>
         {res.rows.map((row, i) => <CarCard key={row.id} row={row} domain={res.source} active={active === i} onSelect={() => onSelect(i)} />)}
       </ul>
-      <div className="flex h-14 shrink-0 items-center justify-between border-t border-white/10 px-3">
+      <div className="flex h-14 shrink-0 items-center justify-between border-t border-slate-200 px-3">
         <button type="button" className={arrow} aria-label={t.play.older} disabled={res.page <= 1 || loading} onClick={() => onPage(res.page - 1)}><ChevronLeft className="size-4" /></button>
-        <span className="font-mono text-[13px] text-slate-400 tabular-nums">{num(res.page)} / {num(res.pages)}</span>
+        <span className="font-mono text-[13px] text-slate-500 tabular-nums">{num(res.page)} / {num(res.pages)}</span>
         <button type="button" className={arrow} aria-label={t.play.newer} disabled={res.page >= res.pages || loading} onClick={() => onPage(res.page + 1)}><ChevronRight className="size-4" /></button>
       </div>
     </>

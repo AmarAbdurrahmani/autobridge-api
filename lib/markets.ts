@@ -7,6 +7,8 @@ export type Market = {
   total: number;
   /** New markets are listed but not yet added to the vehicle counter. */
   isNew?: boolean;
+  /** Has a real source in lib/scrapers. The others answer with sample rows. */
+  live?: boolean;
   cities: string[];
 };
 
@@ -16,8 +18,8 @@ const m = (
 ): Market => ({ cc, name, src, domain, cur, total, cities: cities.split("|"), ...(isNew && { isNew }) });
 
 export const markets: Market[] = [
+  { ...m("de", "Germany", "as24", "autoscout24.de", "EUR", 519599, "Berlin|München|Hamburg|Köln|Stuttgart|Leipzig"), live: true },
   m("ch", "Switzerland", "as24", "autoscout24.ch", "CHF", 77232, "Zürich|Bern|Basel|Luzern|Winterthur|Genève"),
-  m("de", "Germany", "mobile", "mobile.de", "EUR", 519599, "Berlin|München|Hamburg|Köln|Stuttgart|Leipzig"),
   m("kr", "South Korea", "encar", "encar.com", "KRW", 210480, "서울|부산|인천|대구|수원|대전"),
   m("at", "Austria", "wh", "willhaben.at", "EUR", 69092, "Wien|Graz|Linz|Salzburg|Innsbruck"),
   m("it", "Italy", "as24", "autoscout24.it", "EUR", 158953, "Milano|Roma|Torino|Bologna|Verona"),

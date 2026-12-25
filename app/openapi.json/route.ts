@@ -35,7 +35,8 @@ export function GET() {
         CarsResponse: {
           type: "object",
           properties: {
-            cc: { type: "string" }, market: { type: "string" }, source: { type: "string" }, total: { type: "integer" },
+            cc: { type: "string" }, market: { type: "string" }, source: { type: "string" },
+            mode: { type: "string", enum: ["live", "cached", "sample"], description: "live and cached rows are real listings, sample rows are generated examples" }, total: { type: "integer" },
             pages: { type: "integer" }, page: { type: "integer" }, fetchedAt: { type: "string", format: "date-time" },
             rows: { type: "array", items: { $ref: "#/components/schemas/Car" } },
           },

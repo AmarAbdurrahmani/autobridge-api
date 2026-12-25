@@ -17,17 +17,12 @@ export const metadata: Metadata = {
   openGraph: { title, description, siteName: site.brand, type: "website", url: "/" },
   twitter: { card: "summary", title, description },
 };
-export const viewport: Viewport = { themeColor: "#060913", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <span className="animate-drift absolute -top-40 -left-32 size-[42rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.38),transparent)]" />
-          <span className="animate-drift absolute top-[8%] -right-40 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgba(6,182,212,0.24),transparent)] [animation-delay:-9s]" />
-          <span className="animate-drift absolute -bottom-52 left-[22%] size-[48rem] rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,0.28),transparent)] [animation-delay:-17s]" />
-        </div>
         <AppProvider>
           <Navbar />
           <main id="main">{children}</main>

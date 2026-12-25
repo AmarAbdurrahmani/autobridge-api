@@ -1,9 +1,9 @@
 import type { Body } from "./cars";
 
 const paints: [string, string, string][] = [
-  ["#f4f6fa", "#aeb8c9", "#1a2744"], ["#59677f", "#232c3e", "#1d2b4d"], ["#2b3347", "#0c1019", "#4a2036"],
-  ["#4f86f7", "#1a3a9c", "#132447"], ["#e2504f", "#8a1626", "#331a2c"], ["#c3ccd8", "#6c788b", "#13303d"],
-  ["#2f9b8b", "#0f4d4a", "#12303a"], ["#e0b25c", "#8d6420", "#332a26"],
+  ["#f4f6fa", "#aeb8c9", "#f8fafc"], ["#59677f", "#232c3e", "#f8fafc"], ["#2b3347", "#0c1019", "#f8fafc"],
+  ["#4f86f7", "#1a3a9c", "#f8fafc"], ["#e2504f", "#8a1626", "#f8fafc"], ["#c3ccd8", "#6c788b", "#f8fafc"],
+  ["#2f9b8b", "#0f4d4a", "#f8fafc"], ["#e0b25c", "#8d6420", "#f8fafc"],
 ];
 
 const shapes: Record<Body, { body: string; glass: string; doors: string; handles: [number, number][]; wheels: [number, number]; r: number }> = {
@@ -53,18 +53,16 @@ export function carArt(body: Body, colour: number) {
   const lampY = body === "suv" ? 103 : body === "coupe" ? 116 : 110;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400">
 <defs>
-<radialGradient id="b" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="${back}"/><stop offset="1" stop-color="#070a14"/></radialGradient>
+<radialGradient id="b" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="${back}"/><stop offset="1" stop-color="#e2e8f0"/></radialGradient>
 <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".42" stop-color="${hi}"/><stop offset=".5" stop-color="${lo}" stop-opacity=".96"/><stop offset="1" stop-color="${lo}"/></linearGradient>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb2dc"/><stop offset=".35" stop-color="#24324a"/><stop offset="1" stop-color="#0b111d"/></linearGradient>
 <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <filter id="s" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter>
 <clipPath id="c"><path d="${d}"/></clipPath>
 </defs>
 <rect width="320" height="200" fill="url(#b)"/>
-<rect x="50" y="18" width="220" height="2.5" fill="url(#k)"/>
 <rect y="${floor - 5}" width="320" height="50" fill="url(#f)"/>
-<ellipse cx="160" cy="${floor}" rx="142" ry="6" fill="#000" opacity=".75" filter="url(#s)"/>
+<ellipse cx="160" cy="${floor}" rx="142" ry="6" fill="#000" opacity=".28" filter="url(#s)"/>
 <path d="${d}" fill="url(#p)"/>
 <g clip-path="url(#c)">
 <rect x="0" y="131" width="320" height="10" fill="#0a0e17" opacity=".85"/>

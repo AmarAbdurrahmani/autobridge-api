@@ -1,8 +1,9 @@
 import type { NextRequest } from "next/server";
-import { getListing, listMakes, listModels, searchAll, searchCars } from "@/lib/cars";
+import { listMakes, listModels, searchAll } from "@/lib/cars";
 import { clientIp, readKey, takeHit } from "@/lib/keys";
 import { byCc } from "@/lib/markets";
 import { dailyLimit } from "@/lib/plans";
+import { findListing, getCars } from "@/lib/scrapers/cars";
 import { site } from "@/lib/site";
 
 const cors = {
@@ -27,7 +28,7 @@ export function OPTIONS() {
 export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) {
   const { path } = await ctx.params;
   const q = req.nextUrl.searchParams;
-  const headers: Record<string, string> = { ...cors, "Cache-Control": "no-store", "X-Data-Mode": site.dataMode };
+  const headers: Record<string, string> = { ...cors, "Cache-Control": "no-store", "X-Data-Mode": "sample" };
   const fail = (status: number, code: string, message: string) =>
     Response.json({ error: { code, message } }, { status, headers });
 
@@ -66,21 +67,25 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
   if (bound !== "all" && bound !== cc) return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);
 
   switch (resource) {
-    case "cars":
-      return Response.json(searchCars(cc, query, origin), { headers });
+    case "cars": {
+      const cars = (await getCars(cc, query, origin))!;
+      headers["X-Data-Mode"] = cars.mode;
+      return Response.json(cars, { headers });
+    }
     case "listing": {
       const id = q.get("id");
       if (!id) return fail(400, "missing_id", "Send the row's id, for example ?id=...");
-      const row = getListing(cc, id, origin);
+      const row = findListing(cc, id, origin);
+      if (row && !/^\d{8}$/.test(id)) headers["X-Data-Mode"] = "cached";
       return row ? Response.json({ cc, ...row }, { headers }) : fail(404, "listing_not_found", "No listing has this id.");
     }
     case "makes":
-      return Response.json({ cc, makes: listMakes(cc) }, { headers });
+      return Response.json({ cc, mode: "sample", makes: listMakes(cc) }, { headers });
     case "models": {
       if (!query.make) return fail(400, "missing_make", "Send a make, for example ?make=bmw");
       const models = listModels(cc, query.make);
       return models.length
-        ? Response.json({ cc, make: query.make, models }, { headers })
+        ? Response.json({ cc, mode: "sample", make: query.make, models }, { headers })
         : fail(404, "unknown_make", `No models for "${query.make}".`);
     }
     default:

@@ -39,7 +39,7 @@ export function CheckoutDone() {
         <h1 className="text-2xl font-bold">{state.key ? c.thanks : state.error ? c.title : c.checking}</h1>
         <div className="mt-5">
           {state.key ? <KeyReady apiKey={state.key} />
-            : state.error ? <p role="alert" className="text-amber-100">{errorText(c, state.error)}</p>
+            : state.error ? <p role="alert" className="text-amber-900">{errorText(c, state.error)}</p>
             : <p role="status">{state.tries > 2 ? c.slow : "…"}</p>}
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
