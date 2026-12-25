@@ -58,6 +58,10 @@ This only shows the result: which column became which field, the first rows, and
 - Prices are turned into euros with the daily rates of the European Central Bank (hryvnia: National Bank of Ukraine). There is no rate for the Moroccan dirham, so those files need a column `EUR`.
 - Node.js 22.18 or newer is required.
 
+### Several dealer files at once
+
+`node scripts/map-dealer-feeds.mjs` reads every CSV and XML file in `feeds/` and writes one clean file per country, `feeds/ready-<cc>.csv`, for the import above. The country comes from a country column or from the file name, for example `feeds/auto-ilir-xk.csv`. Rows without an `https` link, a photo that opens or another needed value are left out and listed with the reason in `feeds/skipped.csv`. For dealers who leave out the city, add `--city xk=Prizren`. It sends nothing.
+
 The vehicle counts in `lib/markets.ts` are fixed reference numbers, and 0 means that there is none. To add a market, write a source like `lib/scrapers/autoscout24.ts`, and use it in `lib/scrapers/cars.ts`.
 
 ## Where things are
