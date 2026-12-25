@@ -55,15 +55,15 @@ Payments stay off until you add your details in Vercel (Project, Settings, Envir
 
 **Crypto.** Set `WALLET_TRC20`, `WALLET_BEP20` (used for USDT and USDC) and `WALLET_BTC`. Check each address twice: payments go straight to it and cannot be reversed. Every checkout gets its own exact amount, up to 1 dollar below the USD price, which ties the payment to the customer. `POST /api/checkout/crypto` looks the transaction up on TronGrid, BNB Smart Chain or mempool.space and creates the key only if address, coin, amount, time and confirmations are right.
 
-**Card, with Creem.** Create three products, then set `CREEM_API_KEY` and the three `CREEM_PRODUCT_...` ids. Keys that start with `creem_test_` use the test system.
+**Card, with Creem.** Create six products, one per plan and billing period, then set `CREEM_API_KEY` and the six `CREEM_PRODUCT_...` ids. Keys that start with `creem_test_` use the test system.
 
-**Card, with Paddle.** Create three prices, then set `PADDLE_API_KEY`, `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` and the three `NEXT_PUBLIC_PADDLE_PRICE_...` ids. The card tab stays off until all five are set, because the API key is needed to confirm a payment and issue the key. In Paddle, set the default payment link to `https://your-domain/checkout/pay` and get the domain approved. If both providers are set, Creem is used.
+**Card, with Paddle.** Create six prices, one per plan and billing period, then set `PADDLE_API_KEY`, `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` and the six `NEXT_PUBLIC_PADDLE_PRICE_..._MONTHLY` and `..._YEARLY` ids. A plan cannot be paid by card until its price, the token and the API key are set, because the API key is needed to confirm a payment and issue the key. In Paddle, set the default payment link to `https://your-domain/checkout/pay` and get the domain approved. If both providers are set, Creem is used.
 
 After a card payment the customer returns to `/checkout/done`, which asks the provider for the status and shows the key.
 
 Before you sell at volume:
 
-- A key works for 31 days. Use one-time products. For automatic renewals, add a webhook that issues the next key.
+- A monthly key works for 31 days, a yearly key for 366. A year costs six months (`YEARLY_MONTHS` in `lib/plans.ts`). Use one-time products. For automatic renewals, add a webhook that issues the next key.
 - The card price and currency come from the product you create at Creem or Paddle, so keep them equal to `lib/plans.ts`.
 - Used transactions are kept in memory. Move them to a database.
 - Set `LEAD_WEBHOOK_URL` so that you have a record of every payment and key.

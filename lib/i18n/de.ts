@@ -44,6 +44,7 @@ const de: Dict = {
   pricing: {
     kicker: "Preise", a: "Ein Festpreis.", b: "Alle Endpunkte.", sub: "Starte gratis und wechsle, wenn dein Traffic wächst.",
     currency: "Währung", popular: "Am beliebtesten", forever: "/für immer", mo: "/Monat",
+    billing: "Abrechnungszeitraum", monthly: "Monatlich", yearly: "Jährlich", yearlyBadge: "Jährlich · 6 Monate zahlen, 12 bekommen (50 % RABATT)", billed: "{p} jährlich abgerechnet — 6 Monate GRATIS",
     plans: [
       { n: "Free", q: "100 Anfragen pro Tag", d: "Baue und teste deine Integration, bevor du zahlst.", f: ["Alle Endpunkte und Felder", "Ein Markt oder alle", "Foto und Quellenlink in jeder Zeile"], c: "Gratis-Key holen" },
       { n: "Pro", q: "5.000 Anfragen pro Tag", d: "Für eine Website mit stets aktuellem Bestand.", f: ["Alles aus Free", "Alle Märkte mit einem Key", "Preise in Landeswährung und Euro", "Support per WhatsApp"], c: "Zugang holen" },

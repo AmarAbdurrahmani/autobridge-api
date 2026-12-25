@@ -12,5 +12,12 @@ export const isPaidPlan = (v: unknown): v is PaidPlan => v === "pro" || v === "b
 
 /** Requests per day. Enterprise has no daily limit, only 600 a minute. */
 export const dailyLimit: Record<PlanId, number | null> = { free: 100, pro: 5_000, business: 25_000, enterprise: null };
-/** A paid key works for 31 days from the payment. */
-export const PAID_DAYS = 31;
+export type Billing = "monthly" | "yearly";
+export const billings: Billing[] = ["monthly", "yearly"];
+export const isBilling = (v: unknown): v is Billing => v === "monthly" || v === "yearly";
+/** A year costs six months. */
+export const YEARLY_MONTHS = 6;
+/** What one payment costs. */
+export const amountDue = (currency: Currency, plan: PlanId, billing: Billing) => currencies[currency].prices[plan] * (billing === "yearly" ? YEARLY_MONTHS : 1);
+/** How many days a paid key works from the payment. */
+export const paidDays: Record<Billing, number> = { monthly: 31, yearly: 366 };

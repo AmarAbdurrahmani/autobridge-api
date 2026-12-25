@@ -1,7 +1,7 @@
 import { cleanTxid, CheckoutError, createQuote, readQuote, verifyPayment } from "@/lib/checkout/crypto";
 import { networkById, type NetworkId } from "@/lib/checkout/networks";
 import { clientIp, createPaidKey, isEmail, notify, takeHit } from "@/lib/keys";
-import { isPaidPlan } from "@/lib/plans";
+import { isBilling, isPaidPlan } from "@/lib/plans";
 
 const fail = (code: string, status: number) => Response.json({ error: code }, { status });
 const caught = (err: unknown) => {
@@ -10,14 +10,14 @@ const caught = (err: unknown) => {
   return fail("server_error", 500);
 };
 
-/** GET ?plan=pro&network=btc: wallet address and exact amount for one payment. */
+/** GET ?plan=pro&billing=yearly&network=btc: wallet address and exact amount for one payment. */
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
-  const plan = q.get("plan"), network = q.get("network") ?? "";
-  if (!isPaidPlan(plan) || !networkById.has(network)) return fail("bad_request", 400);
+  const plan = q.get("plan"), billing = q.get("billing") ?? "monthly", network = q.get("network") ?? "";
+  if (!isPaidPlan(plan) || !isBilling(billing) || !networkById.has(network)) return fail("bad_request", 400);
   if (!takeHit(`quote:${clientIp(req)}`, 40, 3_600_000).ok) return fail("rate_limited", 429);
   try {
-    return Response.json(await createQuote(plan, network as NetworkId), { headers: { "Cache-Control": "no-store" } });
+    return Response.json(await createQuote(plan, billing, network as NetworkId), { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
     return caught(err);
   }
@@ -44,8 +44,8 @@ export async function POST(req: Request) {
     const owner = used.get(txid);
     if (owner && owner !== email) return fail("already_used", 409);
     used.set(txid, email);
-    const key = createPaidKey(quote.plan, `${quote.network}:${txid}`, paidAt);
-    if (!owner) await notify({ type: "crypto_payment", email, plan: quote.plan, network: quote.network, txid, key });
+    const key = createPaidKey(quote.plan, quote.billing, `${quote.network}:${txid}`, paidAt);
+    if (!owner) await notify({ type: "crypto_payment", email, plan: quote.plan, billing: quote.billing, network: quote.network, txid, key });
     return Response.json({ key, plan: quote.plan });
   } catch (err) {
     return caught(err);

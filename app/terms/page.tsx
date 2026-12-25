@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, MailLink, TextLink } from "@/components/legal";
-import { currencies, dailyLimit, PAID_DAYS } from "@/lib/plans";
+import { amountDue, currencies, dailyLimit, paidDays } from "@/lib/plans";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,11 +29,11 @@ export default function Page() {
         ["Plans and limits", <>
           <ul>
             <li>Free: {n(dailyLimit.free!)} requests a day, no payment.</li>
-            <li>Pro: €{n(EUR.prices.pro)} a month, {n(dailyLimit.pro!)} requests a day.</li>
-            <li>Business: €{n(EUR.prices.business)} a month, {n(dailyLimit.business!)} requests a day.</li>
-            <li>Enterprise: €{n(EUR.prices.enterprise)} a month, no daily limit, up to 600 requests a minute.</li>
+            <li>Pro: €{n(EUR.prices.pro)} a month or €{n(amountDue("EUR", "pro", "yearly"))} a year, {n(dailyLimit.pro!)} requests a day.</li>
+            <li>Business: €{n(EUR.prices.business)} a month or €{n(amountDue("EUR", "business", "yearly"))} a year, {n(dailyLimit.business!)} requests a day.</li>
+            <li>Enterprise: €{n(EUR.prices.enterprise)} a month or €{n(amountDue("EUR", "enterprise", "yearly"))} a year, no daily limit, up to 600 requests a minute.</li>
           </ul>
-          <p>A paid key works for {PAID_DAYS} days from the payment. The checkout shows the final price, any tax and whether the plan renews automatically before you pay.</p>
+          <p>A monthly key works for {paidDays.monthly} days from the payment and a yearly key for {paidDays.yearly} days. A yearly plan is paid once, in advance. The checkout shows the final price, any tax and whether the plan renews automatically before you pay.</p>
         </>],
         ["Payment", <>
           <p>Card, PayPal and Apple Pay orders are sold through our reseller Paddle.com. Paddle is the Merchant of Record for these orders: it takes the payment, handles tax, sends the invoice and helps with payment questions and returns. <TextLink href="https://www.paddle.com/legal/checkout-buyer-terms">Paddle’s buyer terms</TextLink> also apply to them.</p>

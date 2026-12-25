@@ -26,7 +26,7 @@ type Ctx = {
   market: Market;
   setMarket: (cc: string) => void;
   country: (cc: string) => string;
-  num: (n: number) => string;
+  num: (n: number, decimals?: number) => string;
   money: (n: number, cur: string) => string;
 };
 const AppContext = createContext<Ctx | null>(null);
@@ -50,7 +50,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return {
       t: dictionaries[locale], locale, setLocale, market, setMarket,
       country: (cc) => names?.of(cc.toUpperCase()) ?? byCc.get(cc)?.name ?? cc,
-      num: (n) => format.format(n),
+      num: (n, decimals) => (decimals ? n.toLocaleString(locale === "en" ? "en-US" : locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : format.format(n)),
       money: (n, cur) => `${cur} ${format.format(n)}`,
     };
   }, [locale, market, setLocale, setMarket]);

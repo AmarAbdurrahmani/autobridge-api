@@ -43,6 +43,7 @@ const en = {
   pricing: {
     kicker: "Pricing", a: "One flat price.", b: "Every endpoint.", sub: "Start free and move up when your traffic does.",
     currency: "Currency", popular: "Most Popular", forever: "/forever", mo: "/mo",
+    billing: "Billing period", monthly: "Monthly", yearly: "Yearly", yearlyBadge: "Yearly · Pay 6 months, get 12 (50% OFF)", billed: "Billed {p} yearly — 6 months FREE",
     plans: [
       { n: "Free", q: "100 requests a day", d: "Build and test your integration before paying.", f: ["All endpoints and fields", "One market or all of them", "Photo and source link in every row"], c: "Get a free key" },
       { n: "Pro", q: "5,000 requests a day", d: "For one site with stock that is always current.", f: ["Everything in Free", "All markets on one key", "Prices in local currency and euros", "Support on WhatsApp"], c: "Get access" },

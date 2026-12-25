@@ -44,6 +44,7 @@ const sq: Dict = {
   pricing: {
     kicker: "Çmimet", a: "Një çmim fiks.", b: "Çdo endpoint.", sub: "Fillo falas dhe rritu kur të rritet trafiku.",
     currency: "Valuta", popular: "Më i zgjedhuri", forever: "/përgjithmonë", mo: "/muaj",
+    billing: "Periudha e pagesës", monthly: "Mujore", yearly: "Vjetore", yearlyBadge: "Vjetore · Paguaj 6 muaj, merr 12 (50% ZBRITJE)", billed: "Faturohet {p} në vit — 6 muaj FALAS",
     plans: [
       { n: "Free", q: "100 kërkesa në ditë", d: "Ndërto dhe testo integrimin para se të paguash.", f: ["Të gjitha endpoint-et dhe fushat", "Një treg ose të gjitha", "Foto dhe link burimi në çdo rresht"], c: "Merr çelës falas" },
       { n: "Pro", q: "5,000 kërkesa në ditë", d: "Për një faqe me vetura gjithmonë të përditësuara.", f: ["Gjithçka nga Free", "Të gjitha tregjet me një çelës", "Çmime në valutën vendore dhe euro", "Ndihmë në WhatsApp"], c: "Merr qasje" },

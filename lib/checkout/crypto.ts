@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import { hasSecret, sameText, sign } from "../keys";
-import { currencies, isPaidPlan, type PaidPlan } from "../plans";
+import { amountDue, isBilling, isPaidPlan, type Billing, type PaidPlan } from "../plans";
 import { networkById, type NetworkId, type PublicQuote } from "./networks";
 
 /*
@@ -8,7 +8,7 @@ import { networkById, type NetworkId, type PublicQuote } from "./networks";
  * each quote gets its own exact amount (up to 1 dollar below the price) and is signed. A
  * transaction only counts when it pays that amount to that address in time.
  */
-type Quote = { plan: PaidPlan; network: NetworkId; address: string; units: string; iat: number };
+type Quote = { plan: PaidPlan; billing: Billing; network: NetworkId; address: string; units: string; iat: number };
 
 export class CheckoutError extends Error {
   constructor(public code: string, public status: number) { super(code); }
@@ -60,14 +60,14 @@ function format(units: bigint, places: number) {
   return text.slice(0, -places) + (fraction ? `.${fraction}` : "");
 }
 
-export async function createQuote(plan: PaidPlan, network: NetworkId): Promise<PublicQuote> {
+export async function createQuote(plan: PaidPlan, billing: Billing, network: NetworkId): Promise<PublicQuote> {
   const address = wallet(network);
-  const usd = currencies.USD.prices[plan];
+  const usd = amountDue("USD", plan, billing);
   const places = decimals(network);
   const units = network === "btc"
     ? BigInt(Math.round((usd / (await btcUsd())) * 1e8) - randomInt(1, 1000))
     : BigInt(usd * 10_000 - randomInt(1, 10_000)) * BigInt(10) ** BigInt(places - 4);
-  const quote: Quote = { plan, network, address, units: units.toString(), iat: Date.now() };
+  const quote: Quote = { plan, billing, network, address, units: units.toString(), iat: Date.now() };
   const body = Buffer.from(JSON.stringify(quote)).toString("base64url");
   return {
     network, address, amount: format(units, places), token: `${body}.${sign(`quote:${body}`, 64)}`,
@@ -80,7 +80,8 @@ export function readQuote(token: string): Quote {
   if (!hasSecret) throw new CheckoutError("not_configured", 503);
   if (!body || !mac || !sameText(mac, sign(`quote:${body}`, 64))) throw new CheckoutError("bad_quote", 400);
   const quote = JSON.parse(Buffer.from(body, "base64url").toString()) as Quote;
-  if (!isPaidPlan(quote.plan) || !networkById.has(quote.network)) throw new CheckoutError("bad_quote", 400);
+  quote.billing ??= "monthly"; // quotes made before yearly billing
+  if (!isPaidPlan(quote.plan) || !isBilling(quote.billing) || !networkById.has(quote.network)) throw new CheckoutError("bad_quote", 400);
   return quote;
 }
 

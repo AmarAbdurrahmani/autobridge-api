@@ -1,5 +1,5 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { PAID_DAYS, planIds, type PaidPlan, type PlanId } from "./plans";
+import { paidDays, planIds, type Billing, type PaidPlan, type PlanId } from "./plans";
 
 /*
  * Keys are signed, so they work without a database: ab_<plan>_<market>_<expiry>_<id>_<signature>.
@@ -20,9 +20,9 @@ const seal = (body: string) => `${body}_${sign(body)}`;
 export const createKey = (market: string) => seal(`ab_free_${market}_0_${randomBytes(8).toString("hex")}`);
 
 /** The same payment always gives the same key, so a page reload or a second click is harmless. */
-export function createPaidKey(plan: PaidPlan, paymentId: string, paidAt: number) {
+export function createPaidKey(plan: PaidPlan, billing: Billing, paymentId: string, paidAt: number) {
   if (!hasSecret) throw new Error("KEY_SECRET is not set");
-  const expires = Math.floor(paidAt / 1000) + PAID_DAYS * 86_400;
+  const expires = Math.floor(paidAt / 1000) + paidDays[billing] * 86_400;
   return seal(`ab_${plan}_all_${expires.toString(36)}_${sign(`payment:${paymentId}`)}`);
 }
 

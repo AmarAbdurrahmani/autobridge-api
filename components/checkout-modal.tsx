@@ -8,7 +8,7 @@ import { networkById, networks, type Network, type NetworkId, type PublicQuote }
 import { loadPaddle } from "@/lib/checkout/paddle-client";
 import { checkoutText, errorText } from "@/lib/i18n/checkout";
 import { markets } from "@/lib/markets";
-import { currencies, planIds, type Currency, type PaidPlan } from "@/lib/plans";
+import { amountDue, currencies, planIds, type Billing, type Currency, type PaidPlan } from "@/lib/plans";
 import { waLink } from "@/lib/site";
 import { useApp } from "./app-provider";
 import { BrandIcon } from "./brand-icon";
@@ -17,7 +17,7 @@ import { CopyButton } from "./ui";
 
 const validEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
-export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; currency: Currency; onClose: () => void }) {
+export function CheckoutModal({ plan, billing, currency, onClose }: { plan: PaidPlan; billing: Billing; currency: Currency; onClose: () => void }) {
   const { t, num, locale } = useApp();
   const c = checkoutText[locale];
   const id = useId();
@@ -28,8 +28,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
   const [key, setKey] = useState<string | null>(null);
 
   const text = t.pricing.plans[planIds.indexOf(plan)];
-  const { sign, prices } = currencies[currency];
-  const price = `${sign}${num(prices[plan])}`;
+  const price = `${currencies[currency].sign}${num(amountDue(currency, plan, billing))}`;
 
   useEffect(() => {
     const el = box.current;
@@ -61,8 +60,8 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
 
           <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4">
             <div className="min-w-0">
-              <p className="font-display text-lg font-bold text-slate-900">{text.n}</p>
-              <p className="text-sm text-slate-600">{text.q} · {c.days}</p>
+              <p className="font-display text-lg font-bold text-slate-900">{text.n} · {t.pricing[billing]}</p>
+              <p className="text-sm text-slate-600">{text.q} · {billing === "yearly" ? c.year : c.days}</p>
             </div>
             <p className="shrink-0 font-display text-3xl font-bold tracking-tight text-slate-900 tabular-nums" data-testid="checkout-price">{price}</p>
           </div>
@@ -87,7 +86,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
               </div>
               <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-${tab}`} className="mt-6">
                 {tab === "card"
-                  ? <CardPay plan={plan} email={email} emailField={emailField} onLeave={() => box.current?.close()} />
+                  ? <CardPay plan={plan} billing={billing} email={email} emailField={emailField} onLeave={() => box.current?.close()} />
                   : (
                     <>
                       <p className="text-sm font-semibold text-slate-800">{c.network}</p>
@@ -97,7 +96,7 @@ export function CheckoutModal({ plan, currency, onClose }: { plan: PaidPlan; cur
                             className={`h-11 cursor-pointer rounded-xl border text-sm font-semibold transition ${network === n.id ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-400 hover:text-slate-900"}`}>{n.label}</button>
                         ))}
                       </div>
-                      <CryptoPay key={network} plan={plan} network={networkById.get(network)!} email={email} emailField={emailField} onPaid={setKey} />
+                      <CryptoPay key={network} plan={plan} billing={billing} network={networkById.get(network)!} email={email} emailField={emailField} onPaid={setKey} />
                     </>
                   )}
               </div>
@@ -127,9 +126,9 @@ function Problem({ code, plan }: { code: string; plan: string }) {
   );
 }
 
-type PayProps = { plan: PaidPlan; email: string; emailField: (error: string | null) => React.ReactNode };
+type PayProps = { plan: PaidPlan; billing: Billing; email: string; emailField: (error: string | null) => React.ReactNode };
 
-function CardPay({ plan, email, emailField, onLeave }: PayProps & { onLeave: () => void }) {
+function CardPay({ plan, billing, email, emailField, onLeave }: PayProps & { onLeave: () => void }) {
   const { locale } = useApp();
   const c = checkoutText[locale];
   const [busy, setBusy] = useState(false);
@@ -141,7 +140,7 @@ function CardPay({ plan, email, emailField, onLeave }: PayProps & { onLeave: () 
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/checkout/card", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, plan }) });
+      const res = await fetch("/api/checkout/card", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, plan, billing }) });
       const data = await res.json();
       if (res.ok && data.url) return window.location.assign(data.url);
       if (res.ok) {
@@ -152,7 +151,7 @@ function CardPay({ plan, email, emailField, onLeave }: PayProps & { onLeave: () 
         return paddle.Checkout.open({
           items: [{ priceId: data.priceId, quantity: 1 }],
           customer: { email: email.trim() },
-          customData: { plan, email: email.trim().toLowerCase() },
+          customData: { plan, billing, email: email.trim().toLowerCase() },
           settings: { displayMode: "overlay", theme: "light", locale: locale === "sq" ? "en" : locale },
         });
       }
@@ -166,7 +165,7 @@ function CardPay({ plan, email, emailField, onLeave }: PayProps & { onLeave: () 
   return (
     <form onSubmit={pay} noValidate className="grid gap-4">
       {emailField(error)}
-      {error && <Problem code={error} plan={plan} />}
+      {error && <Problem code={error} plan={`${plan} ${billing}`} />}
       <button disabled={busy} className="btn-primary h-13 w-full text-base">{busy ? c.cardWait : <>{c.cardGo}<ArrowRight className="size-4" /></>}</button>
       <p className="text-center text-sm text-slate-500">{c.cardNote}</p>
     </form>
@@ -174,21 +173,22 @@ function CardPay({ plan, email, emailField, onLeave }: PayProps & { onLeave: () 
 }
 
 /* A quote is kept until it expires. Someone who pays, closes the page and comes back can still verify. */
-const storeName = (plan: string, network: string) => `autobridge-quote-${plan}-${network}`;
-function savedQuote(plan: string, network: string): PublicQuote | null {
+const storeName = (offer: string, network: string) => `autobridge-quote-${offer}-${network}`;
+function savedQuote(offer: string, network: string): PublicQuote | null {
   try {
-    const quote = JSON.parse(localStorage.getItem(storeName(plan, network)) ?? "null") as PublicQuote | null;
+    const quote = JSON.parse(localStorage.getItem(storeName(offer, network)) ?? "null") as PublicQuote | null;
     return quote && quote.expiresAt > Date.now() ? quote : null;
   } catch {
     return null;
   }
 }
 
-function CryptoPay({ plan, network, email, emailField, onPaid }: PayProps & { network: Network; onPaid: (key: string) => void }) {
+function CryptoPay({ plan, billing, network, email, emailField, onPaid }: PayProps & { network: Network; onPaid: (key: string) => void }) {
   const { locale } = useApp();
   const c = checkoutText[locale];
   const id = useId();
-  const [quote, setQuote] = useState<PublicQuote | null>(() => savedQuote(plan, network.id));
+  const offer = `${plan}-${billing}`;
+  const [quote, setQuote] = useState<PublicQuote | null>(() => savedQuote(offer, network.id));
   const [quoteError, setQuoteError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [txid, setTxid] = useState("");
@@ -198,16 +198,16 @@ function CryptoPay({ plan, network, email, emailField, onPaid }: PayProps & { ne
   useEffect(() => {
     if (quote) return;
     const abort = new AbortController();
-    fetch(`/api/checkout/crypto?plan=${plan}&network=${network.id}`, { signal: abort.signal })
+    fetch(`/api/checkout/crypto?plan=${plan}&billing=${billing}&network=${network.id}`, { signal: abort.signal })
       .then(async (res) => {
         const data = await res.json();
         if (!res.ok) return setQuoteError(data.error);
-        try { localStorage.setItem(storeName(plan, network.id), JSON.stringify(data)); } catch {}
+        try { localStorage.setItem(storeName(offer, network.id), JSON.stringify(data)); } catch {}
         setQuote(data);
       })
       .catch(() => { if (!abort.signal.aborted) setQuoteError("other"); });
     return () => abort.abort();
-  }, [quote, plan, network.id, attempt]);
+  }, [quote, plan, billing, offer, network.id, attempt]);
 
   async function verify(e: FormEvent) {
     e.preventDefault();
@@ -219,7 +219,7 @@ function CryptoPay({ plan, network, email, emailField, onPaid }: PayProps & { ne
       const res = await fetch("/api/checkout/crypto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, txid, token: quote!.token }) });
       const data = await res.json();
       if (res.ok) {
-        try { localStorage.removeItem(storeName(plan, network.id)); } catch {}
+        try { localStorage.removeItem(storeName(offer, network.id)); } catch {}
         return onPaid(data.key);
       }
       setError(data.error);
@@ -232,7 +232,7 @@ function CryptoPay({ plan, network, email, emailField, onPaid }: PayProps & { ne
   if (quoteError) {
     return (
       <div className="mt-5 grid gap-3">
-        <Problem code={quoteError} plan={plan} />
+        <Problem code={quoteError} plan={`${plan} ${billing}`} />
         {quoteError !== "not_configured" && <button type="button" onClick={() => { setQuoteError(null); setAttempt((n) => n + 1); }} className="btn-ghost h-11 px-5 text-sm">{c.retry}</button>}
       </div>
     );
@@ -265,14 +265,14 @@ function CryptoPay({ plan, network, email, emailField, onPaid }: PayProps & { ne
         <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-700" />
         <p><strong className="font-semibold text-slate-900">{c.only.replace("{coin}", network.coin).replace("{chain}", network.chain)}</strong> {c.exact} {c.hours.replace("{h}", String(network.validHours))}</p>
       </div>
-      <p className="-mt-2 text-sm text-slate-500">{c.usd} ${currencies.USD.prices[plan]}</p>
+      <p className="-mt-2 text-sm text-slate-500">{c.usd} ${amountDue("USD", plan, billing)}</p>
       {emailField(error)}
       <div>
         <label htmlFor={`${id}-tx`} className="text-sm font-semibold text-slate-800">{c.txid}</label>
         <input id={`${id}-tx`} value={txid} onChange={(e) => setTxid(e.target.value)} autoComplete="off" spellCheck={false} aria-invalid={error === "invalid_txid"} aria-describedby={`${id}-hint`} className="field mt-2 h-12 font-mono text-sm aria-invalid:border-rose-500" />
         <p id={`${id}-hint`} className="mt-1.5 text-sm text-slate-500">{c.txidHint}</p>
       </div>
-      {error && <Problem code={error} plan={plan} />}
+      {error && <Problem code={error} plan={`${plan} ${billing}`} />}
       <button disabled={busy} className="btn-primary h-13 w-full text-base">{busy ? c.verifying : c.verify}</button>
     </form>
   );
