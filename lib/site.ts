@@ -7,7 +7,7 @@ export const site = {
   github: "https://github.com/AmarAbdurrahmani",
   githubLabel: "github.com/AmarAbdurrahmani",
   linkedin: "https://www.linkedin.com/in/amar-abdurrahmani-48bb7a36b",
-  email: "abdurrahmaniamae@gmail.com",
+  email: "abdurrahmaniamar@gmail.com",
   whatsapp: "+383 48 881 191",
   whatsappDigits: "38348881191",
   /** Public address of the deployment, without a trailing slash. */
