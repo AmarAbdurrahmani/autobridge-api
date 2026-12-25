@@ -44,9 +44,9 @@ const sq: Dict = {
     currency: "Valuta", popular: "Më i zgjedhuri", forever: "/përgjithmonë", mo: "/muaj",
     plans: [
       { n: "Free", q: "100 kërkesa në ditë", d: "Ndërto dhe testo integrimin para se të paguash.", f: ["Të gjitha endpoint-et dhe fushat", "Një treg ose të gjitha", "Foto dhe link burimi në çdo rresht"], c: "Merr çelës falas" },
-      { n: "Pro", q: "5,000 kërkesa në ditë", d: "Për një faqe me vetura gjithmonë të përditësuara.", f: ["Gjithçka nga Free", "Të gjitha tregjet me një çelës", "Çmime në valutën vendore dhe euro", "Ndihmë në WhatsApp"], c: "Zgjidh Pro" },
-      { n: "Business", q: "25,000 kërkesa në ditë", d: "Për disa faqe ose një platformë në rritje.", f: ["Gjithçka nga Pro", "Disa faqe me një çelës", "Detajet e plota të shpalljes", "Tregje të reja sipas kërkesës"], c: "Zgjidh Business" },
-      { n: "Enterprise", q: "Kërkesa pa limit", d: "Për platforma që kërkojnë gjatë gjithë ditës.", f: ["Gjithçka nga Business", "Pa limit ditor", "Emrat e fushave si i do ti", "Punë e personalizuar e përfshirë"], c: "Na shkruaj" },
+      { n: "Pro", q: "5,000 kërkesa në ditë", d: "Për një faqe me vetura gjithmonë të përditësuara.", f: ["Gjithçka nga Free", "Të gjitha tregjet me një çelës", "Çmime në valutën vendore dhe euro", "Ndihmë në WhatsApp"], c: "Merr qasje" },
+      { n: "Business", q: "25,000 kërkesa në ditë", d: "Për disa faqe ose një platformë në rritje.", f: ["Gjithçka nga Pro", "Disa faqe me një çelës", "Detajet e plota të shpalljes", "Tregje të reja sipas kërkesës"], c: "Merr qasje" },
+      { n: "Enterprise", q: "Kërkesa pa limit", d: "Për platforma që kërkojnë gjatë gjithë ditës.", f: ["Gjithçka nga Business", "Pa limit ditor", "Emrat e fushave si i do ti", "Punë e personalizuar e përfshirë"], c: "Merr qasje" },
     ],
   },
   services: {

@@ -7,7 +7,7 @@ import { CopyButton } from "./ui";
 
 const errors: [string, string, string][] = [
   ["400", "bad_page, bad_limit, missing_id, missing_make", "A parameter is missing or out of range."],
-  ["401", "invalid_key", "The key is not valid."],
+  ["401", "invalid_key, expired_key", "The key is wrong or has expired."],
   ["403", "market_not_in_plan", "The key was created for another market."],
   ["404", "unknown_market, unknown_make, listing_not_found, not_found", "The thing you asked for does not exist."],
   ["429", "rate_limited", "The limit is used up. Wait until X-RateLimit-Reset."],

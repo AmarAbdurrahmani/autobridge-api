@@ -44,9 +44,9 @@ const fr: Dict = {
     currency: "Devise", popular: "Le plus choisi", forever: "/pour toujours", mo: "/mois",
     plans: [
       { n: "Free", q: "100 requêtes par jour", d: "Construisez et testez votre intégration avant de payer.", f: ["Tous les endpoints et champs", "Un marché ou tous", "Photo et lien source sur chaque ligne"], c: "Obtenir une clé gratuite" },
-      { n: "Pro", q: "5 000 requêtes par jour", d: "Pour un site avec un stock toujours à jour.", f: ["Tout le plan Free", "Tous les marchés avec une clé", "Prix en devise locale et en euros", "Assistance sur WhatsApp"], c: "Choisir Pro" },
-      { n: "Business", q: "25 000 requêtes par jour", d: "Pour plusieurs sites ou une place de marché en croissance.", f: ["Tout le plan Pro", "Plusieurs sites avec une clé", "Détail complet des annonces", "Nouveaux marchés sur demande"], c: "Choisir Business" },
-      { n: "Enterprise", q: "Requêtes illimitées", d: "Pour les places de marché qui cherchent toute la journée.", f: ["Tout le plan Business", "Aucune limite quotidienne", "Vos propres noms de champs", "Développements sur mesure inclus"], c: "Nous contacter" },
+      { n: "Pro", q: "5 000 requêtes par jour", d: "Pour un site avec un stock toujours à jour.", f: ["Tout le plan Free", "Tous les marchés avec une clé", "Prix en devise locale et en euros", "Assistance sur WhatsApp"], c: "Obtenir l’accès" },
+      { n: "Business", q: "25 000 requêtes par jour", d: "Pour plusieurs sites ou une place de marché en croissance.", f: ["Tout le plan Pro", "Plusieurs sites avec une clé", "Détail complet des annonces", "Nouveaux marchés sur demande"], c: "Obtenir l’accès" },
+      { n: "Enterprise", q: "Requêtes illimitées", d: "Pour les places de marché qui cherchent toute la journée.", f: ["Tout le plan Business", "Aucune limite quotidienne", "Vos propres noms de champs", "Développements sur mesure inclus"], c: "Obtenir l’accès" },
     ],
   },
   services: {

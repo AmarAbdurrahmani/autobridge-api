@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
 import { getListing, listMakes, listModels, searchAll, searchCars } from "@/lib/cars";
-import { isValidKey, keyMarket, takeHit } from "@/lib/keys";
+import { clientIp, readKey, takeHit } from "@/lib/keys";
 import { byCc } from "@/lib/markets";
+import { dailyLimit } from "@/lib/plans";
 import { site } from "@/lib/site";
 
 const cors = {
@@ -32,14 +33,16 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
 
   // The page's own demo calls without a key and gets a per-minute limit instead of a daily one.
   const key = req.headers.get("x-api-key");
-  if (key && !isValidKey(key)) return fail(401, "invalid_key", "This API key is not valid.");
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  const limit = key ? 100 : 120;
-  const hit = takeHit(key ?? `ip:${ip}`, limit, key ? DAY : 60_000);
+  const plan = key ? readKey(key) : null;
+  if (plan === "invalid") return fail(401, "invalid_key", "This API key is not valid.");
+  if (plan === "expired") return fail(401, "expired_key", "This API key has expired.");
+  const daily = plan ? dailyLimit[plan.plan] : null;
+  const limit = daily ?? (plan ? 600 : 120);
+  const hit = takeHit(key ?? `ip:${clientIp(req)}`, limit, daily ? DAY : 60_000);
   headers["X-RateLimit-Limit"] = String(limit);
   headers["X-RateLimit-Remaining"] = String(hit.remaining);
   headers["X-RateLimit-Reset"] = String(hit.reset);
-  if (!hit.ok) return fail(429, "rate_limited", key ? "Daily limit of 100 requests reached." : "Too many requests. Wait a minute, or send an API key.");
+  if (!hit.ok) return fail(429, "rate_limited", daily ? `Daily limit of ${daily} requests reached.` : "Too many requests. Wait a minute and try again.");
 
   const page = whole(q.get("page"), 1, 100_000);
   const perPage = whole(q.get("limit"), 20, 50);
@@ -49,7 +52,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/v1/[...path]">) 
   const query = { make: pick("make"), model: pick("model"), fuel: pick("fuel"), page, limit: perPage };
 
   const origin = site.url.includes("localhost") ? req.nextUrl.origin : site.url;
-  const bound = key ? keyMarket(key) : "all";
+  const bound = plan ? plan.market : "all";
 
   if (path.length === 1 && path[0] === "cars") {
     if (bound !== "all") return fail(403, "market_not_in_plan", `This key only covers /v1/${bound}.`);

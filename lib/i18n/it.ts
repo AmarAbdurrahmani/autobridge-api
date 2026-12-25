@@ -44,9 +44,9 @@ const it: Dict = {
     currency: "Valuta", popular: "Il più scelto", forever: "/per sempre", mo: "/mese",
     plans: [
       { n: "Free", q: "100 richieste al giorno", d: "Crea e prova la tua integrazione prima di pagare.", f: ["Tutti gli endpoint e i campi", "Un mercato oppure tutti", "Foto e link alla fonte in ogni riga"], c: "Ottieni la chiave gratis" },
-      { n: "Pro", q: "5.000 richieste al giorno", d: "Per un sito con auto sempre aggiornate.", f: ["Tutto il piano Free", "Tutti i mercati con una chiave", "Prezzi in valuta locale e in euro", "Assistenza su WhatsApp"], c: "Scegli Pro" },
-      { n: "Business", q: "25.000 richieste al giorno", d: "Per più siti o un marketplace in crescita.", f: ["Tutto il piano Pro", "Più siti con una chiave", "Dettagli completi degli annunci", "Nuovi mercati su richiesta"], c: "Scegli Business" },
-      { n: "Enterprise", q: "Richieste illimitate", d: "Per i marketplace che cercano tutto il giorno.", f: ["Tutto il piano Business", "Nessun limite giornaliero", "I tuoi nomi dei campi", "Sviluppo su misura incluso"], c: "Contattaci" },
+      { n: "Pro", q: "5.000 richieste al giorno", d: "Per un sito con auto sempre aggiornate.", f: ["Tutto il piano Free", "Tutti i mercati con una chiave", "Prezzi in valuta locale e in euro", "Assistenza su WhatsApp"], c: "Ottieni l’accesso" },
+      { n: "Business", q: "25.000 richieste al giorno", d: "Per più siti o un marketplace in crescita.", f: ["Tutto il piano Pro", "Più siti con una chiave", "Dettagli completi degli annunci", "Nuovi mercati su richiesta"], c: "Ottieni l’accesso" },
+      { n: "Enterprise", q: "Richieste illimitate", d: "Per i marketplace che cercano tutto il giorno.", f: ["Tutto il piano Business", "Nessun limite giornaliero", "I tuoi nomi dei campi", "Sviluppo su misura incluso"], c: "Ottieni l’accesso" },
     ],
   },
   services: {

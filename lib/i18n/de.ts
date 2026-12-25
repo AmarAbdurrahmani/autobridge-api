@@ -44,9 +44,9 @@ const de: Dict = {
     currency: "Währung", popular: "Am beliebtesten", forever: "/für immer", mo: "/Monat",
     plans: [
       { n: "Free", q: "100 Anfragen pro Tag", d: "Baue und teste deine Integration, bevor du zahlst.", f: ["Alle Endpunkte und Felder", "Ein Markt oder alle", "Foto und Quellenlink in jeder Zeile"], c: "Gratis-Key holen" },
-      { n: "Pro", q: "5.000 Anfragen pro Tag", d: "Für eine Website mit stets aktuellem Bestand.", f: ["Alles aus Free", "Alle Märkte mit einem Key", "Preise in Landeswährung und Euro", "Support per WhatsApp"], c: "Pro wählen" },
-      { n: "Business", q: "25.000 Anfragen pro Tag", d: "Für mehrere Websites oder einen wachsenden Marktplatz.", f: ["Alles aus Pro", "Mehrere Websites mit einem Key", "Vollständige Inseratdetails", "Neue Märkte auf Anfrage"], c: "Business wählen" },
-      { n: "Enterprise", q: "Unbegrenzte Anfragen", d: "Für Marktplätze, die den ganzen Tag suchen.", f: ["Alles aus Business", "Kein Tageslimit", "Eigene Feldnamen", "Individuelle Arbeit inklusive"], c: "Kontakt aufnehmen" },
+      { n: "Pro", q: "5.000 Anfragen pro Tag", d: "Für eine Website mit stets aktuellem Bestand.", f: ["Alles aus Free", "Alle Märkte mit einem Key", "Preise in Landeswährung und Euro", "Support per WhatsApp"], c: "Zugang holen" },
+      { n: "Business", q: "25.000 Anfragen pro Tag", d: "Für mehrere Websites oder einen wachsenden Marktplatz.", f: ["Alles aus Pro", "Mehrere Websites mit einem Key", "Vollständige Inseratdetails", "Neue Märkte auf Anfrage"], c: "Zugang holen" },
+      { n: "Enterprise", q: "Unbegrenzte Anfragen", d: "Für Marktplätze, die den ganzen Tag suchen.", f: ["Alles aus Business", "Kein Tageslimit", "Eigene Feldnamen", "Individuelle Arbeit inklusive"], c: "Zugang holen" },
     ],
   },
   services: {

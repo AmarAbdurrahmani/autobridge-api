@@ -1,21 +1,16 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
-import { waLink } from "@/lib/site";
+import { currencies, planIds, type Currency, type PaidPlan } from "@/lib/plans";
 import { useApp } from "./app-provider";
+import { CheckoutModal } from "./checkout-modal";
 import { Section, SectionHead } from "./ui";
-
-const currencies = {
-  EUR: { label: "EUR €", sign: "€", prices: [0, 149, 449, 999] },
-  CHF: { label: "CHF", sign: "CHF ", prices: [0, 139, 419, 939] },
-  USD: { label: "USD $", sign: "$", prices: [0, 169, 519, 1149] },
-};
-type Currency = keyof typeof currencies;
 
 export function Pricing() {
   const { t, num } = useApp();
   const [cur, setCur] = useState<Currency>("EUR");
+  const [checkout, setCheckout] = useState<PaidPlan | null>(null);
   const { sign, prices } = currencies[cur];
 
   return (
@@ -34,7 +29,7 @@ export function Pricing() {
       <ul className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {t.pricing.plans.map((plan, i) => {
           const popular = i === 2;
-          const price = `${sign}${num(prices[i])}`;
+          const price = `${sign}${num(prices[planIds[i]])}`;
           return (
             <li key={plan.n} className={`glass flex flex-col p-6 ${popular ? "!border-cyan-300/50 !bg-cyan-300/[0.09]" : "glass-hover"}`}>
               <div className="flex min-h-7 items-center justify-between gap-2">
@@ -52,11 +47,12 @@ export function Pricing() {
               </ul>
               {i === 0
                 ? <a href="#get-key" className="btn-ghost mt-auto h-12 px-4 text-center">{plan.c}</a>
-                : <a href={waLink(`Hi Amar, I am interested in the AutoBridge API ${plan.n} plan (${price} per month).`)} target="_blank" rel="noopener noreferrer" className={`${popular ? "btn-primary" : "btn-ghost"} mt-auto h-12 px-4 text-center`}>{plan.c}</a>}
+                : <button type="button" onClick={() => setCheckout(planIds[i] as PaidPlan)} className={`${popular ? "btn-primary" : "btn-ghost"} mt-auto h-12 px-4`}>{plan.c}<span className="sr-only">: {plan.n}</span><ArrowRight className="size-4" /></button>}
             </li>
           );
         })}
       </ul>
+      {checkout && <CheckoutModal plan={checkout} currency={cur} onClose={() => setCheckout(null)} />}
     </Section>
   );
 }

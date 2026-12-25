@@ -43,9 +43,9 @@ const en = {
     currency: "Currency", popular: "Most Popular", forever: "/forever", mo: "/mo",
     plans: [
       { n: "Free", q: "100 requests a day", d: "Build and test your integration before paying.", f: ["All endpoints and fields", "One market or all of them", "Photo and source link in every row"], c: "Get a free key" },
-      { n: "Pro", q: "5,000 requests a day", d: "For one site with stock that is always current.", f: ["Everything in Free", "All markets on one key", "Prices in local currency and euros", "Support on WhatsApp"], c: "Choose Pro" },
-      { n: "Business", q: "25,000 requests a day", d: "For several sites or a growing marketplace.", f: ["Everything in Pro", "Several sites on one key", "Full listing details", "New markets on request"], c: "Choose Business" },
-      { n: "Enterprise", q: "Unlimited requests", d: "For marketplaces that search all day long.", f: ["Everything in Business", "No daily limit", "Your own field names", "Custom work included"], c: "Talk to us" },
+      { n: "Pro", q: "5,000 requests a day", d: "For one site with stock that is always current.", f: ["Everything in Free", "All markets on one key", "Prices in local currency and euros", "Support on WhatsApp"], c: "Get access" },
+      { n: "Business", q: "25,000 requests a day", d: "For several sites or a growing marketplace.", f: ["Everything in Pro", "Several sites on one key", "Full listing details", "New markets on request"], c: "Get access" },
+      { n: "Enterprise", q: "Unlimited requests", d: "For marketplaces that search all day long.", f: ["Everything in Business", "No daily limit", "Your own field names", "Custom work included"], c: "Get access" },
     ],
   },
   services: {

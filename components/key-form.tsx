@@ -1,15 +1,14 @@
 "use client";
 
-import { ArrowRight, Check, Globe } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { markets } from "@/lib/markets";
-import { useApp, useOrigin } from "./app-provider";
-import { Code } from "./code";
-import { CopyButton, Flag } from "./ui";
+import { useApp } from "./app-provider";
+import { KeyReady } from "./key-ready";
+import { Flag } from "./ui";
 
 export function KeyForm() {
   const { t, country } = useApp();
-  const origin = useOrigin();
   const id = useId();
   const [email, setEmail] = useState("");
   const [market, setMarket] = useState("all");
@@ -35,23 +34,9 @@ export function KeyForm() {
   }
 
   if (key) {
-    const curl = `curl "${origin}/v1/${market === "all" ? "ch" : market}/cars" \\\n  -H "x-api-key: ${key}"`;
     return (
-      <div className="glass animate-rise p-4 sm:p-5" role="status">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-emerald-400/15 text-emerald-300"><Check className="size-4" /></span>
-          <div>
-            <p className="font-display text-lg font-bold text-white">{t.form.done}</p>
-            <p className="text-sm text-slate-300">{t.form.doneSub}</p>
-          </div>
-        </div>
-        <div className="mt-4 flex items-center gap-2 rounded-xl border border-white/10 bg-black/30 p-1.5 pl-3">
-          <code data-testid="api-key" className="no-bar min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap text-cyan-200">{key}</code>
-          <CopyButton text={key} label="API key" />
-        </div>
-        <div className="mt-2 overflow-hidden rounded-xl border border-white/10">
-          <Code code={curl} lang="sh" numbers={false} label="cURL" className="max-h-28 !py-3" />
-        </div>
+      <div className="glass animate-rise p-4 sm:p-5">
+        <KeyReady apiKey={key} cc={market === "all" ? "ch" : market} />
         <button type="button" onClick={() => { setKey(null); setEmail(""); }} className="mt-3 cursor-pointer py-1 text-sm font-medium text-cyan-300 hover:text-cyan-200">{t.form.again}</button>
       </div>
     );

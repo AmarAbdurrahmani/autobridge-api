@@ -61,6 +61,10 @@
     @apply font-display text-white;
     text-wrap: balance;
   }
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
   :focus-visible {
     outline: 2px solid var(--color-cyan-300);
     outline-offset: 2px;

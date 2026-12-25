@@ -44,9 +44,9 @@ const pt: Dict = {
     currency: "Moeda", popular: "Mais popular", forever: "/para sempre", mo: "/mês",
     plans: [
       { n: "Free", q: "100 pedidos por dia", d: "Construa e teste a integração antes de pagar.", f: ["Todos os endpoints e campos", "Um mercado ou todos", "Foto e link da fonte em cada linha"], c: "Obter chave grátis" },
-      { n: "Pro", q: "5.000 pedidos por dia", d: "Para um site com stock sempre atualizado.", f: ["Tudo do plano Free", "Todos os mercados numa chave", "Preços em moeda local e em euros", "Apoio por WhatsApp"], c: "Escolher Pro" },
-      { n: "Business", q: "25.000 pedidos por dia", d: "Para vários sites ou um marketplace em crescimento.", f: ["Tudo do plano Pro", "Vários sites numa chave", "Detalhes completos do anúncio", "Novos mercados a pedido"], c: "Escolher Business" },
-      { n: "Enterprise", q: "Pedidos ilimitados", d: "Para marketplaces que pesquisam o dia todo.", f: ["Tudo do plano Business", "Sem limite diário", "Os seus nomes de campos", "Trabalho à medida incluído"], c: "Falar connosco" },
+      { n: "Pro", q: "5.000 pedidos por dia", d: "Para um site com stock sempre atualizado.", f: ["Tudo do plano Free", "Todos os mercados numa chave", "Preços em moeda local e em euros", "Apoio por WhatsApp"], c: "Obter acesso" },
+      { n: "Business", q: "25.000 pedidos por dia", d: "Para vários sites ou um marketplace em crescimento.", f: ["Tudo do plano Pro", "Vários sites numa chave", "Detalhes completos do anúncio", "Novos mercados a pedido"], c: "Obter acesso" },
+      { n: "Enterprise", q: "Pedidos ilimitados", d: "Para marketplaces que pesquisam o dia todo.", f: ["Tudo do plano Business", "Sem limite diário", "Os seus nomes de campos", "Trabalho à medida incluído"], c: "Obter acesso" },
     ],
   },
   services: {
